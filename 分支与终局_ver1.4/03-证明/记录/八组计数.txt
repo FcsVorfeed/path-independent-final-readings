@@ -1,0 +1,15 @@
+erven-publisher-supp.pdf, p. 7: SHA-256 checked, 64 labelled cells read
+erven-preprint.pdf, p. 11: SHA-256 checked, 64 labelled cells read
+All supplied PDFs agree on every labelled cell
+Total coincidences 2472, even settings 1232
+set   N+  N-   E(table) E(figure) SE(model) SE(figure)
+000  277  51   0.689024    0.6890  0.040017     0.0400
+001  119 196  -0.244444   -0.2444  0.054634     0.0546
+010  117 202  -0.266458   -0.2665  0.053965     0.0540
+011   40 236  -0.710145   -0.7101  0.042379     0.0424
+100  130 191  -0.190031   -0.1900  0.054798     0.0538
+101   48 292  -0.717647   -0.7176  0.037768     0.0378
+110   48 240  -0.666667   -0.6552  0.043921     0.0444
+111  153 132   0.073684    0.0737  0.059074     0.0591
+M: table 2.78348304, model SE 0.082175, rounded figure sum 2.7719, reported 2.7720
+M-prime: table 0.77461749, model SE 0.111309, rounded figure sum 0.7746, reported 0.7746

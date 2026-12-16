@@ -1,0 +1,93 @@
+PDF页码	分组	题目	关联的公开声明	相关计算程序	参见页码	网页位置
+1	分支与终局	F(x, π) = f(x)?	—	—	—	../01-阅读/分支与终局_ver1.4.html#intro
+2	分支与终局	F(x, π) = f(x)	Questions.title_iff、Diamond.route_one、Diamond.route_two、Diamond.route_three、Diamond.route_four、Diamond.signs	—	18	../01-阅读/分支与终局_ver1.4.html#path
+3	分支与终局	这个想法跟 P = NP 到底有没有关系？	Questions.exhaustive_iff、Questions.exhaustive_same	—	19	../01-阅读/分支与终局_ver1.4.html#pnp
+4	分支与选择	那个决定分支选择的下标，究竟是谁填上去的？	Questions.cannot_decode	—	—	../01-阅读/分支与终局_ver1.4.html#cards
+5	分支与选择	多个可能性究竟是如何获得确定性的？	Questions.cannot_decode	—	—	../01-阅读/分支与终局_ver1.4.html#choice
+6	分支与选择	两个根都换了位置，什么还留在原处？	Branches.cycle_two、Branches.invariant_on_reach	examples_audit.py	7	../01-阅读/分支与终局_ver1.4.html#roots
+7	分支与选择	根的交换与记忆	Questions.endpoint_memory、Questions.endpoint_attained、Branches.memory_bound、Branches.identity_attains、Branches.shift_transitive、Branches.cycle_three	—	33	../01-阅读/分支与终局_ver1.4.html#memory
+8	分支与选择	把“固定”写成一种数学操作，能做到哪一步？	ReadingExamples.order、ReadingExamples.twice、ReadingExamples.six	—	—	../01-阅读/分支与终局_ver1.4.html#filter
+9	结果何时才算确定？	一台永远不停机的机器，什么时候交卷？	ReadingExamples.starts_blank、ReadingExamples.left_fixed、ReadingExamples.different_left、ReadingExamples.same_relation	—	—	../01-阅读/分支与终局_ver1.4.html#tape
+10	结果何时才算确定？	等了一千步，能宣布从此不会再变吗？	FinalAndVisible.one_answer、FinalAndVisible.longer_prefix、FinalAndVisible.waiting_gap、Durable.three_states	logic_checks.py	—	../01-阅读/分支与终局_ver1.4.html#wait
+11	结果何时才算确定？	一个答案何时成为事实？	Facts.fixed_iff、FinalAndVisible.final_visible、FinalAndVisible.unique_final、LogicBridge.same_bit_not_same_fixed	—	—	../01-阅读/分支与终局_ver1.4.html#fact
+12	结果何时才算确定？	能不能在今天验证一句关于永远的话？	Records.closed_certificate_iff、Facts.possible_before、Facts.join、Facts.fixed_after、LogicBridge.safe_iff_fixed	—	—	../01-阅读/分支与终局_ver1.4.html#certificate
+13	结果何时才算确定？	每条历史最终稳定，却未必能够宣布从此不再变化	Endpoint.stable_iff、Durable.exact_criteria、Durable.sharp_chain、LogicBridge.completion、LogicBridge.finite_confirmation	logic_checks.py、check.py	34	../01-阅读/分支与终局_ver1.4.html#cycles
+14	结果何时才算确定？	时间的流逝，是否伴随着越来越多的关系获得确定性？	Facts.no_return_iff、Facts.new_question_iff、Facts.on_cycle、FactsComparison.local_comparison	—	35	../01-阅读/分支与终局_ver1.4.html#newfact
+15	结果何时才算确定？	一个具有逆函数、却仍然能够产生新事实的反例	FactsComparison.inverse、FactsComparison.monotone_path、FactsComparison.shift_fresh、FactsComparison.parity_no_gain、FinalAndVisible.drop_bound	—	35	../01-阅读/分支与终局_ver1.4.html#integer
+16	结果何时才算确定？	两种不同的选择，究竟需要留下什么，才能永远被区分？	Records.separation_iff、Records.full_state_iff、Records.agree_if_meet、LogicBridge.asynchronous_meeting	records.py、logic_checks.py	34	../01-阅读/分支与终局_ver1.4.html#separate
+17	走法不同，出口相同	我们甚至可以让机器一开始就把答案写错	EdgeLift.no_infinite、EdgeLift.can_finish、EdgeLift.edge_endpoint、EdgeLift.step_lifts、EdgeLift.stop_iff	check.py	38	../01-阅读/分支与终局_ver1.4.html#machine
+18	走法不同，出口相同	走法不同，出口相同	Diamond.route_one、Diamond.route_two、Diamond.route_three、Diamond.route_four、Diamond.signs、Diamond.all_terminals	port_rule.py、examples_audit.py	44	../01-阅读/分支与终局_ver1.4.html#four
+19	走法不同，出口相同	如果能够提前确定结果，我们是否还有必要执行完整的计算过程？	Questions.exhaustive_iff、Questions.exhaustive_same、Endpoint.constant_iff_unsat	check.py	90	../01-阅读/分支与终局_ver1.4.html#sat
+20	走法不同，出口相同	已知结束时间和最终出口，为什么仍然需要搜索？	Timed.guided_finish_length、Timed.guided_terminal_iff、TimedMatching.perfect_iff_priority_ten	policies.py	46、51	../01-阅读/分支与终局_ver1.4.html#hardness
+21	走法不同，出口相同	知道完整目标，有时候反而比知道部分目标更容易	Matching.partial_terminal_iff、MatchingExample.static、MatchingExample.fake_unreachable、MatchingExample.yes_added	one_sign.py、matching_check.py	48、50、54	../01-阅读/分支与终局_ver1.4.html#which
+22	走法不同，出口相同	所有局部结果都可能成立，唯独整体缺少一个结果	Paths.terminal_iff_paths、Paths.fixed_product_iff	observables.py	64	../01-阅读/分支与终局_ver1.4.html#missing
+23	量子测量	量子力学中真的存在一种更奇怪的情况	—	check.py、quantum_check.py	24	../01-阅读/分支与终局_ver1.4.html#ghz
+24	量子测量	同样的局部读数背后，什么实验能看出分支之间还保留着相干性？	—	quantum_check.py、check.py	75	../01-阅读/分支与终局_ver1.4.html#angles
+25	量子测量	能不能说所有局部答案早已写好？	Endpoint.ghz_no_table、QuantumAudit.mermin_bound、QuantumAudit.mermin_operator	quantum_checks.py	76	../01-阅读/分支与终局_ver1.4.html#game
+26	量子测量	两台仪器报出同一个答案，下一次呢？	QuantumAudit.same_projector、QuantumAudit.two_updates、QuantumAudit.future_test	quantum_check.py	73	../01-阅读/分支与终局_ver1.4.html#instruments
+27	量子测量	两种量子测量必须重复实验才能区分吗？	SingleShot.from_measurements、SingleShot.z_counts、SingleShot.different_cases、SingleShot.best_on_z	quantum_checks.py、examples_audit.py	73	../01-阅读/分支与终局_ver1.4.html#single
+28	量子测量	现实是否必须在某个时刻选择并固定完整的状态？	—	—	91	../01-阅读/分支与终局_ver1.4.html#unitary
+29	量子测量	我们可以把一个涉及无限未来的问题，变成寻找有限数学证据的问题	Blocks.unbounded_iff_infinite、Blocks.uniform_level_iff	channels.py	81、82、83	../01-阅读/分支与终局_ver1.4.html#open
+30	量子测量	每两步失败概率最多剩一半	Blocks.single_step、Blocks.two_steps、Blocks.word_bound、Blocks.sharp_bound	channels.py、quantum_checks.py	85	../01-阅读/分支与终局_ver1.4.html#decay
+31	量子测量	哪一步才是零？	Blocks.still_positive、Blocks.word_bound、Blocks.sharp_bound	quantum_checks.py	85	../01-阅读/分支与终局_ver1.4.html#finiteq
+32	事实与时间	如果整个时空就是这样运作的呢？	—	—	—	../01-阅读/分支与终局_ver1.4.html#spacetime
+33	附录 A　分支与读数	多项式根发生分支交换时，什么仍然保持不变？	Branches.invariant_constant、Branches.no_common_fixed、Branches.no_frozen_label、Branches.label_surjective、Branches.memory_bound、Questions.endpoint_memory	—	7	../01-阅读/分支与终局_ver1.4.html#label
+34	附录 A　分支与读数	两次不同的选择，能不留下任何区别吗？	LogicBridge.finite_confirmation、Records.separation_iff	logic_checks.py、check.py、records.py、adversarial.py	13、16	../01-阅读/分支与终局_ver1.4.html#cases
+35	附录 A　分支与读数	新事实的产生与不可返回性存在严格的数学联系	FactsComparison.fan_frame、FactsComparison.local_comparison、FactsComparison.recover、FactsComparison.global_comparison、FinalAndVisible.drop_bound、FinalAndVisible.state_bound	—	15、14	../01-阅读/分支与终局_ver1.4.html#fan
+36	附录 A　分支与读数	同一个判据，输入写法改变计算代价	—	—	13	../01-阅读/分支与终局_ver1.4.html#cost
+37	附录 B　走法与终局	只要满足边界乘积，内部就一定填得出来	Counting.balanced_iff、Counting.fixed_output_count、Counting.interior_count、Examples.disconnected_parity_insufficient	adversarial.py、check.py	—	../01-阅读/分支与终局_ver1.4.html#static
+38	附录 B　走法与终局	所有合法终局都能通过初始亮点的路径叠加得到	EdgeLift.unit_drop、EdgeLift.edge_endpoint、Paths.decompose、Paths.schedule、Paths.terminal_iff_paths	check.py、route_flow.py	18、37	../01-阅读/分支与终局_ver1.4.html#decompose
+39	附录 B　走法与终局	满足方程和真的能走到，确实有区别	Counting.fixed_output_count、Examples.parallel_counts、Paths.terminal_iff_paths	adversarial.py、route_flow.py	37	../01-阅读/分支与终局_ver1.4.html#three
+40	附录 B　走法与终局	仅凭翻线次数恢复合法顺序	Plan.perm_effect、Plan.needs、Plan.arrange、Plan.reachable_iff	multiplicities.py	18	../01-阅读/分支与终局_ver1.4.html#plan
+41	附录 B　走法与终局	指定每条线的完整目标，可以用网络流检查	Paths.terminal_iff_paths、Plan.reachable_iff	route_flow.py、netverify.py	42、90	../01-阅读/分支与终局_ver1.4.html#flow
+42	附录 B　走法与终局	完整目标的最短路可以直接算	Plan.arrange、Plan.reachable_iff	route_flow.py、netverify.py	43	../01-阅读/分支与终局_ver1.4.html#minflow
+43	附录 B　走法与终局	变了五根线，为什么非走七步不可？	—	route_flow.py、netverify.py	42、90	../01-阅读/分支与终局_ver1.4.html#seven
+44	附录 B　走法与终局	同一个终局的所有可能步数具有精确结构	Lengths.prefix_interval、Lengths.terminal_interval、Diamond.lengths_first、Diamond.lengths_second、Diamond.all_terminals	multiplicities.py	45、18	../01-阅读/分支与终局_ver1.4.html#lengths
+45	附录 B　走法与终局	为什么中间不会缺一档？	Lengths.expand_collision、Lengths.add_pairs、Timed.predicate_interval、Timed.full_length_iff	multiplicities.py	44	../01-阅读/分支与终局_ver1.4.html#expand
+46	附录 B　走法与终局	强制规定运行时间，仍能保留所有可达终局	Timed.priority_exists、Timed.guided_clock、Timed.guided_terminal_iff、Timed.guided_hit_iff、Timed.guided_finish_length	policies.py	20、47	../01-阅读/分支与终局_ver1.4.html#priority
+47	附录 B　走法与终局	精确最坏步数	EdgeLift.sharp_energy_bound、EdgeLift.chain_attains、Lengths.highest_bound、Lengths.highest_finishes、Farthest.fixed_after_top	policies.py、examples_audit.py	46	../01-阅读/分支与终局_ver1.4.html#slow
+48	附录 C　三维匹配与步数	我们当初为什么恰好用了五层？	Matching.sizes、Matching.no_parallel、Matching.connected、Matching.exact_level	depth4.py、matching_check.py	49、60	../01-阅读/分支与终局_ver1.4.html#teams
+49	附录 C　三维匹配与步数	一对灯，怎样代表一支队伍？	Matching.necessary、Matching.sufficient、Matching.partial_terminal_iff、Matching.partial_prefix_iff	—	50、90	../01-阅读/分支与终局_ver1.4.html#teamproof
+50	附录 C　三维匹配与步数	四个三位数，足以让两种解分开	MatchingExample.static、MatchingExample.no、MatchingExample.yes、MatchingExample.yes_added、Matching.partial_prefix_iff	matching_check.py、netverify.py	49、52	../01-阅读/分支与终局_ver1.4.html#witness
+51	附录 C　三维匹配与步数	即使运行时间完全确定，内部仍然能够包含 NP 完全问题	TimedMatching.initial_cost、TimedMatching.perfect_iff_ten、TimedMatching.perfect_iff_priority_ten、TimedMatching.same_terminal_lengths	policies.py	52、53	../01-阅读/分支与终局_ver1.4.html#timing
+52	附录 C　三维匹配与步数	同一张表，怎样分别走出十六、十八、二十步？	TimedMatching.same_terminal_lengths、MatchingBounds.same_terminal_exact	netverify.py	53	../01-阅读/分支与终局_ver1.4.html#sameboard
+53	附录 C　三维匹配与步数	还能更短吗？	MatchingBounds.prefix_lower、MatchingBounds.terminal_lower、MatchingBounds.hit_iff、Farthest.no_high_hit、Farthest.priority_gap	—	52	../01-阅读/分支与终局_ver1.4.html#lower
+54	附录 D　指定线与计数	“指定线是否全负”这句话为什么多了一个 co？	—	one_sign.py	55、49	../01-阅读/分支与终局_ver1.4.html#negative
+55	附录 D　指定线与计数	即使所有目标都要求为正，还有困难吗？	—	one_sign.py、path_pins.py、bipartite.py	56、59	../01-阅读/分支与终局_ver1.4.html#positive
+56	附录 D　指定线与计数	每条下降路径遇到一根与两根指定内线的复杂性分界	Paths.terminal_iff_paths	path_pins.py、deep.py	57	../01-阅读/分支与终局_ver1.4.html#one
+57	附录 D　指定线与计数	一根与两根之间，差了什么？	—	path_pins.py、deep.py	60、61	../01-阅读/分支与终局_ver1.4.html#two
+58	附录 D　指定线与计数	两盏灯能留下几张不同的表？	Lengths.terminal_interval	bipartite.py、netverify.py	59	../01-阅读/分支与终局_ver1.4.html#countcase
+59	附录 D　指定线与计数	判断有没有解与计算有多少种不同终局的复杂性差异	—	bipartite.py、netverify.py	41、56、90	../01-阅读/分支与终局_ver1.4.html#count
+60	附录 D　指定线与计数	四层以内，为什么可以用匹配？	—	depth4.py	61	../01-阅读/分支与终局_ver1.4.html#few
+61	附录 D　指定线与计数	一张无向图就能完成分配	—	depth4.py、netverify.py	57、90	../01-阅读/分支与终局_ver1.4.html#assign
+62	附录 E　留白、乘积与回路	如果不知道的线越来越多，问题就一定越来越难吗？	—	留白与回路.py	63	../01-阅读/分支与终局_ver1.4.html#holes
+63	附录 E　留白、乘积与回路	反过来，已知的线很少呢？	Projected.propagate_iff、Projected.transition_iff、Projected.process_iff、Projected.projected_terminal_iff、Projected.cut_fixed、Projected.reduced_iff	留白与回路.py	62、88	../01-阅读/分支与终局_ver1.4.html#projection
+64	附录 E　留白、乘积与回路	一组符号的乘积	Paths.possible_iff、Paths.fixed_product_iff	observables.py	65、22	../01-阅读/分支与终局_ver1.4.html#product
+65	附录 E　留白、乘积与回路	不列出全部终局，也能算出多少个乘积始终固定吗？	—	observables.py	64、66	../01-阅读/分支与终局_ver1.4.html#masks
+66	附录 E　留白、乘积与回路	经典的路径自由度与量子的相干性，可以通过同一个公式联系起来	Paths.terminal_iff_paths	observables.py、netverify.py	67、69	../01-阅读/分支与终局_ver1.4.html#dimension
+67	附录 E　留白、乘积与回路	同样四个读数，怎么会一会儿二维、一会儿三维？	—	examples_audit.py、netverify.py	66、39	../01-阅读/分支与终局_ver1.4.html#dimension2
+68	附录 E　留白、乘积与回路	两台机器使用同一条修正规则	Coherence.correction_exists、Coherence.maps_fibres、Coherence.exchange	coherence.py	69	../01-阅读/分支与终局_ver1.4.html#feedback
+69	附录 E　留白、乘积与回路	至少看见一个完整回路，差异才会显现	Coherence.off_diagonal、Coherence.same_block、Coherence.equal_blocks	coherence.py、observables.py	70、91	../01-阅读/分支与终局_ver1.4.html#coherence
+70	附录 E　留白、乘积与回路	有一个公式把经典和量子两部分接上了	—	coherence.py、observables.py、netverify.py	66、68、71	../01-阅读/分支与终局_ver1.4.html#complement
+71	附录 E　留白、乘积与回路	如果只有一个圈	—	phase_noise.py、coherence.py、quantum_checks.py、conditions.py	68、72	../01-阅读/分支与终局_ver1.4.html#noise
+72	附录 E　留白、乘积与回路	圈与圈共享边时不能当作独立抛币	—	phase_noise.py、examples_audit.py	71	../01-阅读/分支与终局_ver1.4.html#overlap
+73	附录 F　量子测量与相干性	量子测量中，同一个确定答案能否留下不同的未来？	QuantumAudit.same_projector、QuantumAudit.fine_projectors、QuantumAudit.fine_orthogonal、QuantumAudit.two_updates、QuantumAudit.future_test	quantum_check.py	74、27	../01-阅读/分支与终局_ver1.4.html#update
+74	附录 F　量子测量与相干性	哪些后续问题可以忘记第一次测量的细节？	QuantumAudit.masks_equal_iff、SingleShot.best_on_z	examples_audit.py	73、27	../01-阅读/分支与终局_ver1.4.html#later
+75	附录 F　量子测量与相干性	为什么只调一个角度不足以排除经典解释	—	quantum_check.py	24、76	../01-阅读/分支与终局_ver1.4.html#local
+76	附录 F　量子测量与相干性	四题不够时，再加四题	QuantumAudit.mermin_operator、QuantumAudit.mermin_bound	quantum_check.py	77	../01-阅读/分支与终局_ver1.4.html#mermin
+77	附录 F　量子测量与相干性	局部经典模型的精确边界	QuantumAudit.mermin_bound、QuantumAudit.mixture_coefficients	examples_audit.py、quantum_check.py	79、78	../01-阅读/分支与终局_ver1.4.html#tables
+78	附录 F　量子测量与相干性	怎样给每张表分配概率？	QuantumAudit.mixture_coefficients	examples_audit.py、quantum_check.py	77	../01-阅读/分支与终局_ver1.4.html#merwin
+79	附录 F　量子测量与相干性	误差来源可以混淆	—	quantum_check.py	80、27	../01-阅读/分支与终局_ver1.4.html#errors
+80	附录 F　量子测量与相干性	八组计数	—	erven.py	76、91	../01-阅读/分支与终局_ver1.4.html#data
+81	附录 G　无限步与有限证据	量子系统的三个等价命题	Blocks.unbounded_iff_infinite、Blocks.uniform_level_iff	channels.py	29、83	../01-阅读/分支与终局_ver1.4.html#contraction
+82	附录 G　无限步与有限证据	如果能读到上一步留下的记录呢？	—	conditions.py、channels.py	29、81	../01-阅读/分支与终局_ver1.4.html#control
+83	附录 G　无限步与有限证据	怎样让机器自行寻找这个证据？	—	channels.py	81、84	../01-阅读/分支与终局_ver1.4.html#finite
+84	附录 G　无限步与有限证据	怎样算出一个严格小于一的上界？	—	channels.py、quantum_checks.py	83	../01-阅读/分支与终局_ver1.4.html#bound
+85	附录 G　无限步与有限证据	正文的两个操作确实可实现	Blocks.two_steps、Blocks.word_bound、Blocks.no_loss_iff、Blocks.still_positive、Blocks.sharp_bound	channels.py、quantum_checks.py	30、31	../01-阅读/分支与终局_ver1.4.html#channel
+86	附录 G　无限步与有限证据	哪些先后顺序可以忘记？	—	—	3、19	../01-阅读/分支与终局_ver1.4.html#event
+87	附录 G　无限步与有限证据	四边圈和六边圈能不能一起检验？	—	phase_noise.py、quantum_checks.py	72、32	../01-阅读/分支与终局_ver1.4.html#test
+88	核验与参考文献	我实际做了以下检查	—	depth4.py、留白与回路.py、bipartite.py、netverify.py、matching_check.py	48、61、63、59	../01-阅读/分支与终局_ver1.4.html#cases2
+89	核验与参考文献	这次实际证明到了哪里？	—	—	—	../01-阅读/分支与终局_ver1.4.html#proofs
+90	核验与参考文献	哪些想法已有先例？	—	—	91	../01-阅读/分支与终局_ver1.4.html#books
+91	核验与参考文献	测量、演化与判别	—	—	90	../01-阅读/分支与终局_ver1.4.html#refsq
+92	分支与终局	目录	—	—	—	../01-阅读/分支与终局_ver1.4.html#toc

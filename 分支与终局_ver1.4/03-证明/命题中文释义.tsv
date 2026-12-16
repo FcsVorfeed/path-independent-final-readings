@@ -1,0 +1,280 @@
+分组	文件	起始行	公开名称	命题的中文含义	公理依赖
+正文与附录	Blocks.lean	16	Blocks.first_length	给定任意无限动作序列和任意自然数 n，按顺序取前 n 个动作，所得列表长度恰为 n。	propext
+正文与附录	Blocks.lean	51	Blocks.deep_child	若一张有限表列全了所有动作，有一个固定前缀，对每个自然数 n 都能再接至少 n 个动作组成坏串，那么可以选定下一个动作，使新前缀仍具有同样的性质。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	76	Blocks.unbounded_iff_infinite	若有限表列全所有动作，且坏串的每个前缀都是坏串，则对每个自然数 n 都有长度至少为 n 的坏串，当且仅当存在一条无限动作序列，使它的每个有限前缀都坏，包括空前缀。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	97	Blocks.uniform_tail_iff	若动作可用有限表列全且坏串对前缀封闭，则每条无限动作序列各有一个不坏的前缀，当且仅当存在统一的自然数 N，使所有长度至少为 N 的动作串都不坏。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	115	Blocks.uniform_level_iff	若动作可用有限表列全且坏串对前缀封闭，则每条无限动作序列各有一个不坏的前缀，当且仅当存在统一的自然数 N，使所有长度恰为 N 的动作串都不坏。允许 N＝0，也允许动作集为空。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	143	Blocks.single_step	任给两个非负整数分子 a、b，一步可把它们更新为 (2b, 4a) 或 (b, 4a＋b)。无论选哪种，新分子之和至多为 4(a＋b)。相应分母增至原来的 4 倍。	Quot.sound,propext
+正文与附录	Blocks.lean	148	Blocks.two_steps	从任一对非负整数分子出发，任意连续选两次动作，末分子之和的 2 倍不超过初分子之和的 16 倍。两步后分母为原来的 16 倍，故剩余比例至多为起初的一半。	Quot.sound,propext
+正文与附录	Blocks.lean	154	Blocks.word_bound	对任意长度 n 的动作串及任意一对非负整数分子，末分子之和乘 2 的 ⌊n/2⌋ 次方，不超过初分子之和乘 4ⁿ。每步分母增至原来的 4 倍。	Quot.sound,propext
+正文与附录	Blocks.lean	176	Blocks.no_loss_iff	对每个长度 n 的动作串，存在一对和为正的非负整数分子，使末分子之和恰为初分子之和的 4ⁿ 倍，当且仅当 n 小于 2。这里所说的无损失已计入分母的增长。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	197	Blocks.no_loss_closed	若某个动作串能使一对非负整数分子在计入分母变化后保持原有的正总量，那么它的每个前缀也各有一对这样的分子。	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	204	Blocks.still_positive	任给两个非负整数分子，只要初始分子之和大于零，执行任意有限动作串后，分子之和就仍然大于零。	Quot.sound,propext
+正文与附录	Blocks.lean	214	Blocks.sharp_bound	对任意自然数 n、a，从分子对 (a, 0) 开始，连续 n 次选把 (x, y) 变成 (2y, 4x) 的动作，末分子之和乘 2 的 ⌊n/2⌋ 次方恰等于 4ⁿ 乘 a。	Quot.sound,propext
+正文与附录	Branches.lean	28	Branches.no_common_fixed	若至少有两个不同的分支标签，且每给定起始标签和目标标签，都能选一个动作将前者直接变到后者，则没有哪个标签在所有动作下都保持不变。	无
+正文与附录	Branches.lean	37	Branches.no_frozen_label	若至少有两个标签，任意两标签间都有动作直达，且记忆状态集非空，那么把记忆始终保持原值时，任何单值读出规则都无法对每个动作和每个记忆状态正确跟随标签变化。	无
+正文与附录	Branches.lean	43	Branches.invariant_on_reach	若每个动作都保持所有标签上的读数，那么从标签 x 经零次或多次动作能到达的任意标签 y，都与 x 有相同的读数。	无
+正文与附录	Branches.lean	49	Branches.invariant_constant	若对任意标签 x、y，都存在某个动作把 x 直接变到 y，且每个动作都保持读数，那么任意两个标签的读数都相同。	无
+正文与附录	Branches.lean	55	Branches.label_reachable	若标签间可由单个动作互达，且对每个动作和记忆状态，先更新记忆再读标签与先读标签再施加该动作相同，那么从任意记忆出发，对每个目标标签都能选到一个动作，使更新后恰读出该标签。	无
+正文与附录	Branches.lean	60	Branches.label_surjective	若标签间可由单个动作互达，记忆状态集非空，且每次更新后读出的标签都等于同一动作作用于原标签的结果，那么每个标签都能从某个记忆状态读出。	无
+正文与附录	Branches.lean	87	Branches.memory_bound	若标签间可由单个动作互达、记忆状态集非空，且先更新记忆再读出与先读标签再施加动作始终一致，则任意无重复标签表的长度，都不超过任意列全记忆状态的表的长度。	Classical.choice,Quot.sound,propext
+正文与附录	Branches.lean	96	Branches.identity_attains	对任意标签动作，直接以标签本身为记忆，用同一动作更新并原样读出，就满足更新后读出与读出后变换一致。任意标签表逐项这样读出后仍是原表。	Quot.sound,propext
+正文与附录	Branches.lean	104	Branches.shift_transitive	对任意自然数 n，在编号 0 到 n 的 n＋1 个标签上，任给起点和终点，都存在一个非负整数 g，使起点加 g 后除以 n＋1 的余数恰为终点。	Quot.sound,propext
+正文与附录	Branches.lean	111	Branches.cycle_two	在标签 0、1 上按模 2 加一，0 变成 1，1 变成 0。	propext
+正文与附录	Branches.lean	113	Branches.cycle_three	在标签 0、1、2 上按模 3 加一，0 变成 1，1 变成 2，2 变回 0。	propext
+正文与附录	Coherence.lean	14	Coherence.cancel_left	两套线值逐位异或后所有内线和出口位都为零，当且仅当这两套线值完全相同。	Quot.sound,propext
+正文与附录	Coherence.lean	23	Coherence.exchange	任意两套线值逐位异或，调换两套线值的次序不会改变任何内线位或出口位的结果。	Quot.sound,propext
+正文与附录	Coherence.lean	30	Coherence.outside_add	任意指定一组可见内线，把这些位清零，保留不可见内线和出口位。对任意两套线值，先异或再清零，与分别清零再异或，结果相同。	Quot.sound,propext
+正文与附录	Coherence.lean	42	Coherence.same_block	任意指定可见内线。两套线值异或后，所有为 1 的线都可见且每个节点接到偶数条这样的线，当且仅当两套线值的节点奇偶向量相同、不可见内线及出口位也逐一相同。	Quot.sound,propext
+正文与附录	Coherence.lean	52	Coherence.off_diagonal	任给一套线值和一组可见内线，另有一套不同的线值与它的节点奇偶向量、不可见内线和出口位全部相同，当且仅当能从可见内线中选出非空的一组，使每个节点接到的入选线数都是偶数。	Quot.sound,propext
+正文与附录	Coherence.lean	70	Coherence.maps_fibres	若同一翻转方案的节点奇偶向量等于指定起始向量与目标向量的逐位异或，则任一套线值翻转后得到目标向量，当且仅当翻转前具有该起始向量。再用同一方案翻一次就恢复全部原线值。	Quot.sound,propext
+正文与附录	Coherence.lean	82	Coherence.correction_exists	在每个节点都连通出口点的有限无自环图上，任给起始和目标节点奇偶向量，都存在一个统一的翻转方案，使任一套线值翻转后具有目标向量，当且仅当原来具有起始向量。方案可以翻出口位。	Classical.choice,Quot.sound,propext
+正文与附录	Coherence.lean	91	Coherence.equal_blocks	任意指定可见内线，按节点奇偶向量、不可见内线和出口位给全部线值分组。在节点、边和分组标记都可判等时，任一参考线值所在组的大小等于全零线值所在组的大小。这里只比较实际出现的组。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	50	Counting.assignments_length	对任意元素相等性可判定的列表，若长度为 n，从全假赋值开始逐项选择翻转或不翻转，得到的赋值列表长度为 2ⁿ。原列表可以有重复项，这里按出现次数计。	Quot.sound,propext
+正文与附录	Counting.lean	93	Counting.assignments_cover	若能判断 X 中两元素是否相等，且列表列出了 X 的每个元素，则任意从 X 到布尔值的函数都出现在这份赋值列表中。	Quot.sound,propext
+正文与附录	Counting.lean	97	Counting.assignments_unique	若能判断元素是否相等，原列表中又没有重复元素，则逐项选择翻转或不翻转得到的布尔赋值列表也没有重复项。	Quot.sound,propext
+正文与附录	Counting.lean	120	Counting.allWires_length	对任意有 m 根编号内线的有限无自环图，只要线号相等性可判定，把内线和一根出口线都允许取正负两值，枚举列表的长度就是 2^(m+1)。这里没有检查节点条件。	Quot.sound,propext
+正文与附录	Counting.lean	125	Counting.allWires_cover	在任意线号相等性可判定的有限无自环图中，每一张给全部内线和出口线赋值的表都出现在完整枚举列表中。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	131	Counting.allWires_unique	对任意线号相等性可判定的有限无自环图，枚举全部内线和出口线符号时，同一张完整表不会出现两次。	Quot.sound,propext
+正文与附录	Counting.lean	181	Counting.uniform_partition	设 Y 中的相等性可判定，列表 ys 恰好列出 Y 的每个值一次。对任意列表 xs 和函数 f，若每个 y 在 xs 经 f 映射后的列表中都恰好出现 k 次，则 xs 的长度等于 ys 的长度乘 k。xs 可以有重复项。	Quot.sound,propext
+正文与附录	Counting.lean	191	Counting.equal_via	设列表恰好列出 X 的每个元素一次，f 的值可以判等。对任意两个值 x、y，若变换 M 对每个 a 都满足 M(M(a))=a，且 f(M(a))=y 当且仅当 f(a)=x，则列表中映到 x 和映到 y 的项数相同。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	220	Counting.balanced_iff	在任意节点可判等的有限无自环图中，给定各点的固定入口奇偶位和任意线态，所有灯都灭当且仅当每点所接可变线的负号奇偶位等于该点入口奇偶位。出口点还要计入出口线。	Quot.sound,propext
+正文与附录	Counting.lean	227	Counting.twice	对任意两张线态表 a、b，把 b 的各根内线及出口位与 a 逐位异或，再与同一张 a 异或一次，恰好恢复 b。	Quot.sound,propext
+正文与附录	Counting.lean	248	Counting.add_syndrome	对任意节点可判等的有限无自环图、任意两张线态表和任意节点，把两表逐位异或后再求该点相连可变线的负号奇偶位，等于分别求出两表在该点的奇偶位再异或。出口点计入出口线。	propext
+正文与附录	Counting.lean	260	Counting.realizable	若有限无自环图中每个点都能走到出口点，且节点和线号可判等，那么对任意给定的节点奇偶向量，都存在一张内线和出口线的赋值表恰好实现它。这里出口符号可以选。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	264	Counting.same_size	在节点、线号和节点布尔向量均可判等的有限连通无自环图中，任给两个节点奇偶向量，实现前者和实现后者的完整线态表数目相等。计数包含出口位。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	294	Counting.fiber_size	设有限连通无自环图有 n 个节点、m 根内线，节点、线号和节点布尔向量均可判等。则 n≤m+1，且任意指定的节点奇偶向量恰有 2^(m+1−n) 张含出口位的完整线态表实现。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	307	Counting.fits_iff	对任意节点可判等的有限无自环图、入口奇偶向量 b 和线态表 s，逐点检查所有灯是否熄灭的程序返回真，当且仅当由 s 的内线和出口线算出的节点奇偶向量恰好是 b。	Quot.sound,propext
+正文与附录	Counting.lean	312	Counting.fits_output	在节点和线号可判等的有限连通无自环图中，若线态表通过全部节点检查，它的出口位就等于所有节点的固定入口奇偶位之异或。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	321	Counting.incompatible	在节点和线号可判等的有限连通无自环图中，若指定出口位不同于全部入口奇偶位的异或，则使所有节点通过检查的内线赋值数为零。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	327	Counting.both_outputs	在节点和线号可判等的有限连通无自环图中，设节点数为 n、内线数为 m。任给入口奇偶向量，分别把出口固定为正和负，两种情况下通过节点检查的内线赋值数之和为 2^(m+1−n)。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	337	Counting.fixed_output_count	在节点和线号可判等的有限连通无自环图中，设节点数为 n、内线数为 m。任给入口奇偶向量和出口位，若出口位等于所有入口奇偶位的异或，静态合格的内线赋值恰有 2^(m+1−n) 种，否则为零。	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	361	Counting.interior_count	在节点和线号可判等的有限连通无自环图中，设节点数为 n、内线数为 m。只给内线赋值，要求各点所接内线的负号奇偶位等于指定值。若全部指定值的异或为零，恰有 2^(m+1−n) 种静态填法，否则无解。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	53	Diamond.connected	菱形图的每个点都能沿图中的内线走到出口点 D。	propext
+正文与附录	Diamond.lean	63	Diamond.distances	在这张菱形图上，到出口点 D 的最短内线路程分别为 D 走 0 步，L、R 各走 1 步，S 走 2 步。这里还没算从 D 走到图外的一步。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	89	Diamond.route_one	在 S、R 各接一个负入口且可变线全正的菱形图中，只翻 SR 一步合法，得到第一张表。只有 SR 为负，出口为正。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	97	Diamond.route_two	从菱形图给定初态出发，依次翻 RD、SR、RD，三步都合法，得到只有 SR 为负、出口为正的第一张表。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	107	Diamond.route_three	从菱形图给定初态出发，依次翻 RD、出口、SR、RD、出口，五步都合法，得到只有 SR 为负、出口为正的第一张表。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	119	Diamond.route_four	从菱形图给定初态出发，依次翻 SL、LD、RD，三步都合法，得到第二张表。SL、LD、RD 为负，SR 和出口为正。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	129	Diamond.signs	菱形图的两张指定表上，出口都是正号，每一根内线在两张表上的符号都恰好相反。	无
+正文与附录	Diamond.lean	144	Diamond.initial_energy	菱形图起初只有 S 和 R 亮，它们到图外的层数分别是 3 和 2，初始势能等于 5。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	160	Diamond.stopped_iff	在 S、R 各接一个负入口的菱形图中，任意完整线态没有合法下一步，当且仅当它是第一张表或第二张表。这里没有先假定它能从初态走到。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	189	Diamond.lengths_first	对任意非负整数 k，从菱形图给定初态恰走 k 步得到第一张表，当且仅当 k 是 1、3、5 中的一个。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	199	Diamond.lengths_second	对任意非负整数 k，从菱形图给定初态恰走 k 步得到第二张表，当且仅当 k 是 3 或 5。	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	214	Diamond.all_terminals	给定任意完整线态 t 和步数 k，从菱形图给定初态恰走 k 步到 t 并停机，当且仅当 t 是第一张表且 k 为 1、3 或 5，或者 t 是第二张表且 k 为 3 或 5。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	21	EdgeLift.below_cons	在任意点列表的开头添一个点 x，严格低于 v 的项数在 x 比 v 低时增加 1，否则不变。	propext
+正文与附录	EdgeLift.lean	25	EdgeLift.below_mono	若 u 严格低于 v，那么在任意列表中，严格低于 u 的项数不超过严格低于 v 的项数。	Quot.sound,propext
+正文与附录	EdgeLift.lean	32	EdgeLift.rank_strict	把一个点的秩定义为列表中严格低于它的项数加 1。若 u 在列表里且 u 严格低于 v，就有 u 的秩严格小于 v 的秩。	Quot.sound,propext
+正文与附录	EdgeLift.lean	78	EdgeLift.rank_sum_twice	对任意长度为 N 的列表，给每项计入“列表中比它低的项数加 1”，这些秩的总和乘 2 不超过 N(N+1)。	Quot.sound,propext
+正文与附录	EdgeLift.lean	90	EdgeLift.weights_le	对任意点列表、非负整数权重和亮灭分布，只把亮点的权重加起来，所得数不超过把列表中所有项的权重都加起来。	Quot.sound,propext
+正文与附录	EdgeLift.lean	98	EdgeLift.ranked_run	若原抽象网络能从 s 走 n 步到 t，保留路径规则、把各点高度改成按原高度计算的秩后，仍能从 s 走 n 步到 t。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	109	EdgeLift.triangular_bound	对有 N 个点、沿允许路线高度严格下降的抽象网络，任何合法运行的步数都不超过 N(N+1)/2。这个界也适用于尚未停机的前缀。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	160	EdgeLift.shortest	在连通图中，从任意点 v 到出口点存在一条长度恰为 distance(v) 的走法，任何从 v 到出口点的走法都至少有这么长。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	164	EdgeLift.dist_port	在连通图中，出口点到自身的最短内线距离为 0。计算到图外的层数时还要再加 1。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	167	EdgeLift.closer	在连通图中，每个非出口点 v 都至少有一个通过真实内线相连的邻点 w，且 w 到出口点的最短距离严格小于 v 的。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	188	EdgeLift.unit_drop	用到出口点的最短距离加 1 作层数时，凡是图中允许的内线移动 v→w，w 的层数都恰好比 v 少 1。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	251	EdgeLift.view_start	对任意连通图、固定入口和完整线态，直接计算各点符号乘积得到的亮灭和出口读数，等于从入口奇偶开始、逐根负内线翻转两端灯、再按出口符号处理出口点得到的抽象初态。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	264	EdgeLift.view_output	只翻出口线会改变出口点的亮灭，并让出口读数反号，其他点的亮灭不变。这里计算翻线的效果，未要求此时能合法执行这一步。	Quot.sound,propext
+正文与附录	EdgeLift.lean	286	EdgeLift.view_edge	若编号内线 e 连接 u 和 w，翻它就会把 u、w 的亮灭各反转一次，其他点和出口读数不变。这里未要求这一步满足亮灯或下降条件。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	334	EdgeLift.step_projects	若 s 到 t 是一次真实合法翻线，只保留各点亮灭和出口读数后，前后两份读数就构成相应抽象网络的一步合法移动。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	345	EdgeLift.step_lifts	若从完整线态 s 所显示的亮灭与出口读数出发，抽象网络能一步到达 a，则存在某个真实线态 t，能从 s 合法翻线一步到 t，并且 t 显示的读数恰为 a。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	353	EdgeLift.stop_iff	一个完整线态没有合法翻线动作，当且仅当它所显示的亮灭与出口读数在相应抽象网络里也没有合法下一步。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	363	EdgeLift.run_projects	若真实网络能从 s 用 n 步走到 t，则相应抽象网络能从 s 的亮灭和出口读数用同样 n 步走到 t 的亮灭和出口读数。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	380	EdgeLift.run_lifts	若从 s 显示的读数出发，抽象网络能用 n 步走到 a，那么存在某个完整线态 t，使真实网络从 s 走 n 步到 t 且 t 显示 a。并未指定 t 的每根内线。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	384	EdgeLift.prefix_bound	在有 N 个点的有限连通单出口图上，任何一段合法翻线运行都不超过 N(N+1)/2 步，即使末态还没有停机。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	389	EdgeLift.no_infinite	给定有限连通单出口图和固定入口，不存在一列无限延伸的完整线态，使每一项到下一项都恰好是一次合法翻线。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	396	EdgeLift.can_finish	给定有限连通单出口图、固定入口和任意初始线态 s，至少存在一个步数 n 和末态 t，能从 s 合法走 n 步到 t，而且 t 没有合法下一步。允许 n 为 0。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	403	EdgeLift.edge_endpoint	在 N 个点的有限连通单出口图上，任意从 s 到 t 且在 t 停机的合法运行，都不超过 N(N+1)/2 步，t 的出口符号等于全部固定入口符号的乘积。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	473	EdgeLift.worst_length	给定连通图、固定入口和起始线态 s，把所有初亮点到图外的层数相加得到 Φ(s)。所有从 s 出发的合法运行都不超过 Φ(s) 步，而且至少有一条恰走 Φ(s) 步后停机。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	485	EdgeLift.sharp_energy_bound	在 N 个点的有限连通单出口图上，无论固定入口和可变线如何取值，亮点层数之和都不超过 N(N+1)/2。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	535	EdgeLift.chain_walk	在出口点为 0 的链 0—1—…—n 上，对每个编号 i，都存在一条沿内线恰走 i 步到 0 的走法。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	544	EdgeLift.chain_connected	对每个非负整数 n，链 0—1—…—n 上每个点都能走到出口点 0。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	556	EdgeLift.chain_distance	在链 0—1—…—n 上，每个点 i 到出口点 0 的最短内线距离恰为 i。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	580	EdgeLift.chain_energy	在有 n 根内线、n+1 个点的链上，每点入口乘积为负，内线和出口起初全正。此时初始势能为 (n+1)(n+2)/2。	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	598	EdgeLift.chain_attains	对每个非负整数 n，取有 n 根内线、n+1 个点的链，每点入口乘积为负，内线和出口起初全正。存在一条恰走 (n+1)(n+2)/2 步后停机的合法运行。	Classical.choice,Quot.sound,propext
+正文与附录	Endpoint.lean	38	Endpoint.outside	如果翻的点不在给定列表里，列表上各位的异或和亮点的加权总和都不变。	propext
+正文与附录	Endpoint.lean	48	Endpoint.change	列表无重复且含 v 时，翻转 v 必使异或值反转。v 原来亮就扣掉它的权重，原来暗就加上它的权重。	Quot.sound,propext
+正文与附录	Endpoint.lean	82	Endpoint.at_node	网络的节点表无遗漏和重复。任选一个节点翻一次，该表上的异或总值就反转。	Quot.sound,propext
+正文与附录	Endpoint.lean	86	Endpoint.input_total	从固定入口位、任意初始负内线列表和任意出口位构造的起态，其亮灯奇偶与出口位的异或正是全部入口位的异或。	Quot.sound,propext
+正文与附录	Endpoint.lean	103	Endpoint.step	每次合法的灯位移动或从出口送走一灯，都保持亮灯奇偶与出口位的异或，并严格降低所有亮点的高度总和。	Quot.sound,propext
+正文与附录	Endpoint.lean	124	Endpoint.halt_iff	在给定每个非出口点都有下降方向的网络里，没有合法下一步当且仅当所有节点的违反位全为假。	无
+正文与附录	Endpoint.lean	148	Endpoint.bound	任意 n 步合法运行都保留总异或值，n 加上末势能至多为初势能。末态可以尚有亮灯。	Quot.sound,propext
+正文与附录	Endpoint.lean	156	Endpoint.no_infinite_run	不存在一列按自然数编号的状态，使每对相邻状态之间都是这张网络的合法动作。	Quot.sound,propext
+正文与附录	Endpoint.lean	168	Endpoint.finish	任给初态，至少存在一段有限合法运行抵达无后继状态。此条只说存在，任意合法运行不会无限延续由另一条证明。	Classical.choice,Quot.sound,propext
+正文与附录	Endpoint.lean	179	Endpoint.endpoint	任取入口、起初为负的内线与出口位。从这个起态出发，任意已不能继续的 n 步运行都满足 n 不超过初势能，且末出口位等于入口异或。	Quot.sound,propext
+正文与附录	Endpoint.lean	193	Endpoint.constant_iff_unsat	对任意布尔函数 f，开关位 t 与 f(x) 取逻辑与后，对所有开关和输入给出同一值，当且仅当没有 x 使 f(x) 为真。这里没有编码或时间界。	propext
+正文与附录	Endpoint.lean	203	Endpoint.ghz_no_table	三人各预填 X、Y 两个布尔值，不存在一张表能让 XXX、XYY、YXY、YYX 的异或依次为 0、1、1、1。	无
+正文与附录	Endpoint.lean	220	Endpoint.repeat_segment	一条无限合法轨迹在第 i 步与第 i+p 步回到同一状态且 p 为正时，保留前缀再无限重复这段长度 p 的走法仍合法。	Quot.sound,propext
+正文与附录	Endpoint.lean	249	Endpoint.stable_iff	给定同一目标 y，若有限表覆盖从 s 出发的每条无限轨迹上的所有状态，则每条轨迹各自在某时以后恒读 y，当且仅当任何轨迹上前后两次出现的同一状态都读 y。停机分支需先补环。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	14	Examples.dead_any	只有一个状态、读数恒为假，又没有任何转移时，对任意布尔值 y，“每条无限合法路径最终恒读 y”都成立，因为根本没有无限合法路径。	无
+正文与附录	Examples.lean	18	Examples.completed_dead	给这个读数恒为假的单状态系统补上自环后，“每条无限合法路径最终恒读真”不成立。	无
+正文与附录	Examples.lean	36	Examples.parallel_connected	两个节点之间有三根分别编号的平行线，以布尔值假标记的节点为出口点。在这张图上，每个节点都能沿内线到达出口点，允许走零步。	propext
+正文与附录	Examples.lean	43	Examples.parallel_counts	在两点三平行线图上，按出口点、另一点的顺序写奇偶位。只给内线赋值时，要求 00、11、01 分别有 4、4、0 种填法。若入口奇偶位为 01，再计入出口线，固定出口为正时有 0 种，固定为负时有 4 种。	propext
+正文与附录	Examples.lean	50	Examples.chain_counts	只给链上的内线赋值。单节点无边时，要求偶数个负号有 1 种填法，要求奇数个有 0 种。若每个节点都要求奇数个负号，四节点三边链有 1 种填法，三节点两边链有 0 种。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	69	Examples.disconnected_parity_insufficient	两个孤立节点的入口奇偶位均为 1。两点的入口奇偶位异或为零，却没有任何内线赋值能使两点同时满足要求。	propext
+正文与附录	Examples.lean	97	Examples.same_initial	三节点链 0—1—2 的两根内线均负，出口在 0，出口初正，各点入口奇偶位均为零。按真实接线算出的亮灯集合和出口位，与把同两根负线交给另设的抽象路由表初始化所得的状态相同。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	102	Examples.ghost_one	在允许 2 直接走向 0 的抽象路由表中，从仅 0、2 两点亮且出口为正的初态出发，可以一步到达全部熄灯、出口仍为正的状态。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	110	Examples.ghost_absent	在真实的三节点链 0—1—2 中，不存在任何一根编号内线直接连接 2 和 0。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	118	Examples.real_one_leaves_defect	在真实的三节点链 0—1—2 上，出口在 0，各点入口奇偶位均为零，两根内线初负、出口初正。从此态出发，无论合法走一步到哪一张表，至少还有一盏灯亮。	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	128	Examples.real_two	在真实的三节点链 0—1—2 上，出口在 0，各点入口奇偶位均为零，两根内线初负、出口初正。从此态出发，存在一条恰走两步后再无合法动作的运行。	Classical.choice,Quot.sound,propext
+正文与附录	Facts.lean	15	Facts.join	从 s 经有限步能到 t，从 t 经有限步能到 u，两段就可接成从 s 到 u 的走法。允许零步。	无
+正文与附录	Facts.lean	28	Facts.possible_before	若 s 能到 t，而从 t 起可能看到某个值，那么从 s 起也可能看到它。	无
+正文与附录	Facts.lean	33	Facts.fixed_iff	在指定状态起，问题读数从此固定，当且仅当所有零步或多步能够看到的值恰为当前读数这一个。	无
+正文与附录	Facts.lean	44	Facts.fixed_after	若从 s 起读数已经固定，t 又可由 s 到达，则从 t 起读数也固定，且与 s 相同。	无
+正文与附录	Facts.lean	48	Facts.on_cycle	两个状态能互相到达时，同一读法下，从一边能看到某个值当且仅当从另一边也能看到它。	无
+正文与附录	Facts.lean	54	Facts.new_question_iff	若 s 能到 t，存在一个只根据给定可见读数回答、在 s 还未固定而在 t 已固定的是非题，当且仅当至少一个原来可能的读数从 t 起被排除。	Classical.choice,Quot.sound,propext
+正文与附录	Facts.lean	84	Facts.no_return_iff	若 s 能到 t，允许对完整状态提出任意是非题，则有某个问题在 s 未固定而在 t 已固定，当且仅当从 t 无法回到 s。问题可以依赖这两个状态。	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	71	Farthest.fixed_after_top	在任意节点与线号可判等的有限连通无自环图中固定入口。若 v 是当前最远亮灯之一，内线 e 从 v 连到距出口更近的 w，先翻 e，再任意合法走 n 步，则末态的 e 与最初符号相反。n 可为零，后续无须继续最远优先。	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	127	Farthest.no_high_hit	五层匹配构造中三组等大、队伍覆盖 X 和 Y 且 Z 非空。从规定初态出发，每步任选最远亮灯之一并合法翻线，无论走多少步，都不可能同时让队伍到 z 的线全正、z 到中继的线全负。结论也适用于未停机的前缀。	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	132	Farthest.priority_gap	五层匹配构造中，三组各有 q≥1 个元素。给定完美匹配和任一按当前线态选最近亮灯的函数，从规定初态按此函数选灯，存在一条恰走 10q 步的合格停机运行。若每步改选最远亮灯，则任何有限步后都不能满足同一组指定线值。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	17	FinalAndVisible.longer_prefix	若后来允许的完整历史均属于先前允许的历史，那么后来仍可能交出的任何答案先前也可能交出。这里把前缀变长的效果写成历史集合包含。	无
+正文与附录	FinalAndVisible.lean	23	FinalAndVisible.one_answer	给定每条历史的答案，且符合前缀的历史至少有一条。它们全都交出 a，当且仅当能交出的答案集合恰为单元素 a。	无
+正文与附录	FinalAndVisible.lean	41	FinalAndVisible.prepend	若 s 能一步走到 t，并且从 t 起有一条无限轨迹最终一直读 y，则从 s 起也有这样一条轨迹。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	57	FinalAndVisible.final_before	若 s 有限步可达 t，从 t 起存在一条最终稳定到 y 的无限轨迹，则从 s 起也存在这样一条轨迹。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	63	FinalAndVisible.final_visible	从 s 起若有一条无限轨迹最终恒读 y，则存在某个有限步可达的状态读 y。反过来未必成立。	无
+正文与附录	FinalAndVisible.lean	67	FinalAndVisible.unique_final	若每个状态都有后继，且从 s 出发的每条无限轨迹最终都稳定到给定的 y，则存在最终恒读 a 的轨迹当且仅当 a 等于 y。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	78	FinalAndVisible.eventual_of_singleton	如果每条无限轨迹都在某一时刻后恒定为某值，且能这样出现的最终值恰好只有 y，那么每条无限轨迹都最终恒读 y。	无
+正文与附录	FinalAndVisible.lean	87	FinalAndVisible.waiting_gap	在等待图的 A，唯一可能的最终稳定读数是 0，途中两种布尔值却都能出现，所以当前读数尚未固定。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	112	FinalAndVisible.drop_bound	从 s 起记录 n 次可见读数集合的严格缩小。若一张长 m 的表包含起点的全部可能读数，则 n+1 ≤ m。一次缩小可同时固定多个问题。	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	130	FinalAndVisible.state_bound	若一张长 m 的状态表覆盖从 s 可达的全部状态，则沿轨迹选出的 n 次读数集合严格缩小满足 n+1 ≤ m。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	34	Lengths.expand_collision	若编号内线 e 从较高的亮点 v 连到较低的亮点 w，则存在一段三步合法运行，所得完整线态和从原态只翻 e 一次完全相同。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	71	Lengths.one_step	对任意从 s 到 t 的一次合法翻线，存在非负整数 c，使 Φ(s)=Φ(t)+1+2c。若 c 大于 0，也能恰走三步从 s 到达同一个 t。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	118	Lengths.run_step	若从 s 到 t 有一段 n 步合法运行，就存在非负整数 c，使 Φ(s)=Φ(t)+n+2c。若 c 大于 0，就还有一段 n+2 步的合法运行连接这两个相同端点。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	133	Lengths.add_pairs	若从 s 恰走 n 步能到 t，那么对每个满足 Φ(t)+n+2i≤Φ(s) 的非负整数 i，也能恰走 n+2i 步从 s 到达同一个 t。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	144	Lengths.longest_same_endpoint	只要存在一条从 s 到 t 的合法运行，就能恰走 Φ(s)−Φ(t) 步到达同一个 t。这里允许 t 仍有灯亮着。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	152	Lengths.prefix_interval	若从 s 走 n 步能到完整线态 t，就存在 L≤n，使对所有非负整数 k，恰走 k 步到 t 当且仅当 L≤k≤Φ(s)−Φ(t)，且 k 与 L 同奇偶。t 可以是未停机的中间状态。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	176	Lengths.terminal_interval	若从 s 走 n 步到 t 并且 t 已停机，就存在 L≤n，使对所有非负整数 k，恰走 k 步从 s 到 t 当且仅当 L≤k≤Φ(s)，且 k 与 L 同奇偶。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	220	Lengths.high_legal	若一步按最远亮灯优先规则执行，即使有多个点并列最远，这一步也符合原来的合法翻线规则。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	225	Lengths.high_run_legal	若每一步都选当时离出口最远的一盏亮灯，从 s 走 n 步到 t，那么这也是原规则下一段从 s 到 t 的 n 步合法运行。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	312	Lengths.highest_bound	在 N 个点的连通图上，若每步都选当前最远的一盏亮灯，平局可任选，那么任何这样的运行连同未停机前缀都至多走 N 步。	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	315	Lengths.highest_finishes	给定连通图、固定入口和任意起点，至少存在一条始终优先选最远亮灯的有限运行，在原规则也无下一步的状态停机。	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	14	LogicBridge.completion	只给停点补自环，任意两个状态间的有限步可达性与原来等价。	无
+正文与附录	LogicBridge.lean	30	LogicBridge.prefix_reach	无限合法轨迹上第 n 个状态总能从起点有限步到达，n 可以是 0。	无
+正文与附录	LogicBridge.lean	37	LogicBridge.safe_step	若从 s 开始的所有无限轨迹每个时刻都读 y，则走任意合法一步到 t 后，从 t 开始的所有无限轨迹也都如此。	无
+正文与附录	LogicBridge.lean	51	LogicBridge.safe_iff_fixed	补环后，所有无限轨迹从当下到永远都读 y，当且仅当在原图上当前读 y 且所有可达状态的读数都与当前相同。	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	68	LogicBridge.finite_confirmation	有限表覆盖从 s 可达的所有状态。补环后每条路都能在某时进入从此固定读 y 的状态，当且仅当表长减一可作所有路的统一期限。	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	80	LogicBridge.same_bit_not_same_fixed	在等待图中，任何只读当前一位数值的报告函数，都不能在所有状态上正确判断该读数是否已经固定。	propext
+正文与附录	LogicBridge.lean	101	LogicBridge.asynchronous_meeting	两个布尔值每次取反，从不同起点出发的两条轨迹在相同步数时一直不同，却没有一个只看当前状态的是非题能在两边分别恒定且取值相反，从而永久区分它们。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	194	Matching.budget_matching	三组人数相同，队伍有编号且覆盖每个 x、y。任给非负整数次数，若各 x、y 最多发出一次，各队和各 z 发出总数均不超过收到总数，各队到 z 的次数为偶数，z 到每个中继的次数为奇数，则选出恰向 z 发出两次的队伍就得到完美三维匹配。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	232	Matching.matching_budget	对任一三组等大且覆盖 X、Y 的实例，给定完美匹配。入选队伍的两根来源线各记 1 次、到 z 的线记 2 次，未入选队伍这三根线均记 0 次，所有 z 到中继的线各记 1 次。这组次数满足供需上限和指定的奇偶条件。	Quot.sound,propext
+正文与附录	Matching.lean	341	Matching.descends	在任意按匹配实例构造的图中，每根内线按构造所定的起点和终点，起点的层标恰比终点大 1。这里出口点的层标为 0。	无
+正文与附录	Matching.lean	344	Matching.no_parallel	对任意匹配实例构成的图，若两根编号内线按构造所定的起点相同、终点也相同，那么它们是同一根线。	propext
+正文与附录	Matching.lean	360	Matching.sizes	三组各有 q 个元素，清单中有 m 个队伍编号，每个 x 和 y 都在清单中出现。这里按编号计队伍，允许不同编号给出相同三元组，三组也可以都是空的。按这套构造得到的图有 5q+m+1 个节点和 4q+3m 根内线，通向图外的出口线另计。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	375	Matching.walk	对任一三组等大、队伍覆盖 X 和 Y 的实例，构造图中每个点 v 都有一段到出口点 D 的走法，长度恰等于 v 的层标。D 的层标为 0，最后翻出口线不计入这段路。	Quot.sound,propext
+正文与附录	Matching.lean	389	Matching.connected	对任一三组等大、队伍覆盖 X 和 Y 的实例，构造图中每个节点都能沿内线走到出口点 D。无需假定每个 z 都出现在队伍清单里。	Quot.sound,propext
+正文与附录	Matching.lean	400	Matching.exact_level	在任一匹配实例的构造图中，每个点到出口点 D 的实际最短距离都等于构造时的层标。D、中继、z、队伍点和 x、y 所在层的标号依次为 0、1、2、3、4。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	403	Matching.orientation	对任意匹配实例的构造图，若内线 e 连接 v 和 w，且 w 到出口点的最短距离严格小于 v 的距离，则 e 在构造中指定的起点是 v，终点是 w。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	435	Matching.initial_lights	对任意匹配实例，将内线和出口线全置正，令每个 x、y 的入口奇偶位为 1，其余点为 0。初始时恰好所有 x、y 节点亮灯。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	444	Matching.edge_lights	在匹配构造图中，对任意线态和任意内线，把这根内线变号会恰好翻转其两个端点的亮灭状态。这个等式不要求当时允许执行该动作。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	450	Matching.allowed	在匹配构造图中，任取线态和内线，只要这根线按构造指定的起点亮着，翻转它就构成一步合法修正。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	554	Matching.ledger	从匹配图规定的全正线态合法走任意 n 步，到达的每张表都存在一组非负整数内线计数。各线计数的奇偶与其负号位一致，每个非出口点的当前亮灯数加发出总数，不超过初灯数加收到总数。这里没有要求内线计数之和等于 n。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	612	Matching.pinned_budget	在匹配构造图中，任给满足逐线奇偶和非出口点收支不等式的线态及计数。若队伍到 z 全正、z 到中继全负，取来源线、队伍出线及 z 的两条分支线的计数，即可得到下列限制。每个 x、y 至多发出一次，各队和各 z 的发出次数不超过收到次数，队伍出线次数为偶数，分支线次数为奇数。	Quot.sound,propext
+正文与附录	Matching.lean	645	Matching.necessary	任一三组等大、覆盖 X 和 Y 的匹配实例，若从规定初态合法走 n 步后队伍到 z 的线全正、z 到中继的线全负，则存在完美三维匹配。该时刻可以仍有灯亮着。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	718	Matching.pair_lights	在匹配构造图上，任给线态和队伍 t，按定义把该队 x、y 经各自中继通往 D 的两条四步路线逐线翻完，所有灯中恰好该 x、y 两盏的亮灭状态改变。这里描述线态运算，未假定八步都合法。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	725	Matching.pair_run	在匹配图的任意线态中，若队伍 t 的 x、y 都亮，t、所属的 z 及该 z 的两个中继全暗，则存在恰好 8 步的合法运行，到达先让 x 经第一个中继到 D、再让 y 经第二个中继到 D 所得的线态。无需假设 D 起先暗着或八步后停机。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	739	Matching.pair_via	在匹配构造图中，对任意线态和任意队伍 t、u，把 t 的两条四步路线按定义翻完，u 到所属 z 的线值与原来相同。即使 u 就是 t 也成立。这是线态等式。	propext
+正文与附录	Matching.lean	744	Matching.pair_fan	在匹配构造图中，任给线态、队伍 t、收集点 z 和它的任一中继。按定义翻完 t 的两条四步路线后，若 t 属于 z，则 z 到该中继的线变号，否则保持原值。这里没有附加路线可执行的条件。	propext
+正文与附录	Matching.lean	772	Matching.perfect_size	对任一三组等大的匹配实例，若一份选择使 X、Y、Z 的每个元素都恰好出现一次，则选中的队伍编号数恰好等于 Z 的元素数。	Quot.sound,propext
+正文与附录	Matching.lean	876	Matching.sufficient	对任一覆盖 X、Y 且三组各有 q 个元素的实例，给定完美匹配，就存在从规定初态恰走 8q 步的合法运行，终点没有合法后继，队伍到 z 的线全正、z 到中继的线全负，出口为正。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	881	Matching.partial_prefix_iff	三组等大且每个 x、y 都有候选队伍时，存在一条从规定初态出发的有限合法运行，使队伍到 z 的线全正、z 到中继的线全负，当且仅当存在完美三维匹配。运行可走零步，末态无须停机。	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	890	Matching.partial_terminal_iff	三组等大且每个 x、y 都有候选队伍时，存在从规定初态到达的停机表，满足队伍到 z 的线全正、z 到中继的线全负，当且仅当存在完美三维匹配。这里不限定步数。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	154	MatchingBounds.prefix_lower	在五层匹配构造中，三组各有 q 个元素，队伍覆盖 X 和 Y。从规定初态合法走 n 步后，只要队伍到 z 全正、z 到中继全负，就有 n≥6q。这条声明不要求停机，只给出下界。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	163	MatchingBounds.terminal_lower	在五层匹配构造中，三组各有 q 个元素，队伍覆盖 X 和 Y。若从规定初态合法走 n 步后已经停机，且队伍到 z 全正、z 到中继全负，则 n≥8q。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	183	MatchingBounds.same_terminal_exact	在三组各有 q 个元素的五层匹配构造中，给定完美匹配，存在一张出口为正的合格停机表，使得对每个自然数 k，从规定初态恰走 k 步能到达这同一张表，当且仅当 8q≤k≤10q 且 k 为偶数。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	199	MatchingBounds.hit_iff	在三组各有 q 个元素、队伍覆盖 X 和 Y 的五层匹配构造中，任给自然数 k，允许自由选灯。从规定初态存在恰走 k 步的合格停机运行，当且仅当存在完美匹配、8q≤k≤10q 且 k 是偶数。这里没有预先指定整张停机表。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	41	MatchingExample.noTable	在只允许 000、011、101、110 四支队伍的清单中，四个是否入选的布尔值无论怎样填写，都不能使三组中每个人恰好入选一次。	propext
+正文与附录	MatchingExample.lean	45	MatchingExample.no	在只允许 000、011、101、110 的五层图中，从规定初态出发，不存在任何有限步数能让所有队伍到 z 的线均为正且所有 z 到中继的线均为负。即使不要求停机也不行。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	54	MatchingExample.yes	把原清单中的 110 替换为 111，得到 000、011、101、111 四支队伍。相应五层图从规定初态出发，存在一条恰好 16 步的合法运行，停机时满足所有指定线值且出口为正。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	59	MatchingExample.size_check	清单为 000、011、101、110 时，按五层构造得到的图恰有 20 根内线和 15 个节点。内线数不含通向图外的出口线。	Quot.sound,propext
+正文与附录	MatchingExample.lean	72	MatchingExample.static	在 000、011、101、110 四队图上，把通向 000 和 110 的四根来源线填负，其余来源线和全部队伍到 z 的线填正，中继前后的线全负，出口为正。这张表没有合法后继，且满足全部指定线值。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	79	MatchingExample.fake_unreachable	在 000、011、101、110 四队图中，从规定初态出发，无论走多少步，都不能到达那张把 000 和 110 的来源线填负、其余来源线填正、队伍出线全正、中继两侧全负且出口为正的表。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	105	MatchingExample.yes_added	保留 000、011、101、110 四支队伍，再加入 111。相应五层图从规定初态出发，存在一条恰好 16 步的合法运行，停机时满足所有指定线值且出口为正。	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	110	MatchingExample.size_added	在 000、011、101、110 的基础上另加 111，所得五队图恰有 23 根内线和 16 个节点。内线数不含通向图外的出口线。	Quot.sound,propext
+正文与附录	Paths.lean	69	Paths.route_exists	在连通图上，从任意点 v 出发都存在一条逐层下降至出口点、再经出口线到图外的完整路径。这里不要求 v 目前亮着。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	79	Paths.each_route_exits	每条完整下降路径的翻线记录中，出口位都等于 1，即该路径对出口的翻转贡献为奇数次。这里的位记录变化，不代表出口的最终符号。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	172	Paths.decompose	若从 s 合法走到 t 并已停机，就能给每个初亮点各选一条完整下降路径，使全部路径的逐线异或恰为 s 与 t 的逐线差，包含出口。该等式不要求保留原来的执行步数。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	241	Paths.walk_nearest	若 v 是当前最近的一盏亮灯，则对任意从 v 出发的完整下降路径 p，存在一段步数恰等于 v 所在层数的合法运行，使线态按 p 的记录逐位翻转，结束时只有 v 的灯由亮变暗，其他灯的亮灭与开始时相同。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	283	Paths.schedule	任给每盏初灯各一条完整下降路径，暗点贡献全零。存在一条步数恰等于初始势能的合法运行，停机时整张线态等于初态与全部路径记录逐位异或的结果。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	328	Paths.terminal_iff_paths	从 s 能到达完整线态 t 并在 t 停机，当且仅当能给每盏初灯各选一条完整下降路径，使这些路径的逐线异或，包括出口，正好等于 s 和 t 的逐线差。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	410	Paths.possible_iff	给定要读的内线及是否计入出口，从 v 出发有完整下降路径使被选线的翻转奇偶为 b，当且仅当 v 是出口点且 b 等于计入出口的标志，或存在一根下行线 e 到 w，使 w 的后续路径能给出 b 与 e 的入选标志的异或值。	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	444	Paths.fixed_product_iff	固定起点、要读的内线和是否计入出口。所有可达停机表上该组符号乘积相同，当且仅当每个初亮点都不可能同时拥有一条被选线经过次数为奇数的完整路径和一条为偶数的完整路径。	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	52	Plan.commute	对任意两项翻线指令，只计算它们对完整线态的作用，先后交换得到的线态相同。这里不检查两种顺序能否合法执行。	Quot.sound
+正文与附录	Plan.lean	63	Plan.perm_effect	从同一个线态出发，只要两份指令清单互为排列，按清单翻线得到的完整线态就相同。这里没有假定它们能按列出的顺序实际执行。	Quot.sound,propext
+正文与附录	Plan.lean	67	Plan.perm_balance	给定起止亮灭分布，若一份指令清单在各点都满足“初灯数＋流入次数＝末灯数＋流出次数＋非负偶数”，则任意重排后的清单也满足这些等式。	Quot.sound,propext
+正文与附录	Plan.lean	275	Plan.executes	若从 s 出发按清单所列顺序逐步执行都合法，则存在一条步数等于清单长度的真实运行，末态恰为从 s 按清单翻线算出的完整线态。	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	282	Plan.arrange	若清单里的每项都是实际下行线或从出口点翻出口，且每点都满足“初始亮灯数＋流入次数＝目标亮灯数＋流出次数＋一个非负偶数”，则至少存在一种排列，能从给定初态合法执行全部指令，包括每次重复。	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	302	Plan.schedule	若清单中各项符合接线和方向规则，且初始亮灭与给定目标亮灭符合逐点收支条件，就能按合法顺序走完与清单等长的步数，到达按该清单计算出的完整线态。定理没有指定执行顺序。	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	308	Plan.needs	若存在从 s 到 t 的 n 步合法运行，就存在一份长度为 n 的清单，指令都符合接线和方向，逐点收支与起止灯态相符，从 s 按清单计算出的整张线态正好是 t。	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	332	Plan.reachable_iff	恰走 n 步从 s 到达完整线态 t，当且仅当存在长度为 n 的指令清单，每项都符合接线与下降或出口规则，逐点收支成立，且从 s 按清单翻线所得完整线态等于 t。允许 t 未停机。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	37	Projected.propagate_iff	从点 v 开始沿下行线传播，能把记录 a 变为 z，当且仅当存在一条从 v 到图外的完整下降路径，使 a 逐位异或该路径在所观察内线上的翻转记录后等于 z。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	67	Projected.transition_iff	处理指定点 v 时能把记录 a 变为 z，当且仅当存在符合初灯标志的贡献，作用到 a 后得到 z。初亮点贡献一条完整下降路径在观察内线上的变化，初暗点贡献全零。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	98	Projected.process_iff	给定没有重复点的列表，按列表处理能把记录 a 变为 z，当且仅当能给列表里的每个初亮点各选一条完整下降路径、给每个初暗点取零贡献，并使所有贡献在观察内线上的异或把 a 变为 z。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	137	Projected.projected_terminal_iff	从 s 的实际观察位和初灯分布出发，按顶点列表递推能得到记录 z，当且仅当从 s 有一个可达停机终局，在全部观察内线上恰好读到 z。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	173	Projected.cut_fixed	若能给点分两侧、把出口点标为 0，且每根可翻内线被选中恰好对应两端异侧，那么从同一起点可达的任意两张停机表上，所选内线的符号乘积相同。同层线的选取不限。	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	235	Projected.reduced_iff	假设观察线都已指定，每根漏看的指定线各有一个包含它、其余入选线都已观察的割证书，并给定一张从 s 可达的参考停机表。存在符合全部指定内线的可达停机表，当且仅当每根漏看指定线的给定割证书上，目标乘积都与参考表相同，且观察位递推能从 s 的读数得到目标读数。	Classical.choice,Quot.sound,propext
+正文与附录	Quantum.lean	26	QuantumAudit.mermin_bound	三人各给 X、Y 两种设置预填一个正负号。对全部 64 张确定性表，按表中答案算出的两项 Mermin 和 M₀、M₁ 各自都只能取 ＋2 或 −2。	无
+正文与附录	Quantum.lean	44	QuantumAudit.mixture_coefficients	任给 0 至 7 中的设置编号 x 和输出编号 a，在 64 张表中筛出对 x 输出 a 的表。把各表的 1、M₀、M₁、M₀M₁ 分别求和，得到 (8, 8qt₀(x), 8qt₁(x), 0)。q 是三人输出的乘积，t₀、t₁ 是 x 在两项 Mermin 和中的系数。	无
+正文与附录	Quantum.lean	61	QuantumAudit.mermin_operator	用 X、Y 的三体张量积组成 M₀＋iM₁ 所对应的算符。对行列编号 0 至 7，只有第 0 行第 7 列为 8，其余项全为零，即 8|000⟩⟨111|。	无
+正文与附录	Quantum.lean	84	QuantumAudit.same_projector	任取乘积 q 为 ＋1 或 −1，令 B 为整体投影的 2 倍，Fₐ 为各个 X 三元结果投影的 8 倍。在行列 0 至 7 内，将乘积为 q 的 Fₐ 相加得到 4B，且 B²＝2B。	无
+正文与附录	Quantum.lean	90	QuantumAudit.fine_projectors	对编号 0 至 7 的每个 X 三元结果 a，把对应投影放大 8 倍得到整数矩阵 Fₐ。行列 0 至 7 上逐项有 Fₐ²＝8Fₐ，除回缩放因子后投影的平方等于自身。	无
+正文与附录	Quantum.lean	94	QuantumAudit.fine_orthogonal	对 0 至 7 中任意两个不同的 X 三元结果编号，将各自的投影放大 8 倍后相乘，所得矩阵在行列 0 至 7 上每一项都是零。	无
+正文与附录	Quantum.lean	110	QuantumAudit.masks_equal_iff	任给一个元素类型有零值的 8×8 数组和整数 q，行列按 X 三元结果编号 0 至 7 排列。保留乘积为 q 的整个方块与只保留它的对角线得到同一数组，当且仅当该块内每个非对角元素都为零。块外都填零。	无
+正文与附录	Quantum.lean	136	QuantumAudit.two_updates	令 g 为正相 GHZ 态密度矩阵的 2 倍，B 为正乘积投影的 2 倍，Fₐ 为各 X 三元结果投影的 8 倍。在行列 0 至 7 上，BgB＝4g，所有正乘积结果的 FₐgFₐ 之和为 16B。恢复测后矩阵时，BgB 除以 8，该和除以 128。	无
+正文与附录	Quantum.lean	143	QuantumAudit.future_test	令 g 为正相 GHZ 态密度矩阵的 2 倍，B 为正乘积投影的 2 倍。在行列 0 至 7 内，g 与 B 的迹分别为 2 和 8，编号 0、7 两个对角元之和各为 2，g² 与 B² 的迹分别为 4 和 16。	无
+正文与附录	Questions.lean	10	Questions.title_iff	每个输入都至少有一条合法完整运行，并已给定其最终读数。所有输入的所有合法运行都交出目标值，等价于每个输入的合法最终答案集恰好等于只含该目标值的集合。	无
+正文与附录	Questions.lean	26	Questions.cannot_decode	存在两个不同的标签给出相同读数时，没有一个固定的解码函数能只看这一读数、又在两种情况下都还原出相应标签。	无
+正文与附录	Questions.lean	33	Questions.endpoint_memory	给出一张两两不同的返回标签表，每个标签都能由某条合法闭路实现。若只凭回到基点时的记忆总能答对，覆盖所有返回记忆的表长就不能小于标签表长。无需在中间状态上假设等变性。	Classical.choice,Quot.sound,propext
+正文与附录	Questions.lean	63	Questions.endpoint_attained	若列出的标签已覆盖每条闭路的返回答案，存在只存表内标签、用恒等函数读取的记录方案。这里已知每条闭路应交出的标签，没有对测出标签的装置作成本估计。	无
+正文与附录	Questions.lean	70	Questions.exhaustive_iff	当候选表覆盖全部候选时，按给定布尔函数检查，表中有候选通过当且仅当存在一个通过检查的候选。	Quot.sound,propext
+正文与附录	Questions.lean	76	Questions.exhaustive_same	针对同一布尔验证函数，两份清单都列全候选时，清单上是否有一项通过的答案相同。顺序和重复次数不影响结论，不给出耗时界。	Quot.sound,propext
+正文与附录	ReadingExamples.lean	9	ReadingExamples.order	任给候选集和两个固定条件，对每个对象，先按第一个条件再按第二个条件筛选后仍被保留，当且仅当交换筛选次序后它也被保留。	无
+正文与附录	ReadingExamples.lean	17	ReadingExamples.twice	对任意候选集、任意固定条件和任意对象，连续按这个条件筛两次后仍被保留，当且仅当筛一次后就被保留。	无
+正文与附录	ReadingExamples.lean	25	ReadingExamples.six	对任意自然数 a，从 2、3、6 中先保留偶数，再保留能被 3 整除的数，a 留到最后当且仅当 a＝6。	无
+正文与附录	ReadingExamples.lean	49	ReadingExamples.starts_blank	无论输入位 x 和选定位 b 是什么，时刻 0 的两格都空着，时刻 1 的左格已写入 b，右格仍空着。	无
+正文与附录	ReadingExamples.lean	53	ReadingExamples.left_fixed	对任意输入位 x、选定位 b 和自然数 n，时刻 n＋1 的左格都写着 b。	无
+正文与附录	ReadingExamples.lean	57	ReadingExamples.different_left	固定任意输入位 x，分别选择 b＝1 和 b＝0。在任意同一时刻 n＋1，两条记录的左格内容都不同，其中 n 是自然数。	无
+正文与附录	ReadingExamples.lean	62	ReadingExamples.same_relation	任给输入位 x 和选定位 b，从时刻 2 起，两格都有值。每个时刻问“两格是否不同”，得到的布尔值都等于 x。	propext
+正文与附录	Records.lean	12	Records.agree_if_meet	若同一个问题在两个起点分别都已固定，并且从二者各自能到同一状态，那么两个起点给出的答案相同。	无
+正文与附录	Records.lean	19	Records.separation_iff	存在一个只读 h 的布尔问题能永久区分 s 和 t，即在两边各自固定且答案不同，当且仅当两边未来读数集没有交集。两边步数可不同，问题未必可计算。	Classical.choice,Quot.sound,propext
+正文与附录	Records.lean	39	Records.full_state_iff	可以读完整状态时，有一个问题能永久区分两边，当且仅当没有任何一个状态能从两个起点分别到达。	Classical.choice,Quot.sound,propext
+正文与附录	Records.lean	53	Records.closed_certificate_iff	从 s 起读数不变，当且仅当有一批状态包含 s、对每一步的全部合法后继封闭，且都与 s 同读。未要求这批状态有限。	无
+正文与附录	SingleShot.lean	15	SingleShot.from_measurements	正相 GHZ 输入且第一次测得正乘积时，对每个编号 0 至 7 的 Z 串，甲的整数化测后矩阵对应对角元等于甲的计数，乙的对应对角元等于乙的计数乘 16。整数矩阵分别除以 8 和 128 后，两边概率都是各自计数除以 8。	无
+正文与附录	SingleShot.lean	20	SingleShot.z_counts	对编号 0 至 7 的每个 Z 串，甲在 000、111 上的计数各为 4，其余为 0。乙的八个计数全为 1。各计数除以 8 就是相应概率。	无
+正文与附录	SingleShot.lean	24	SingleShot.different_cases	以 8 为分母，读到 001 时甲、乙的概率分子分别为 0 和 1，读到 000 时分别为 4 和 1。因此 001 能排除甲，000 两台都可能给出。	无
+正文与附录	SingleShot.lean	33	SingleShot.best_on_z	两台仪器先验各半，固定最后测 Z。编号 129 的规则只在 000 或 111 时猜甲，其余猜乙，得 14 分。编号 0 至 255 的全部确定性判别规则得分都不超过 14。得分除以 16，最高猜对率为 7/8。	无
+正文与附录	Stability.lean	14	Durable.serial_closed	只给无后继的点补上自环，得到的关系在每一点都至少有一个后继。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	20	Durable.has_path	每个点都有合法后继，就能从任意指定起点构造至少一条无限合法轨迹。这里用选择原理，不保证得到可执行的选路算法。	Classical.choice
+正文与附录	Stability.lean	41	Durable.target_unique	每个点都有后继。如果从同一起点出发的全部轨迹最终都读 a，又都最终读 b，那么 a 与 b 相等。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	49	Durable.repeat_in_prefix	序列的第 0 至 m 项若都属于某张长 m 的表，则存在 0 ≤ i < j ≤ m 使这两项相等。表里可有重复。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	71	Durable.suffix	从合法轨迹的第 k 个状态起，把此后的状态重新从 0 编号，得到从这个状态出发的合法轨迹。	无
+正文与附录	Stability.lean	75	Durable.splice	一条轨迹走到第 i 个状态，换接任一条以该状态起步的合法无限轨迹，拼接后仍是原起点的一条合法无限轨迹。	Quot.sound,propext
+正文与附录	Stability.lean	94	Durable.safe_later	若在轨迹第 i 个状态上，每种无限延续从当下起都读 y，则对该轨迹第 j 个状态也成立，只要 j 不早于 i。	Quot.sound,propext
+正文与附录	Stability.lean	103	Durable.deadline_cert	若每条无限轨迹从指定的同一时刻 N 起一直读 y，则每条无限轨迹上都能走到这样一个状态。从该状态开始的每条无限延续从当下起都读 y。	Quot.sound,propext
+正文与附录	Stability.lean	110	Durable.cert_clean	若每条无限轨迹最终能到达一个从当下起沿所有无限延续均读 y 的状态，则一条无限轨迹上只要有状态重复出现，从第一次出现起，该轨迹此后的每一步都读 y。	Quot.sound,propext
+正文与附录	Stability.lean	125	Durable.clean_bound	若所有无限轨迹上的状态都落在一张长 m 的表里，并且每当一条无限轨迹上有状态重复时从首次出现起该轨迹一直读 y，则 m−1 是统一期限。自然数减法在 0 截断。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	132	Durable.exact_criteria	给定长 m 的表，覆盖所有无限轨迹经过的状态，目标 y 固定。四项等价。逐条无限轨迹终会走到一个从当下起沿所有无限延续都读 y 的状态。每条无限轨迹一旦有状态重复，从首次出现起便一直读 y。所有无限轨迹有共同期限。取自然数的 m−1 就够，减法在 0 截断。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	143	Durable.dead_end	只有一个点、没有边、恒读假的图没有无限轨迹，因此“所有无限轨迹最终读真”真空成立。给这个停点补环以后该断言为假。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	167	Durable.three_states	等待图从 A 开始，每条路最终都读 0。并非每条路都能走到可确认的状态，也不存在统一期限。	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	210	Durable.sharp_chain	从 0 走向 m，抵达后停在 m 的链上，每条轨迹只经过 0 至 m。只在末点读真时，N 是统一期限当且仅当 N 至少为 m。	Quot.sound,propext
+正文与附录	Timed.lean	29	Timed.full_length_iff	对任意只看停机表的条件 Q，从 s 出发存在某个步数能停机并满足 Q，当且仅当存在恰走 Φ(s) 步后停机并满足 Q 的运行。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	50	Timed.predicate_interval	若从 s 至少有一次停机满足只看末态的条件 Q，就存在一个能成功的步数 L。对每个非负整数 k，恰走 k 步能停机并满足 Q，当且仅当 L≤k≤Φ(s)，且 k 与 Φ(s) 同奇偶。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	91	Timed.erase_choice	若从 s 到 t 有一条遵守给定选点函数的 n 步运行，去掉选点限制后，仍是从 s 到 t 的 n 步合法运行。这里不要求函数总选最近灯。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	225	Timed.guided_terminal_iff	任意固定一个按当前线态选择最近亮灯的函数，仍允许选下行线。指定的完整线态 t 从 s 可达且停机，当且仅当遵守该函数能恰走 Φ(s) 步到同一个 t，且 t 已无合法下一步。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	237	Timed.guided_hit_iff	任意固定一个按当前线态选择最近亮灯的函数。对只看停机表的条件 Q，原规则下存在满足 Q 的停机运行，当且仅当按该函数选灯也存在恰走 Φ(s) 步后停机并满足 Q 的运行。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	249	Timed.priority_exists	给定连通图和固定入口，存在一个以当前完整线态为输入的选点函数。只要有灯亮，它就选择离出口最近的一盏亮灯。无灯亮时不限制返回哪个点。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	269	Timed.guided_clock	对任意按当前线态选择最近亮灯的函数，若遵守它从 s 走 n 步到 t，就有 Φ(s)=Φ(t)+n。即使 t 尚未停机也成立。	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	302	Timed.guided_finish_length	对任意按当前线态选择最近亮灯的函数，若遵守它从 s 走 n 步到 t，且 t 没有合法下一步，则 n 恰等于初始势能 Φ(s)。	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	31	TimedMatching.initial_cost	三组各有 q 个元素且每个 x、y 都有候选队伍时，按原匹配接线与全正初始线态，所有初亮点到图外的距离之和恰好为 10q。出口点到图外算 1 步。	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	51	TimedMatching.perfect_iff_ten	三组各有 q 个元素、队伍覆盖 X 和 Y 时，存在完美匹配，当且仅当从五层图的规定初态出发，存在恰走 10q 步的合格停机运行。这里只指定步数，仍可自由选灯。	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	57	TimedMatching.perfect_iff_priority_ten	三组各有 q 个元素且队伍覆盖 X 和 Y。任意固定一个按当前线态选点、有灯时总选最近亮灯的函数，仍允许选下行线。存在完美匹配，当且仅当从规定初态按这个函数能走出一条恰好 10q 步的合格停机运行。	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	68	TimedMatching.same_terminal_lengths	对三组各有 q 个元素的匹配构造，给定完美匹配，可以先选定一张出口为正的合格停机表，使得对每个满足 0≤j≤q 的整数 j，都存在从规定初态走 8q+2j 步到这同一张表的合法运行。此处只保证所列长度都能实现。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	12	Facts.join	独立对照文件中重新定义的同名引理。零步或多步的可达性可以首尾相接。	无
+独立对照	FactsComparison.lean	48	FactsComparison.failure_iff	固定关系 A 中的一步 s 到 t。存在在 s 为真、在 t 为假且在 t 的全部 A 后继也都为假的命题，当且仅当没有反向一步 t 到 s。	无
+独立对照	FactsComparison.lean	65	FactsComparison.fan_frame	Fan 命题 20 中的公式对所有命题赋值与起点都有效，当且仅当关系 A 是对称的。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	81	FactsComparison.local_comparison	已知 s 可达 t。存在从未固定变为固定的完整状态布尔问题，当且仅当在可达关系下能找出在 s 为真、在 t 及它可达的所有点上为假的命题。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	100	FactsComparison.recover	对固定可达状态对，用上面的对照论证重新得到，存在新增固定问题当且仅当不能按原规则返回。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	104	FactsComparison.global_comparison	Fan 的对称性公式在整个可达关系上有效，当且仅当每一对可达状态间都不产生新的固定布尔问题。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	119	FactsComparison.inverse	对任意整数，先加一再减一、先减一再加一都回到原数。它只说明两个函数互逆。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	124	FactsComparison.monotone_path	合法一步只允许加一时，任何零步或多步能从 a 到达的整数 b 都满足 a ≤ b。	Quot.sound,propext
+独立对照	FactsComparison.lean	131	FactsComparison.shift_fresh	对任意整数 x，只能加一且能读完整数值时，走到 x+1 就有某个过去未固定的是非题变得固定。	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	142	FactsComparison.parity_no_gain	同样只允许加一。对每个整数 x，不存在只读奇偶、在 x 还未固定却在 x+1 已固定的是非题。	Quot.sound,propext

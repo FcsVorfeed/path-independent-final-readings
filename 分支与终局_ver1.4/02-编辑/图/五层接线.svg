@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="201" viewBox="0 0 660 201" role="img" aria-label="从左到右为五层。初灯 x 和 y 通向同一队伍点 t，t 到 z 的线须保持为正，z 向两个中继的线须变成负号。两个中继都通向 D。" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<title>三维匹配对应的五层网络局部图</title>
+<rect width="660" height="201" fill="white"/>
+<g fill="#466674" font-size="15">
+<text x="53" y="23">第 5 层</text><text x="182" y="23">第 4 层</text><text x="310" y="23">第 3 层</text><text x="442" y="23">第 2 层</text><text x="571" y="23">第 1 层</text>
+</g>
+<path d="M19 36H620" stroke="#c7dad6"/>
+<g fill="none" stroke-width="2.55" stroke-linecap="round">
+<path d="M53 78L182 119L53 160M442 78L571 119L442 160M571 119H645" stroke="#869ca5"/>
+<path d="M182 119H310" stroke="#09655e" stroke-width="3.5"/>
+<path d="M442 78L310 119L442 160" stroke="#a54a2a" stroke-width="3.5"/>
+</g>
+<path d="M650 119L639 114V124Z" fill="#869ca5"/>
+<g fill="#fff" stroke="#173e51" stroke-width="1.8">
+<circle cx="182" cy="119" r="18"/><circle cx="310" cy="119" r="18"/>
+<circle cx="442" cy="78" r="18"/><circle cx="442" cy="160" r="18"/>
+<circle cx="571" cy="119" r="18"/>
+</g>
+<g fill="#fff3e8" stroke="#a54a2a" stroke-width="1.9">
+<circle cx="53" cy="78" r="22"/><circle cx="53" cy="160" r="22"/>
+<circle cx="53" cy="78" r="17.5"/><circle cx="53" cy="160" r="17.5"/>
+</g>
+<g font-family="Georgia, Times New Roman, serif" font-weight="500" font-size="23" font-style="italic" fill="#122f3d">
+<text x="53" y="84" fill="#a54a2a">x</text><text x="53" y="166" fill="#a54a2a">y</text>
+<text x="182" y="125">t</text><text x="310" y="125">z</text>
+<text x="442" y="84">a</text><text x="442" y="166">b</text><text x="571" y="126">D</text>
+</g>
+<g font-size="16" fill="#426673">
+<text x="182" y="164">队伍</text><text x="441" y="125">中继</text><text x="623" y="103">出口</text>
+</g>
+<g font-size="17" font-weight="600">
+<text x="247" y="101" fill="#09655e">偶数次</text>
+<text x="373" y="75" fill="#a54a2a">奇数次</text>
+<text x="373" y="174" fill="#a54a2a">奇数次</text>
+</g>
+</svg>

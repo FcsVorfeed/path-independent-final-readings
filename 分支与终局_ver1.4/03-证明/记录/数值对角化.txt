@@ -1,0 +1,5 @@
+Exact spectra, noise and X readout: 44 graphs, 647 subsets x 5 rates = 3235 cases
+Subsets by cycle dimension: {0: 545, 1: 89, 2: 12, 3: 1}
+K2,3: D=3*(1-2p)^4/4, overlapping cycle covariance a^4-a^8 for a=1-2p (8 rates)
+Triangle + square, p=1/4: optimal D=1/16; all-plus decision alone attains 25/512
+Optional NumPy eigvalsh: 600 graphs/subsets x 3 rates, k=[0, 1, 2, 3, 4, 5, 6], max error 1.11e-15

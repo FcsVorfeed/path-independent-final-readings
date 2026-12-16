@@ -1,0 +1,8 @@
+/.gitattributes text eol=lf
+/README.md text eol=lf
+
+# 版本目录使用原始字节，以便在不同平台核对 SHA256SUMS.txt。
+分支与终局_ver*/** -text
+分支与终局_ver*/03-证明/记录/*.txt whitespace=cr-at-eol
+*.pdf binary
+*.docx binary
