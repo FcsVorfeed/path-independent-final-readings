@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 146" width="640" height="146" role="img"><title>In the five-vertex network, u and v can each descend via a or b to the outlet D. The bold edges ua, va, aD are observed.</title>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#48677a"/></marker></defs>
+<style>text {font-family:"Segoe UI",Arial,sans-serif;fill:#1e3b4a;font-size:15px} .nm{font-weight:700;font-size:17px}.node {fill:#f9fcfb;stroke:#497181;stroke-width:1.7}.on{fill:#e2f2f0;stroke:#137369;stroke-width:2}.hot{fill:#fff1e1;stroke:#b15a22;stroke-width:1.8}.arrow{stroke:#48677a;stroke-width:1.8;fill:none;marker-end:url(#arrow)}.line{stroke:#607e8a;stroke-width:1.8;fill:none}.read{stroke:#b2521a;stroke-width:3.6;fill:none}.warn{fill:#944015;font-weight:650}.dim{fill:#456376;font-size:14px}</style>
+<path class="line" d="M23 28 H84 M23 118 H84 M84 28 L236 118 L367 73 M84 118 H236 M367 73 H414"/>
+<path class="read" d="M84 28 H236 L367 73 M84 118 L236 28"/>
+<g text-anchor="middle"><text x="39" y="20" class="warn">−</text><text x="39" y="110" class="warn">−</text>
+<circle cx="84" cy="28" r="21" class="on"/><circle cx="84" cy="28" r="16" class="on"/><text x="84" y="34" class="nm">u</text>
+<circle cx="84" cy="118" r="21" class="on"/><circle cx="84" cy="118" r="16" class="on"/><text x="84" y="124" class="nm">v</text>
+<circle cx="236" cy="28" r="18" class="hot"/><text x="236" y="34" class="nm">a</text>
+<circle cx="236" cy="118" r="18" class="node"/><text x="236" y="124" class="nm">b</text>
+<circle cx="367" cy="73" r="18" class="node"/><text x="367" y="79" class="nm">D</text></g>
+<path d="M437 31H468" class="read"/><text x="479" y="36" class="warn">Read ua, va, aD</text><path d="M437 67H468" class="line"/><text x="479" y="72">Ignore other edges</text>
+<text x="437" y="108" class="dim">No vertex at the crossing</text><text x="437" y="132" class="dim">Variable edges start at +1</text></svg>

@@ -1,0 +1,1341 @@
+Blocks.lean  L16
+Blocks.first_length {A : Type} (f : Nat → A) (n : Nat) : (Blocks.first f n).length = n
+
+Blocks.lean  L51
+Blocks.deep_child {A : Type} {Bad : List A → Prop} {xs acts : List A} (cover : ∀ (a : A), a ∈ acts)
+  (h : Blocks.Deep Bad xs) : ∃ a, Blocks.Deep Bad (xs ++ [a])
+
+Blocks.lean  L76
+Blocks.unbounded_iff_infinite {A : Type} {Bad : List A → Prop} {acts : List A} (cover : ∀ (a : A), a ∈ acts)
+  (closed : Blocks.PrefixClosed Bad) : Blocks.Unbounded Bad ↔ ∃ f, ∀ (n : Nat), Bad (Blocks.first f n)
+
+Blocks.lean  L97
+Blocks.uniform_tail_iff {A : Type} {Bad : List A → Prop} {acts : List A} (cover : ∀ (a : A), a ∈ acts)
+  (closed : Blocks.PrefixClosed Bad) :
+  (∀ (f : Nat → A), ∃ n, ¬Bad (Blocks.first f n)) ↔ ∃ N, ∀ (word : List A), N ≤ word.length → ¬Bad word
+
+Blocks.lean  L115
+Blocks.uniform_level_iff {A : Type} {Bad : List A → Prop} {acts : List A} (cover : ∀ (a : A), a ∈ acts)
+  (closed : Blocks.PrefixClosed Bad) :
+  (∀ (f : Nat → A), ∃ n, ¬Bad (Blocks.first f n)) ↔ ∃ N, ∀ (word : List A), word.length = N → ¬Bad word
+
+Blocks.lean  L143
+Blocks.single_step (a : Bool) (x : Nat × Nat) : Blocks.mass (Blocks.update a x) ≤ 4 * Blocks.mass x
+
+Blocks.lean  L148
+Blocks.two_steps (a b : Bool) (x : Nat × Nat) :
+  2 * Blocks.mass (Blocks.update b (Blocks.update a x)) ≤ 16 * Blocks.mass x
+
+Blocks.lean  L154
+Blocks.word_bound (word : List Bool) (x : Nat × Nat) :
+  Blocks.mass (Blocks.evolve word x) * 2 ^ (word.length / 2) ≤ 4 ^ word.length * Blocks.mass x
+
+Blocks.lean  L176
+Blocks.no_loss_iff (word : List Bool) : Blocks.NoLoss word ↔ word.length < 2
+
+Blocks.lean  L197
+Blocks.no_loss_closed : Blocks.PrefixClosed Blocks.NoLoss
+
+Blocks.lean  L204
+Blocks.still_positive (word : List Bool) (x : Nat × Nat) (pos : 0 < Blocks.mass x) :
+  0 < Blocks.mass (Blocks.evolve word x)
+
+Blocks.lean  L214
+Blocks.sharp_bound (n a : Nat) : Blocks.mass (Blocks.evolve (List.replicate n false) (a, 0)) * 2 ^ (n / 2) = 4 ^ n * a
+
+Branches.lean  L28
+Branches.no_common_fixed {G S : Type} {act : G → S → S} (tr : Branches.Transitive act) {a b : S} (diff : a ≠ b) :
+  ¬∃ x, ∀ (g : G), act g x = x
+
+Branches.lean  L37
+Branches.no_frozen_label {G S M : Type} {act : G → S → S} {label : M → S} (tr : Branches.Transitive act) {a b : S}
+  (diff : a ≠ b) (nonempty : Nonempty M) : ¬Branches.Covariant act (fun x m => m) label
+
+Branches.lean  L43
+Branches.invariant_on_reach {G S R : Type} {act : G → S → S} {read : S → R} (inv : Branches.Invariant act read)
+  {x y : S} (r : Branches.Reach act x y) : read y = read x
+
+Branches.lean  L49
+Branches.invariant_constant {G S R : Type} {act : G → S → S} {read : S → R} (tr : Branches.Transitive act)
+  (inv : Branches.Invariant act read) (x y : S) : read x = read y
+
+Branches.lean  L55
+Branches.label_reachable {G S M : Type} {act : G → S → S} {update : G → M → M} {label : M → S}
+  (tr : Branches.Transitive act) (cov : Branches.Covariant act update label) (m : M) (y : S) :
+  ∃ g, label (update g m) = y
+
+Branches.lean  L60
+Branches.label_surjective {G S M : Type} {act : G → S → S} {update : G → M → M} {label : M → S}
+  (tr : Branches.Transitive act) (cov : Branches.Covariant act update label) (nonempty : Nonempty M) :
+  Function.Surjective label
+
+Branches.lean  L87
+Branches.memory_bound {G S M : Type} {act : G → S → S} {update : G → M → M} {label : M → S}
+  (tr : Branches.Transitive act) (cov : Branches.Covariant act update label) (nonempty : Nonempty M) {xs : List S}
+  {ys : List M} (unique : xs.Nodup) (cover : ∀ (m : M), m ∈ ys) : xs.length ≤ ys.length
+
+Branches.lean  L96
+Branches.identity_attains {G S : Type} (act : G → S → S) (xs : List S) :
+  Branches.Covariant act act id ∧ List.map id xs = xs
+
+Branches.lean  L104
+Branches.shift_transitive (n : Nat) : Branches.Transitive (Branches.shift n)
+
+Branches.lean  L111
+Branches.cycle_two : Branches.shift 1 1 0 = 1 ∧ Branches.shift 1 1 1 = 0
+
+Branches.lean  L113
+Branches.cycle_three : Branches.shift 2 1 0 = 1 ∧ Branches.shift 2 1 1 = 2 ∧ Branches.shift 2 1 2 = 0
+
+Coherence.lean  L14
+Coherence.cancel_left {E : Type} (a b : EdgeLift.Wires E) : Counting.translate a b = Coherence.zero ↔ a = b
+
+Coherence.lean  L23
+Coherence.exchange {E : Type} (a b : EdgeLift.Wires E) : Counting.translate a b = Counting.translate b a
+
+Coherence.lean  L30
+Coherence.outside_add {E : Type} (seen : E → Bool) (a b : EdgeLift.Wires E) :
+  Coherence.outside seen (Counting.translate a b) =
+    Counting.translate (Coherence.outside seen a) (Coherence.outside seen b)
+
+Coherence.lean  L42
+Coherence.same_block {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (seen : E → Bool) (a b : EdgeLift.Wires E) :
+  Coherence.kernel g seen (Counting.translate a b) ↔
+    Counting.syndrome g a = Counting.syndrome g b ∧ Coherence.outside seen a = Coherence.outside seen b
+
+Coherence.lean  L52
+Coherence.off_diagonal {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (seen : E → Bool) (a : EdgeLift.Wires E) :
+  (∃ b, b ≠ a ∧ Counting.syndrome g b = Counting.syndrome g a ∧ Coherence.outside seen b = Coherence.outside seen a) ↔
+    ∃ c, c ≠ Coherence.zero ∧ Coherence.kernel g seen c
+
+Coherence.lean  L70
+Coherence.maps_fibres {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (corr : EdgeLift.Wires E)
+  (fromBit toBit : V → Bool) (ok : ∀ (v : V), Counting.syndrome g corr v = (fromBit v ^^ toBit v))
+  (a : EdgeLift.Wires E) :
+  (Counting.syndrome g (Counting.translate corr a) = toBit ↔ Counting.syndrome g a = fromBit) ∧
+    Counting.translate corr (Counting.translate corr a) = a
+
+Coherence.lean  L82
+Coherence.correction_exists {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) [DecidableEq E]
+  (hc : EdgeLift.Connected g) (fromBit toBit : V → Bool) :
+  ∃ corr,
+    ∀ (a : EdgeLift.Wires E), Counting.syndrome g (Counting.translate corr a) = toBit ↔ Counting.syndrome g a = fromBit
+
+Coherence.lean  L91
+Coherence.equal_blocks {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) [DecidableEq E]
+  [DecidableEq ((V → Bool) × EdgeLift.Wires E)] (seen : E → Bool) (a : EdgeLift.Wires E) :
+  Counting.multiplicity (Counting.allWires g) (Coherence.key g seen) (Coherence.key g seen a) =
+    Counting.multiplicity (Counting.allWires g) (Coherence.key g seen) (Coherence.key g seen Coherence.zero)
+
+Counting.lean  L50
+Counting.assignments_length {X : Type} [DecidableEq X] (xs : List X) : (Counting.assignments xs).length = 2 ^ xs.length
+
+Counting.lean  L93
+Counting.assignments_cover {X : Type} [DecidableEq X] {xs : List X} (covers : ∀ (x : X), x ∈ xs) (b : X → Bool) :
+  b ∈ Counting.assignments xs
+
+Counting.lean  L97
+Counting.assignments_unique {X : Type} [DecidableEq X] {xs : List X} (nd : xs.Nodup) : (Counting.assignments xs).Nodup
+
+Counting.lean  L120
+Counting.allWires_length {V E : Type} [DecidableEq E] (g : EdgeLift.Graph V E) :
+  (Counting.allWires g).length = 2 ^ (g.edges.length + 1)
+
+Counting.lean  L125
+Counting.allWires_cover {V E : Type} [DecidableEq E] (g : EdgeLift.Graph V E) (s : EdgeLift.Wires E) :
+  s ∈ Counting.allWires g
+
+Counting.lean  L131
+Counting.allWires_unique {V E : Type} [DecidableEq E] (g : EdgeLift.Graph V E) : (Counting.allWires g).Nodup
+
+Counting.lean  L181
+Counting.uniform_partition {X Y : Type} [DecidableEq Y] (xs : List X) {ys : List Y} (nd : ys.Nodup)
+  (all : ∀ (y : Y), y ∈ ys) (f : X → Y) (k : Nat) (equal : ∀ (y : Y), Counting.multiplicity xs f y = k) :
+  xs.length = ys.length * k
+
+Counting.lean  L191
+Counting.equal_via {X Y : Type} [DecidableEq Y] {xs : List X} (nd : xs.Nodup) (all : ∀ (z : X), z ∈ xs) (f : X → Y)
+  (x y : Y) (move : X → X) (twice : ∀ (a : X), move (move a) = a) (swap : ∀ (a : X), y = f (move a) ↔ x = f a) :
+  Counting.multiplicity xs f x = Counting.multiplicity xs f y
+
+Counting.lean  L220
+Counting.balanced_iff {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (input : V → Bool) (s : EdgeLift.Wires E) :
+  (∀ (v : V), (EdgeLift.view g input s).bad v = false) ↔ Counting.syndrome g s = input
+
+Counting.lean  L227
+Counting.twice {E : Type} (a b : EdgeLift.Wires E) : Counting.translate a (Counting.translate a b) = b
+
+Counting.lean  L248
+Counting.add_syndrome {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (a b : EdgeLift.Wires E) (v : V) :
+  Counting.syndrome g (Counting.translate a b) v = (Counting.syndrome g a v ^^ Counting.syndrome g b v)
+
+Counting.lean  L260
+Counting.realizable {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) [DecidableEq E] (hc : EdgeLift.Connected g)
+  (b : V → Bool) : ∃ s, Counting.syndrome g s = b
+
+Counting.lean  L264
+Counting.same_size {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) [DecidableEq E] [DecidableEq (V → Bool)]
+  (hc : EdgeLift.Connected g) (x y : V → Bool) :
+  Counting.multiplicity (Counting.allWires g) (Counting.syndrome g) x =
+    Counting.multiplicity (Counting.allWires g) (Counting.syndrome g) y
+
+Counting.lean  L294
+Counting.fiber_size {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) [DecidableEq (V → Bool)]
+  (hc : EdgeLift.Connected g) (b : V → Bool) :
+  g.vertices.length ≤ g.edges.length + 1 ∧
+    Counting.multiplicity (Counting.allWires g) (Counting.syndrome g) b = 2 ^ (g.edges.length + 1 - g.vertices.length)
+
+Counting.lean  L307
+Counting.fits_iff {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (b : V → Bool) (s : EdgeLift.Wires E) :
+  Counting.fits g b s = true ↔ Counting.syndrome g s = b
+
+Counting.lean  L312
+Counting.fits_output {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (b : V → Bool) (s : EdgeLift.Wires E) (yes : Counting.fits g b s = true) : s.output = Endpoint.parity g.vertices b
+
+Counting.lean  L321
+Counting.incompatible {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (b : V → Bool) (out : Bool) (wrong : out ≠ Endpoint.parity g.vertices b) : Counting.constrained g b out = 0
+
+Counting.lean  L327
+Counting.both_outputs {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (b : V → Bool) :
+  Counting.constrained g b false + Counting.constrained g b true = 2 ^ (g.edges.length + 1 - g.vertices.length)
+
+Counting.lean  L337
+Counting.fixed_output_count {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E)
+  (hc : EdgeLift.Connected g) (b : V → Bool) (out : Bool) :
+  Counting.constrained g b out =
+    if out = Endpoint.parity g.vertices b then 2 ^ (g.edges.length + 1 - g.vertices.length) else 0
+
+Counting.lean  L361
+Counting.interior_count {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E)
+  (hc : EdgeLift.Connected g) (b : V → Bool) :
+  Counting.interior g b =
+    if Endpoint.parity g.vertices b = false then 2 ^ (g.edges.length + 1 - g.vertices.length) else 0
+
+Diamond.lean  L53
+Diamond.connected : EdgeLift.Connected Diamond.net
+
+Diamond.lean  L63
+Diamond.distances (v : Diamond.Node) : EdgeLift.distance Diamond.net Diamond.connected v = Diamond.dist v
+
+Diamond.lean  L89
+Diamond.route_one : Diamond.trace [Diamond.flipLine Diamond.Line.SR] Diamond.first
+
+Diamond.lean  L97
+Diamond.route_two :
+  Diamond.trace [Diamond.flipLine Diamond.Line.RD, Diamond.flipLine Diamond.Line.SR, Diamond.flipLine Diamond.Line.RD]
+    Diamond.first
+
+Diamond.lean  L107
+Diamond.route_three :
+  Diamond.trace
+    [Diamond.flipLine Diamond.Line.RD, Diamond.out, Diamond.flipLine Diamond.Line.SR, Diamond.flipLine Diamond.Line.RD,
+      Diamond.out]
+    Diamond.first
+
+Diamond.lean  L119
+Diamond.route_four :
+  Diamond.trace [Diamond.flipLine Diamond.Line.SL, Diamond.flipLine Diamond.Line.LD, Diamond.flipLine Diamond.Line.RD]
+    Diamond.second
+
+Diamond.lean  L129
+Diamond.signs :
+  Diamond.first.output = false ∧
+    Diamond.second.output = false ∧ ∀ (e : Diamond.Line), Diamond.first.bit e = !Diamond.second.bit e
+
+Diamond.lean  L144
+Diamond.initial_energy : Lengths.potential Diamond.net Diamond.connected Diamond.req Diamond.initial = 5
+
+Diamond.lean  L160
+Diamond.stopped_iff (t : EdgeLift.Wires Diamond.Line) : Diamond.stopped t ↔ t = Diamond.first ∨ t = Diamond.second
+
+Diamond.lean  L189
+Diamond.lengths_first (k : Nat) : Diamond.reachable k Diamond.first ↔ k = 1 ∨ k = 3 ∨ k = 5
+
+Diamond.lean  L199
+Diamond.lengths_second (k : Nat) : Diamond.reachable k Diamond.second ↔ k = 3 ∨ k = 5
+
+Diamond.lean  L214
+Diamond.all_terminals (k : Nat) (t : EdgeLift.Wires Diamond.Line) :
+  Diamond.reachable k t ∧ Diamond.stopped t ↔
+    t = Diamond.first ∧ (k = 1 ∨ k = 3 ∨ k = 5) ∨ t = Diamond.second ∧ (k = 3 ∨ k = 5)
+
+EdgeLift.lean  L21
+EdgeLift.below_cons {V : Type} (x : V) (xs : List V) (h : V → Nat) (v : V) :
+  EdgeLift.below (x :: xs) h v = EdgeLift.below xs h v + if h x < h v then 1 else 0
+
+EdgeLift.lean  L25
+EdgeLift.below_mono {V : Type} (xs : List V) (h : V → Nat) {u v : V} (lt : h u < h v) :
+  EdgeLift.below xs h u ≤ EdgeLift.below xs h v
+
+EdgeLift.lean  L32
+EdgeLift.rank_strict {V : Type} (xs : List V) (h : V → Nat) {u v : V} (mem : u ∈ xs) (lt : h u < h v) :
+  EdgeLift.rank xs h u < EdgeLift.rank xs h v
+
+EdgeLift.lean  L78
+EdgeLift.rank_sum_twice {V : Type} (xs : List V) (h : V → Nat) :
+  (Endpoint.weight (EdgeLift.rank xs h) xs fun x => true) * 2 ≤ xs.length * (xs.length + 1)
+
+EdgeLift.lean  L90
+EdgeLift.weights_le {V : Type} (xs : List V) (h : V → Nat) (d : V → Bool) :
+  Endpoint.weight h xs d ≤ Endpoint.weight h xs fun x => true
+
+EdgeLift.lean  L98
+EdgeLift.ranked_run {V : Type} [DecidableEq V] {g : Endpoint.Network V} {s t : Endpoint.State V} {n : Nat}
+  (r : Endpoint.Run g n s t) : Endpoint.Run (EdgeLift.ranked g) n s t
+
+EdgeLift.lean  L109
+EdgeLift.triangular_bound {V : Type} [DecidableEq V] {g : Endpoint.Network V} {s t : Endpoint.State V} {n : Nat}
+  (r : Endpoint.Run g n s t) : n ≤ g.nodes.length * (g.nodes.length + 1) / 2
+
+EdgeLift.lean  L160
+EdgeLift.shortest {V E : Type} (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) (v : V) :
+  EdgeLift.ToPort g v (EdgeLift.distance g hc v) ∧ ∀ (m : Nat), EdgeLift.ToPort g v m → EdgeLift.distance g hc v ≤ m
+
+EdgeLift.lean  L164
+EdgeLift.dist_port {V E : Type} (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) : EdgeLift.distance g hc g.port = 0
+
+EdgeLift.lean  L167
+EdgeLift.closer {V E : Type} (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) (v : V) (ne : v ≠ g.port) :
+  ∃ w, (∃ e, EdgeLift.Joins g e v w) ∧ EdgeLift.distance g hc w < EdgeLift.distance g hc v
+
+EdgeLift.lean  L188
+EdgeLift.unit_drop {V E : Type} (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) {v w : V}
+  (link : (EdgeLift.machine g hc).route v w) : (EdgeLift.machine g hc).height w + 1 = (EdgeLift.machine g hc).height v
+
+EdgeLift.lean  L251
+EdgeLift.view_start {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) (input : V → Bool)
+  (s : EdgeLift.Wires E) :
+  EdgeLift.view g input s = Endpoint.start (EdgeLift.machine g hc) input (EdgeLift.negatives g s.bit g.edges) s.output
+
+EdgeLift.lean  L264
+EdgeLift.view_output {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (input : V → Bool) (s : EdgeLift.Wires E) :
+  EdgeLift.view g input (EdgeLift.outputFlip s) =
+    { bad := Endpoint.flip g.port (EdgeLift.view g input s).bad, lamp := !s.output }
+
+EdgeLift.lean  L286
+EdgeLift.view_edge {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) [DecidableEq E] (input : V → Bool)
+  (s : EdgeLift.Wires E) {e : E} {u w : V} (joined : EdgeLift.Joins g e u w) :
+  EdgeLift.view g input (EdgeLift.edgeFlip e s) =
+    { bad := Endpoint.flip w (Endpoint.flip u (EdgeLift.view g input s).bad), lamp := s.output }
+
+EdgeLift.lean  L334
+EdgeLift.step_projects {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} (m : EdgeLift.Repair g hc input s t) :
+  Endpoint.Move (EdgeLift.machine g hc) (EdgeLift.view g input s) (EdgeLift.view g input t)
+
+EdgeLift.lean  L345
+EdgeLift.step_lifts {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {a : Endpoint.State V}
+  (m : Endpoint.Move (EdgeLift.machine g hc) (EdgeLift.view g input s) a) :
+  ∃ t, EdgeLift.Repair g hc input s t ∧ EdgeLift.view g input t = a
+
+EdgeLift.lean  L353
+EdgeLift.stop_iff {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} :
+  (¬∃ t, EdgeLift.Repair g hc input s t) ↔ ¬∃ a, Endpoint.Move (EdgeLift.machine g hc) (EdgeLift.view g input s) a
+
+EdgeLift.lean  L363
+EdgeLift.run_projects {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t) :
+  Endpoint.Run (EdgeLift.machine g hc) n (EdgeLift.view g input s) (EdgeLift.view g input t)
+
+EdgeLift.lean  L380
+EdgeLift.run_lifts {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {n : Nat} {a : Endpoint.State V}
+  (r : Endpoint.Run (EdgeLift.machine g hc) n (EdgeLift.view g input s) a) :
+  ∃ t, EdgeLift.Repairs g hc input n s t ∧ EdgeLift.view g input t = a
+
+EdgeLift.lean  L384
+EdgeLift.prefix_bound {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t) :
+  n ≤ g.vertices.length * (g.vertices.length + 1) / 2
+
+EdgeLift.lean  L389
+EdgeLift.no_infinite {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (input : V → Bool) (f : Nat → EdgeLift.Wires E) : ¬∀ (n : Nat), EdgeLift.Repair g hc input (f n) (f (n + 1))
+
+EdgeLift.lean  L396
+EdgeLift.can_finish {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (input : V → Bool) (s : EdgeLift.Wires E) :
+  ∃ n t, EdgeLift.Repairs g hc input n s t ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+
+EdgeLift.lean  L403
+EdgeLift.edge_endpoint {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t)
+  (stop : ¬∃ u, EdgeLift.Repair g hc input t u) :
+  n ≤ g.vertices.length * (g.vertices.length + 1) / 2 ∧ t.output = Endpoint.parity g.vertices input
+
+EdgeLift.lean  L473
+EdgeLift.worst_length {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (input : V → Bool) (s : EdgeLift.Wires E) :
+  have k := Endpoint.energy (EdgeLift.machine g hc) (EdgeLift.view g input s);
+  (∀ (n : Nat) (t : EdgeLift.Wires E), EdgeLift.Repairs g hc input n s t → n ≤ k) ∧
+    ∃ t, EdgeLift.Repairs g hc input k s t ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+
+EdgeLift.lean  L485
+EdgeLift.sharp_energy_bound {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E)
+  (hc : EdgeLift.Connected g) (input : V → Bool) (s : EdgeLift.Wires E) :
+  Endpoint.energy (EdgeLift.machine g hc) (EdgeLift.view g input s) ≤ g.vertices.length * (g.vertices.length + 1) / 2
+
+EdgeLift.lean  L535
+EdgeLift.chain_walk (n : Nat) (v : Fin (n + 1)) : EdgeLift.ToPort (EdgeLift.chain n) v ↑v
+
+EdgeLift.lean  L544
+EdgeLift.chain_connected (n : Nat) : EdgeLift.Connected (EdgeLift.chain n)
+
+EdgeLift.lean  L556
+EdgeLift.chain_distance (n : Nat) (v : Fin (n + 1)) : EdgeLift.distance (EdgeLift.chain n) ⋯ v = ↑v
+
+EdgeLift.lean  L580
+EdgeLift.chain_energy (n : Nat) :
+  Endpoint.energy (EdgeLift.machine (EdgeLift.chain n) ⋯)
+      (EdgeLift.view (EdgeLift.chain n) (fun x => true) (EdgeLift.chain_start n)) =
+    (n + 1) * (n + 2) / 2
+
+EdgeLift.lean  L598
+EdgeLift.chain_attains (n : Nat) :
+  ∃ t,
+    EdgeLift.Repairs (EdgeLift.chain n) ⋯ (fun x => true) ((n + 1) * (n + 2) / 2) (EdgeLift.chain_start n) t ∧
+      ¬∃ u, EdgeLift.Repair (EdgeLift.chain n) ⋯ (fun x => true) t u
+
+Endpoint.lean  L38
+Endpoint.outside {V : Type} [DecidableEq V] (xs : List V) (h : V → Nat) (d : V → Bool) (v : V) (absent : ¬v ∈ xs) :
+  Endpoint.parity xs (Endpoint.flip v d) = Endpoint.parity xs d ∧
+    Endpoint.weight h xs (Endpoint.flip v d) = Endpoint.weight h xs d
+
+Endpoint.lean  L48
+Endpoint.change {V : Type} [DecidableEq V] (xs : List V) (h : V → Nat) (d : V → Bool) (v : V) (nd : xs.Nodup)
+  (mem : v ∈ xs) :
+  Endpoint.parity xs (Endpoint.flip v d) = !Endpoint.parity xs d ∧
+    (Endpoint.weight h xs (Endpoint.flip v d) + if d v = true then h v else 0) =
+      Endpoint.weight h xs d + if d v = true then 0 else h v
+
+Endpoint.lean  L82
+Endpoint.at_node {V : Type} [DecidableEq V] (g : Endpoint.Network V) (d : V → Bool) (v : V) :
+  Endpoint.parity g.nodes (Endpoint.flip v d) = !Endpoint.parity g.nodes d
+
+Endpoint.lean  L86
+Endpoint.input_total {V : Type} [DecidableEq V] (g : Endpoint.Network V) (inputs : V → Bool) (edges : List (V × V))
+  (lamp : Bool) : Endpoint.total g (Endpoint.start g inputs edges lamp) = Endpoint.parity g.nodes inputs
+
+Endpoint.lean  L103
+Endpoint.step {V : Type} [DecidableEq V] {g : Endpoint.Network V} {s t : Endpoint.State V} (m : Endpoint.Move g s t) :
+  Endpoint.total g t = Endpoint.total g s ∧ Endpoint.energy g t < Endpoint.energy g s
+
+Endpoint.lean  L124
+Endpoint.halt_iff {V : Type} [DecidableEq V] (g : Endpoint.Network V) (s : Endpoint.State V) :
+  (¬∃ t, Endpoint.Move g s t) ↔ ∀ (v : V), s.bad v = false
+
+Endpoint.lean  L148
+Endpoint.bound {V : Type} [DecidableEq V] {g : Endpoint.Network V} {s t : Endpoint.State V} {n : Nat}
+  (r : Endpoint.Run g n s t) : Endpoint.total g t = Endpoint.total g s ∧ n + Endpoint.energy g t ≤ Endpoint.energy g s
+
+Endpoint.lean  L156
+Endpoint.no_infinite_run {V : Type} [DecidableEq V] (g : Endpoint.Network V) (f : Nat → Endpoint.State V) :
+  ¬∀ (i : Nat), Endpoint.Move g (f i) (f (i + 1))
+
+Endpoint.lean  L168
+Endpoint.finish {V : Type} [DecidableEq V] (g : Endpoint.Network V) (s : Endpoint.State V) :
+  ∃ n t, Endpoint.Run g n s t ∧ ¬∃ u, Endpoint.Move g t u
+
+Endpoint.lean  L179
+Endpoint.endpoint {V : Type} [DecidableEq V] (g : Endpoint.Network V) (inputs : V → Bool) (edges : List (V × V))
+  (lamp : Bool) {s : Endpoint.State V} {n : Nat} (r : Endpoint.Run g n (Endpoint.start g inputs edges lamp) s)
+  (stop : ¬∃ t, Endpoint.Move g s t) :
+  n ≤ Endpoint.energy g (Endpoint.start g inputs edges lamp) ∧ s.lamp = Endpoint.parity g.nodes inputs
+
+Endpoint.lean  L193
+Endpoint.constant_iff_unsat {A : Type} (f : A → Bool) :
+  (∀ (x y : A) (t u : Bool), (t && f x) = (u && f y)) ↔ ¬∃ x, f x = true
+
+Endpoint.lean  L203
+Endpoint.ghz_no_table :
+  ¬∃ xa xb xc ya yb yc,
+      (xa ^^ xb ^^ xc) = false ∧ (xa ^^ yb ^^ yc) = true ∧ (ya ^^ xb ^^ yc) = true ∧ (ya ^^ yb ^^ xc) = true
+
+Endpoint.lean  L220
+Endpoint.repeat_segment {X : Type} {R : X → X → Prop} {s : X} {f : Nat → X} (ok : Endpoint.Path R s f) (i p : Nat)
+  (hp : 0 < p) (back : f (i + p) = f i) : Endpoint.Path R s fun n => f (Endpoint.rewind i p n)
+
+Endpoint.lean  L249
+Endpoint.stable_iff {X Y : Type} (R : X → X → Prop) (s : X) (q : X → Y) (y : Y) (xs : List X)
+  (finite : ∀ (f : Nat → X), Endpoint.Path R s f → ∀ (n : Nat), f n ∈ xs) :
+  (∀ (f : Nat → X), Endpoint.Path R s f → ∃ N, ∀ (n : Nat), N ≤ n → q (f n) = y) ↔
+    ∀ (f : Nat → X), Endpoint.Path R s f → ∀ (i j : Nat), i < j → f i = f j → q (f i) = y
+
+Examples.lean  L14
+Examples.dead_any (y : Bool) : Examples.anyOutput Examples.dead y
+
+Examples.lean  L18
+Examples.completed_dead : ¬Examples.anyOutput (fun x x_1 => True) true
+
+Examples.lean  L36
+Examples.parallel_connected : EdgeLift.Connected Examples.parallel
+
+Examples.lean  L43
+Examples.parallel_counts :
+  (Counting.interior Examples.parallel fun x => false) = 4 ∧
+    (Counting.interior Examples.parallel fun x => true) = 4 ∧
+      (Counting.interior Examples.parallel fun b => b) = 0 ∧
+        Counting.constrained Examples.parallel (fun b => b) false = 0 ∧
+          Counting.constrained Examples.parallel (fun b => b) true = 4
+
+Examples.lean  L50
+Examples.chain_counts :
+  (Counting.interior (EdgeLift.chain 0) fun x => false) = 1 ∧
+    (Counting.interior (EdgeLift.chain 0) fun x => true) = 0 ∧
+      (Counting.interior (EdgeLift.chain 3) fun x => true) = 1 ∧
+        (Counting.interior (EdgeLift.chain 2) fun x => true) = 0
+
+Examples.lean  L69
+Examples.disconnected_parity_insufficient :
+  (Endpoint.parity Examples.disconnected.vertices fun x => true) = false ∧
+    (Counting.interior Examples.disconnected fun x => true) = 0
+
+Examples.lean  L97
+Examples.same_initial : Examples.initial = Endpoint.start Examples.ghost Examples.req [(0, 1), (1, 2)] false
+
+Examples.lean  L102
+Examples.ghost_one : Endpoint.Move Examples.ghost Examples.initial { bad := fun x => false, lamp := false }
+
+Examples.lean  L110
+Examples.ghost_absent : ¬∃ e, EdgeLift.Joins (EdgeLift.chain 2) e 2 0
+
+Examples.lean  L118
+Examples.real_one_leaves_defect (t : EdgeLift.Wires (Fin 2))
+  (m : EdgeLift.Repair (EdgeLift.chain 2) ⋯ Examples.req Examples.s t) :
+  ∃ v, (EdgeLift.view (EdgeLift.chain 2) Examples.req t).bad v = true
+
+Examples.lean  L128
+Examples.real_two :
+  ∃ t,
+    EdgeLift.Repairs (EdgeLift.chain 2) ⋯ Examples.req 2 Examples.s t ∧
+      ¬∃ u, EdgeLift.Repair (EdgeLift.chain 2) ⋯ Examples.req t u
+
+Facts.lean  L15
+Facts.join {X : Type} {R : X → X → Prop} {s t u : X} (h : Facts.Reach R s t) (k : Facts.Reach R t u) : Facts.Reach R s u
+
+Facts.lean  L28
+Facts.possible_before {X Y : Type} {R : X → X → Prop} {s t : X} {read : X → Y} {y : Y} (h : Facts.Reach R s t)
+  (p : Facts.Possible R read t y) : Facts.Possible R read s y
+
+Facts.lean  L33
+Facts.fixed_iff {X Y : Type} (R : X → X → Prop) (read : X → Y) (s : X) :
+  Facts.Fixed R read s ↔ ∀ (y : Y), Facts.Possible R read s y ↔ y = read s
+
+Facts.lean  L44
+Facts.fixed_after {X Y : Type} {R : X → X → Prop} {s t : X} {read : X → Y} (h : Facts.Reach R s t)
+  (f : Facts.Fixed R read s) : Facts.Fixed R read t ∧ read t = read s
+
+Facts.lean  L48
+Facts.on_cycle {X Y : Type} {R : X → X → Prop} {s t : X} {read : X → Y} {y : Y} (h : Facts.Reach R s t)
+  (back : Facts.Reach R t s) : Facts.Possible R read s y ↔ Facts.Possible R read t y
+
+Facts.lean  L54
+Facts.new_question_iff {X Y : Type} {R : X → X → Prop} {s t : X} (read : X → Y) (h : Facts.Reach R s t) :
+  (∃ q, ¬Facts.Fixed R (q ∘ read) s ∧ Facts.Fixed R (q ∘ read) t) ↔
+    ∃ v, Facts.Possible R read s v ∧ ¬Facts.Possible R read t v
+
+Facts.lean  L84
+Facts.no_return_iff {X : Type} {R : X → X → Prop} {s t : X} (h : Facts.Reach R s t) :
+  (∃ q, ¬Facts.Fixed R q s ∧ Facts.Fixed R q t) ↔ ¬Facts.Reach R t s
+
+Farthest.lean  L71
+Farthest.fixed_after_top {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {e : E} {v w : V} {n : Nat}
+  (top : Lengths.Top g hc input s v) (link : EdgeLift.Joins g e v w)
+  (lt : EdgeLift.distance g hc w < EdgeLift.distance g hc v)
+  (run : EdgeLift.Repairs g hc input n (EdgeLift.edgeFlip e s) t) : t.bit e = !s.bit e
+
+Farthest.lean  L127
+Farthest.no_high_hit {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {t : EdgeLift.Wires (Matching.Wire Z T)} {n : Nat} (z₀ : Z)
+  (run : Lengths.HighRun (Matching.graph I) ⋯ Matching.inputs n Matching.initial t) : ¬Matching.pin t
+
+Farthest.lean  L132
+Farthest.priority_gap {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (z₀ : Z) {p : T → Bool} (perfect : Matching.Perfect I p)
+  (pick : EdgeLift.Wires (Matching.Wire Z T) → Matching.Node X Y Z T)
+  (pr : Timed.Priority (Matching.graph I) ⋯ Matching.inputs pick) :
+  (∃ t,
+      Timed.Guided (Matching.graph I) ⋯ Matching.inputs pick (10 * I.zs.items.length) Matching.initial t ∧
+        Matching.Stop I t ∧ Matching.pin t) ∧
+    ¬∃ n t, Lengths.HighRun (Matching.graph I) ⋯ Matching.inputs n Matching.initial t ∧ Matching.pin t
+
+FinalAndVisible.lean  L17
+FinalAndVisible.longer_prefix {Y History : Type} {before after : History → Prop} {outcome : History → Y}
+  (refine : ∀ (π : History), after π → before π) (a : Y) :
+  FinalAndVisible.answers after outcome a → FinalAndVisible.answers before outcome a
+
+FinalAndVisible.lean  L23
+FinalAndVisible.one_answer {Y History : Type} (Here : History → Prop) (outcome : History → Y) (a : Y)
+  (extendsTo : ∃ π, Here π) :
+  (∀ (π : History), Here π → outcome π = a) ↔ ∀ (b : Y), FinalAndVisible.answers Here outcome b ↔ b = a
+
+FinalAndVisible.lean  L41
+FinalAndVisible.prepend {X Y : Type} {R : X → X → Prop} {q : X → Y} {s t : X} {y : Y} (step : R s t)
+  (h : FinalAndVisible.endsAt R q t y) : FinalAndVisible.endsAt R q s y
+
+FinalAndVisible.lean  L57
+FinalAndVisible.final_before {X Y : Type} {R : X → X → Prop} {q : X → Y} {s t : X} {y : Y} (path : Facts.Reach R s t)
+  (h : FinalAndVisible.endsAt R q t y) : FinalAndVisible.endsAt R q s y
+
+FinalAndVisible.lean  L63
+FinalAndVisible.final_visible {X Y : Type} {R : X → X → Prop} {q : X → Y} {s : X} {y : Y}
+  (h : FinalAndVisible.endsAt R q s y) : Facts.Possible R q s y
+
+FinalAndVisible.lean  L67
+FinalAndVisible.unique_final {X Y : Type} {R : X → X → Prop} {q : X → Y} {s : X} {y : Y} (total : ∀ (x : X), ∃ z, R x z)
+  (all : Durable.Eventual R s q y) (a : Y) : FinalAndVisible.endsAt R q s a ↔ a = y
+
+FinalAndVisible.lean  L78
+FinalAndVisible.eventual_of_singleton {X Y : Type} {R : X → X → Prop} {q : X → Y} {s : X} {y : Y}
+  (each : ∀ (f : Nat → X), Endpoint.Path R s f → ∃ a N, ∀ (k : Nat), N ≤ k → q (f k) = a)
+  (only : ∀ (a : Y), FinalAndVisible.endsAt R q s a ↔ a = y) : Durable.Eventual R s q y
+
+FinalAndVisible.lean  L87
+FinalAndVisible.waiting_gap :
+  (∀ (b : Bool), FinalAndVisible.endsAt Durable.arrows Durable.read Durable.Place.A b ↔ b = false) ∧
+    (∀ (b : Bool), Facts.Possible Durable.arrows Durable.read Durable.Place.A b) ∧
+      ¬Facts.Fixed Durable.arrows Durable.read Durable.Place.A
+
+FinalAndVisible.lean  L112
+FinalAndVisible.drop_bound {X Y : Type} {R : X → X → Prop} {q : X → Y} {s : X} {n : Nat}
+  (chain : FinalAndVisible.Drops R q s n) (ys : List Y) (covers : ∀ (a : Y), Facts.Possible R q s a → a ∈ ys) :
+  n + 1 ≤ ys.length
+
+FinalAndVisible.lean  L130
+FinalAndVisible.state_bound {X Y : Type} {R : X → X → Prop} {q : X → Y} {s : X} {n : Nat}
+  (chain : FinalAndVisible.Drops R q s n) (xs : List X) (covers : ∀ (u : X), Facts.Reach R s u → u ∈ xs) :
+  n + 1 ≤ xs.length
+
+Lengths.lean  L34
+Lengths.expand_collision {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s : EdgeLift.Wires E} {v w : V} {e : E}
+  (lit : (EdgeLift.view g input s).bad v = true) (paired : (EdgeLift.view g input s).bad w = true)
+  (joined : EdgeLift.Joins g e v w) (toward : EdgeLift.distance g hc w < EdgeLift.distance g hc v) :
+  EdgeLift.Repairs g hc input 3 s (EdgeLift.edgeFlip e s)
+
+Lengths.lean  L71
+Lengths.one_step {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} (r : EdgeLift.Repair g hc input s t) :
+  ∃ c,
+    Lengths.potential g hc input s = Lengths.potential g hc input t + 1 + 2 * c ∧
+      (0 < c → EdgeLift.Repairs g hc input 3 s t)
+
+Lengths.lean  L118
+Lengths.run_step {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t) :
+  ∃ c,
+    Lengths.potential g hc input s = Lengths.potential g hc input t + n + 2 * c ∧
+      (0 < c → EdgeLift.Repairs g hc input (n + 2) s t)
+
+Lengths.lean  L133
+Lengths.add_pairs {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t) (i : Nat)
+  (bound : Lengths.potential g hc input t + n + 2 * i ≤ Lengths.potential g hc input s) :
+  EdgeLift.Repairs g hc input (n + 2 * i) s t
+
+Lengths.lean  L144
+Lengths.longest_same_endpoint {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat}
+  (r : EdgeLift.Repairs g hc input n s t) :
+  EdgeLift.Repairs g hc input (Lengths.potential g hc input s - Lengths.potential g hc input t) s t
+
+Lengths.lean  L152
+Lengths.prefix_interval {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat}
+  (r : EdgeLift.Repairs g hc input n s t) :
+  ∃ lo,
+    lo ≤ n ∧
+      ∀ (k : Nat),
+        EdgeLift.Repairs g hc input k s t ↔
+          lo ≤ k ∧ Lengths.potential g hc input t + k ≤ Lengths.potential g hc input s ∧ k % 2 = lo % 2
+
+Lengths.lean  L176
+Lengths.terminal_interval {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat}
+  (r : EdgeLift.Repairs g hc input n s t) (halt : ¬∃ u, EdgeLift.Repair g hc input t u) :
+  ∃ lo,
+    lo ≤ n ∧
+      ∀ (k : Nat), EdgeLift.Repairs g hc input k s t ↔ lo ≤ k ∧ k ≤ Lengths.potential g hc input s ∧ k % 2 = lo % 2
+
+Lengths.lean  L220
+Lengths.high_legal {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} (r : Lengths.HighStep g hc input s t) : EdgeLift.Repair g hc input s t
+
+Lengths.lean  L225
+Lengths.high_run_legal {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : Lengths.HighRun g hc input n s t) :
+  EdgeLift.Repairs g hc input n s t
+
+Lengths.lean  L312
+Lengths.highest_bound {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (run : Lengths.HighRun g hc input n s t) : n ≤ g.vertices.length
+
+Lengths.lean  L315
+Lengths.highest_finishes {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E)
+  (hc : EdgeLift.Connected g) (input : V → Bool) (s : EdgeLift.Wires E) :
+  ∃ n t, Lengths.HighRun g hc input n s t ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+
+LogicBridge.lean  L14
+LogicBridge.completion {X : Type} (R : X → X → Prop) (s t : X) : Facts.Reach (Durable.closed R) s t ↔ Facts.Reach R s t
+
+LogicBridge.lean  L30
+LogicBridge.prefix_reach {X : Type} {R : X → X → Prop} {s : X} {f : Nat → X} (path : Endpoint.Path R s f) (n : Nat) :
+  Facts.Reach R s (f n)
+
+LogicBridge.lean  L37
+LogicBridge.safe_step {X Y : Type} {R : X → X → Prop} {s t : X} {q : X → Y} {y : Y} (safe : Durable.Safe R q y s)
+  (step : R s t) : Durable.Safe R q y t
+
+LogicBridge.lean  L51
+LogicBridge.safe_iff_fixed {X Y : Type} (R : X → X → Prop) (s : X) (q : X → Y) (y : Y) :
+  Durable.Safe (Durable.closed R) q y s ↔ Facts.Fixed R q s ∧ q s = y
+
+LogicBridge.lean  L68
+LogicBridge.finite_confirmation {X Y : Type} (R : X → X → Prop) (s : X) (q : X → Y) (y : Y) (xs : List X)
+  (covers : ∀ (u : X), Facts.Reach R s u → u ∈ xs) :
+  (∀ (f : Nat → X), Endpoint.Path (Durable.closed R) s f → ∃ n, Facts.Fixed R q (f n) ∧ q (f n) = y) ↔
+    Durable.Deadline (Durable.closed R) s q y (xs.length - 1)
+
+LogicBridge.lean  L80
+LogicBridge.same_bit_not_same_fixed :
+  ¬∃ report, ∀ (u : Durable.Place), report (Durable.read u) ↔ Facts.Fixed Durable.arrows Durable.read u
+
+LogicBridge.lean  L101
+LogicBridge.asynchronous_meeting :
+  (∀ (f g : Nat → Bool),
+      Endpoint.Path LogicBridge.toggle false f → Endpoint.Path LogicBridge.toggle true g → ∀ (k : Nat), f k ≠ g k) ∧
+    ¬∃ q, Facts.Fixed LogicBridge.toggle q false ∧ Facts.Fixed LogicBridge.toggle q true ∧ q false ≠ q true
+
+Matching.lean  L194
+Matching.budget_matching {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z]
+  (I : Matching.Instance X Y Z T) (c : Matching.Counts Z T) (h : Matching.Budget I c) :
+  Matching.Perfect I (Matching.chosen c)
+
+Matching.lean  L232
+Matching.matching_budget {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z]
+  (I : Matching.Instance X Y Z T) (p : T → Bool) (h : Matching.Perfect I p) :
+  Matching.Budget I (Matching.fromMatching I p)
+
+Matching.lean  L341
+Matching.descends {X Y Z T : Type} (I : Matching.Instance X Y Z T) (e : Matching.Wire Z T) :
+  Matching.level (Matching.dest I e) + 1 = Matching.level (Matching.source I e)
+
+Matching.lean  L344
+Matching.no_parallel {X Y Z T : Type} (I : Matching.Instance X Y Z T) (e f : Matching.Wire Z T)
+  (eq : Matching.source I e = Matching.source I f) (eq' : Matching.dest I e = Matching.dest I f) : e = f
+
+Matching.lean  L360
+Matching.sizes {X Y Z T : Type} (I : Matching.Instance X Y Z T) :
+  (Matching.graph I).vertices.length = 5 * I.zs.items.length + I.ts.items.length + 1 ∧
+    (Matching.graph I).edges.length = 4 * I.zs.items.length + 3 * I.ts.items.length
+
+Matching.lean  L375
+Matching.walk {X Y Z T : Type} (I : Matching.Instance X Y Z T) (v : Matching.Node X Y Z T) :
+  EdgeLift.ToPort (Matching.graph I) v (Matching.level v)
+
+Matching.lean  L389
+Matching.connected {X Y Z T : Type} (I : Matching.Instance X Y Z T) : EdgeLift.Connected (Matching.graph I)
+
+Matching.lean  L400
+Matching.exact_level {X Y Z T : Type} (I : Matching.Instance X Y Z T) (v : Matching.Node X Y Z T) :
+  EdgeLift.distance (Matching.graph I) ⋯ v = Matching.level v
+
+Matching.lean  L403
+Matching.orientation {X Y Z T : Type} (I : Matching.Instance X Y Z T) {v w : Matching.Node X Y Z T}
+  {e : Matching.Wire Z T} (link : EdgeLift.Joins (Matching.graph I) e v w)
+  (lt : EdgeLift.distance (Matching.graph I) ⋯ w < EdgeLift.distance (Matching.graph I) ⋯ v) :
+  Matching.source I e = v ∧ Matching.dest I e = w
+
+Matching.lean  L435
+Matching.initial_lights {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) : Matching.Lights I Matching.initial = Matching.inputs
+
+Matching.lean  L444
+Matching.edge_lights {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (s : EdgeLift.Wires (Matching.Wire Z T)) (e : Matching.Wire Z T) :
+  Matching.Lights I (EdgeLift.edgeFlip e s) =
+    Endpoint.flip (Matching.dest I e) (Endpoint.flip (Matching.source I e) (Matching.Lights I s))
+
+Matching.lean  L450
+Matching.allowed {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {s : EdgeLift.Wires (Matching.Wire Z T)} (e : Matching.Wire Z T)
+  (lit : Matching.Lights I s (Matching.source I e) = true) : Matching.One I s (EdgeLift.edgeFlip e s)
+
+Matching.lean  L554
+Matching.ledger {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {t : EdgeLift.Wires (Matching.Wire Z T)} {n : Nat}
+  (r : Matching.Run I n Matching.initial t) : ∃ k, Matching.Ledger I t k
+
+Matching.lean  L612
+Matching.pinned_budget {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {s : EdgeLift.Wires (Matching.Wire Z T)} (k : Matching.Wire Z T → Nat)
+  (h : Matching.Ledger I s k) (p : Matching.pin s) : Matching.Budget I (Matching.usage k)
+
+Matching.lean  L645
+Matching.necessary {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {s : EdgeLift.Wires (Matching.Wire Z T)} {n : Nat}
+  (r : Matching.Run I n Matching.initial s) (h : Matching.pin s) : ∃ p, Matching.Perfect I p
+
+Matching.lean  L718
+Matching.pair_lights {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (s : EdgeLift.Wires (Matching.Wire Z T)) (t : T) :
+  Matching.Lights I (Matching.pair I s t) =
+    Endpoint.flip (Matching.Node.sy (I.y t)) (Endpoint.flip (Matching.Node.sx (I.x t)) (Matching.Lights I s))
+
+Matching.lean  L725
+Matching.pair_run {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (s : EdgeLift.Wires (Matching.Wire Z T)) (t : T)
+  (x : Matching.Lights I s (Matching.Node.sx (I.x t)) = true)
+  (y : Matching.Lights I s (Matching.Node.sy (I.y t)) = true)
+  (d1 : Matching.Lights I s (Matching.Node.triple t) = false)
+  (d2 : Matching.Lights I s (Matching.Node.collect (I.z t)) = false)
+  (d3 : ∀ (b : Bool), Matching.Lights I s (Matching.Node.relay (I.z t) b) = false) :
+  Matching.Run I 8 s (Matching.pair I s t)
+
+Matching.lean  L739
+Matching.pair_via {X Y Z T : Type} [DecidableEq Z] [DecidableEq T] (I : Matching.Instance X Y Z T)
+  (s : EdgeLift.Wires (Matching.Wire Z T)) (t u : T) :
+  (Matching.pair I s t).bit (Matching.Wire.via u) = s.bit (Matching.Wire.via u)
+
+Matching.lean  L744
+Matching.pair_fan {X Y Z T : Type} [DecidableEq Z] [DecidableEq T] (I : Matching.Instance X Y Z T)
+  (s : EdgeLift.Wires (Matching.Wire Z T)) (t : T) (z : Z) (b : Bool) :
+  (Matching.pair I s t).bit (Matching.Wire.fan z b) =
+    if I.z t = z then !s.bit (Matching.Wire.fan z b) else s.bit (Matching.Wire.fan z b)
+
+Matching.lean  L772
+Matching.perfect_size {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] (I : Matching.Instance X Y Z T)
+  (p : T → Bool) (h : Matching.Perfect I p) : (List.filter p I.ts.items).length = I.zs.items.length
+
+Matching.lean  L876
+Matching.sufficient {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] (I : Matching.Instance X Y Z T)
+  [DecidableEq T] {p : T → Bool} (h : Matching.Perfect I p) :
+  ∃ f, Matching.Run I (8 * I.zs.items.length) Matching.initial f ∧ Matching.Stop I f ∧ Matching.pin f ∧ f.output = false
+
+Matching.lean  L881
+Matching.partial_prefix_iff {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z]
+  (I : Matching.Instance X Y Z T) [DecidableEq T] :
+  (∃ n f, Matching.Run I n Matching.initial f ∧ Matching.pin f) ↔ ∃ p, Matching.Perfect I p
+
+Matching.lean  L890
+Matching.partial_terminal_iff {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z]
+  (I : Matching.Instance X Y Z T) [DecidableEq T] :
+  (∃ n f, Matching.Run I n Matching.initial f ∧ Matching.Stop I f ∧ Matching.pin f) ↔ ∃ p, Matching.Perfect I p
+
+MatchingBounds.lean  L154
+MatchingBounds.prefix_lower {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {t : EdgeLift.Wires (Matching.Wire Z T)} {n : Nat}
+  (run : Matching.Run I n Matching.initial t) (p : Matching.pin t) : 6 * I.zs.items.length ≤ n
+
+MatchingBounds.lean  L163
+MatchingBounds.terminal_lower {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {t : EdgeLift.Wires (Matching.Wire Z T)} {n : Nat}
+  (run : Matching.Run I n Matching.initial t) (halt : Matching.Stop I t) (p : Matching.pin t) :
+  8 * I.zs.items.length ≤ n
+
+MatchingBounds.lean  L183
+MatchingBounds.same_terminal_exact {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {p : T → Bool} (perfect : Matching.Perfect I p) :
+  ∃ f,
+    Matching.Stop I f ∧
+      Matching.pin f ∧
+        f.output = false ∧
+          ∀ (k : Nat),
+            Matching.Run I k Matching.initial f ↔ 8 * I.zs.items.length ≤ k ∧ k ≤ 10 * I.zs.items.length ∧ k % 2 = 0
+
+MatchingBounds.lean  L199
+MatchingBounds.hit_iff {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (k : Nat) :
+  (∃ t, Matching.Run I k Matching.initial t ∧ Matching.Stop I t ∧ Matching.pin t) ↔
+    (∃ p, Matching.Perfect I p) ∧ 8 * I.zs.items.length ≤ k ∧ k ≤ 10 * I.zs.items.length ∧ k % 2 = 0
+
+MatchingExample.lean  L41
+MatchingExample.noTable (a b c d : Bool) : ¬Matching.Perfect MatchingExample.impossible (MatchingExample.table a b c d)
+
+MatchingExample.lean  L45
+MatchingExample.no : ¬∃ n s, Matching.Run MatchingExample.impossible n Matching.initial s ∧ Matching.pin s
+
+MatchingExample.lean  L54
+MatchingExample.yes :
+  ∃ s,
+    Matching.Run MatchingExample.possible 16 Matching.initial s ∧
+      Matching.Stop MatchingExample.possible s ∧ Matching.pin s ∧ s.output = false
+
+MatchingExample.lean  L59
+MatchingExample.size_check :
+  (Matching.graph MatchingExample.impossible).edges.length = 20 ∧
+    (Matching.graph MatchingExample.impossible).vertices.length = 15
+
+MatchingExample.lean  L72
+MatchingExample.static :
+  Matching.Stop MatchingExample.impossible MatchingExample.fake ∧ Matching.pin MatchingExample.fake
+
+MatchingExample.lean  L79
+MatchingExample.fake_unreachable : ¬∃ n, Matching.Run MatchingExample.impossible n Matching.initial MatchingExample.fake
+
+MatchingExample.lean  L105
+MatchingExample.yes_added :
+  ∃ s,
+    Matching.Run MatchingExample.added 16 Matching.initial s ∧
+      Matching.Stop MatchingExample.added s ∧ Matching.pin s ∧ s.output = false
+
+MatchingExample.lean  L110
+MatchingExample.size_added :
+  (Matching.graph MatchingExample.added).edges.length = 23 ∧ (Matching.graph MatchingExample.added).vertices.length = 16
+
+Paths.lean  L69
+Paths.route_exists {V E : Type} [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g) (v : V) :
+  ∃ p, Paths.Route g hc v p
+
+Paths.lean  L79
+Paths.each_route_exits {V E : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g} {v : V}
+  {p : EdgeLift.Wires E} (r : Paths.Route g hc v p) : p.output = true
+
+Paths.lean  L172
+Paths.decompose {V E : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g} [DecidableEq V]
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (run : EdgeLift.Repairs g hc input n s t)
+  (halt : ¬∃ u, EdgeLift.Repair g hc input t u) :
+  ∃ p, Paths.Family g hc (EdgeLift.view g input s).bad p ∧ Paths.total p g.vertices = Paths.add s t
+
+Paths.lean  L241
+Paths.walk_nearest {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {v : V} {p : EdgeLift.Wires E} (r : Paths.Route g hc v p)
+  (near : Paths.Nearest g hc input s v) :
+  EdgeLift.Repairs g hc input ((EdgeLift.machine g hc).height v) s (Paths.add s p) ∧
+    (EdgeLift.view g input (Paths.add s p)).bad = Endpoint.flip v (EdgeLift.view g input s).bad
+
+Paths.lean  L283
+Paths.schedule {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {paths : V → EdgeLift.Wires E}
+  (fam : Paths.Family g hc (EdgeLift.view g input s).bad paths) :
+  have t := Paths.add s (Paths.total paths g.vertices);
+  EdgeLift.Repairs g hc input (Endpoint.energy (EdgeLift.machine g hc) (EdgeLift.view g input s)) s t ∧
+    ¬∃ u, EdgeLift.Repair g hc input t u
+
+Paths.lean  L328
+Paths.terminal_iff_paths {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} :
+  ((∃ n, EdgeLift.Repairs g hc input n s t) ∧ ¬∃ u, EdgeLift.Repair g hc input t u) ↔
+    ∃ paths, Paths.Family g hc (EdgeLift.view g input s).bad paths ∧ Paths.total paths g.vertices = Paths.add s t
+
+Paths.lean  L410
+Paths.possible_iff {V E : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g} {pick : E → Bool}
+  {out b : Bool} {v : V} :
+  Paths.Possible g hc pick out v b ↔
+    v = g.port ∧ b = out ∨
+      ∃ w e,
+        EdgeLift.Joins g e v w ∧
+          EdgeLift.distance g hc w < EdgeLift.distance g hc v ∧ Paths.Possible g hc pick out w (b ^^ pick e)
+
+Paths.lean  L444
+Paths.fixed_product_iff {V E : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {pick : E → Bool} {out : Bool} [DecidableEq V] {input : V → Bool} {s : EdgeLift.Wires E} :
+  (∀ (t u : EdgeLift.Wires E),
+      Paths.Terminal g hc input s t →
+        Paths.Terminal g hc input s u → Paths.score g pick out t = Paths.score g pick out u) ↔
+    ∀ (a : V),
+      (EdgeLift.view g input s).bad a = true →
+        ¬(Paths.Possible g hc pick out a false ∧ Paths.Possible g hc pick out a true)
+
+Plan.lean  L52
+Plan.commute {V E : Type} [DecidableEq E] (s : EdgeLift.Wires E) (a b : Plan.Arc V E) :
+  Plan.applyArc (Plan.applyArc s a) b = Plan.applyArc (Plan.applyArc s b) a
+
+Plan.lean  L63
+Plan.perm_effect {V E : Type} [DecidableEq E] (s : EdgeLift.Wires E) {xs ys : List (Plan.Arc V E)} (p : xs.Perm ys) :
+  Plan.Effect s xs = Plan.Effect s ys
+
+Plan.lean  L67
+Plan.perm_balance {V E : Type} [DecidableEq V] {d goal : V → Bool} {xs ys : List (Plan.Arc V E)} (p : xs.Perm ys)
+  (ok : Plan.Balance d goal xs) : Plan.Balance d goal ys
+
+Plan.lean  L275
+Plan.executes {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {xs : List (Plan.Arc V E)} (run : Plan.InOrder g hc input s xs) :
+  EdgeLift.Repairs g hc input xs.length s (Plan.Effect s xs)
+
+Plan.lean  L282
+Plan.arrange {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input goal : V → Bool} {xs : List (Plan.Arc V E)} {s : EdgeLift.Wires E} (vld : Plan.Allowed g hc xs)
+  (ok : Plan.Balance (EdgeLift.view g input s).bad goal xs) : ∃ ys, xs.Perm ys ∧ Plan.InOrder g hc input s ys
+
+Plan.lean  L302
+Plan.schedule {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {xs : List (Plan.Arc V E)} {goal : V → Bool} (vld : Plan.Allowed g hc xs)
+  (ok : Plan.Balance (EdgeLift.view g input s).bad goal xs) : EdgeLift.Repairs g hc input xs.length s (Plan.Effect s xs)
+
+Plan.lean  L308
+Plan.needs {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} (r : EdgeLift.Repairs g hc input n s t) :
+  ∃ xs,
+    xs.length = n ∧
+      Plan.Allowed g hc xs ∧
+        Plan.Balance (EdgeLift.view g input s).bad (EdgeLift.view g input t).bad xs ∧ Plan.Effect s xs = t
+
+Plan.lean  L332
+Plan.reachable_iff {V E : Type} [DecidableEq V] [DecidableEq E] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (input : V → Bool) (n : Nat) (s t : EdgeLift.Wires E) :
+  EdgeLift.Repairs g hc input n s t ↔
+    ∃ xs,
+      xs.length = n ∧
+        Plan.Allowed g hc xs ∧
+          Plan.Balance (EdgeLift.view g input s).bad (EdgeLift.view g input t).bad xs ∧ Plan.Effect s xs = t
+
+Projected.lean  L37
+Projected.propagate_iff {V E I : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {watch : I → E} {v : V} {a z : I → Bool} :
+  Projected.Propagate g hc watch v a z ↔ ∃ p, Paths.Route g hc v p ∧ Projected.applyBits watch a p = z
+
+Projected.lean  L67
+Projected.transition_iff {V E I : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {watch : I → E} {v : V} {a z : I → Bool} {lit : V → Bool} :
+  Projected.transition g hc watch lit v a z ↔ ∃ p, Projected.admissible g hc lit v p ∧ Projected.applyBits watch a p = z
+
+Projected.lean  L98
+Projected.process_iff {V E I : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {watch : I → E} {a z : I → Bool} {lit : V → Bool} [DecidableEq V] {vs : List V} (unique : vs.Nodup) :
+  Projected.Process g hc watch lit vs a z ↔
+    ∃ f,
+      (∀ (v : V), v ∈ vs → Projected.admissible g hc lit v (f v)) ∧ Projected.applyBits watch a (Paths.total f vs) = z
+
+Projected.lean  L137
+Projected.projected_terminal_iff {V E I : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {watch : I → E} {z : I → Bool} [DecidableEq V] {input : V → Bool} {s : EdgeLift.Wires E} :
+  Projected.Process g hc watch (EdgeLift.view g input s).bad g.vertices (Projected.readBits watch s) z ↔
+    ∃ t, Paths.Terminal g hc input s t ∧ Projected.readBits watch t = z
+
+Projected.lean  L173
+Projected.cut_fixed {V E : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g} [DecidableEq V]
+  {input : V → Bool} {s : EdgeLift.Wires E} {pick : E → Bool} {side : V → Bool} (cut : Projected.Cut g hc pick side)
+  (t u : EdgeLift.Wires E) :
+  Paths.Terminal g hc input s t →
+    Paths.Terminal g hc input s u → Paths.score g pick false t = Paths.score g pick false u
+
+Projected.lean  L235
+Projected.reduced_iff {V E I : Type} [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {watch : I → E} [DecidableEq V] {input : V → Bool} {s : EdgeLift.Wires E} {pin : E → Prop} {cert : E → E → Bool}
+  {ref goal : EdgeLift.Wires E} (cover : Projected.Covers g hc watch pin cert)
+  (base : Paths.Terminal g hc input s ref) :
+  (∃ u, Paths.Terminal g hc input s u ∧ ∀ (e : E), pin e → u.bit e = goal.bit e) ↔
+    Projected.Consistent g watch pin cert ref goal ∧
+      Projected.Process g hc watch (EdgeLift.view g input s).bad g.vertices (Projected.readBits watch s)
+        (Projected.readBits watch goal)
+
+Quantum.lean  L26
+QuantumAudit.mermin_bound (t : Fin 64) :
+  QuantumAudit.signed2 (QuantumAudit.m0 ↑t) ∧ QuantumAudit.signed2 (QuantumAudit.m1 ↑t)
+
+Quantum.lean  L44
+QuantumAudit.mixture_coefficients (x a : Fin 8) :
+  QuantumAudit.coeff ↑x ↑a =
+    (8, 8 * QuantumAudit.parity ↑a * QuantumAudit.t0 ↑x, 8 * QuantumAudit.parity ↑a * QuantumAudit.t1 ↑x, 0)
+
+Quantum.lean  L61
+QuantumAudit.mermin_operator (i j : Fin 8) : QuantumAudit.merminOp ↑i ↑j = if ↑i = 0 ∧ ↑j = 7 then (8, 0) else (0, 0)
+
+Quantum.lean  L84
+QuantumAudit.same_projector (b : Fin 2) (i j : Fin 8) :
+  have q := QuantumAudit.sign ↑b;
+  QuantumAudit.group QuantumAudit.fine q ↑i ↑j = 4 * QuantumAudit.big q ↑i ↑j ∧
+    QuantumAudit.mul (QuantumAudit.big q) (QuantumAudit.big q) ↑i ↑j = 2 * QuantumAudit.big q ↑i ↑j
+
+Quantum.lean  L90
+QuantumAudit.fine_projectors (a i j : Fin 8) :
+  QuantumAudit.mul (QuantumAudit.fine ↑a) (QuantumAudit.fine ↑a) ↑i ↑j = 8 * QuantumAudit.fine ↑a ↑i ↑j
+
+Quantum.lean  L94
+QuantumAudit.fine_orthogonal (a b i j : Fin 8) :
+  a ≠ b → QuantumAudit.mul (QuantumAudit.fine ↑a) (QuantumAudit.fine ↑b) ↑i ↑j = 0
+
+Quantum.lean  L110
+QuantumAudit.masks_equal_iff {A : Type} [Zero A] (q : Int) (a : QuantumAudit.Entries A) :
+  (∀ (i j : Fin 8), QuantumAudit.block q a i j = QuantumAudit.diagonal q a i j) ↔
+    ∀ (i j : Fin 8), QuantumAudit.parity ↑i = q → QuantumAudit.parity ↑j = q → i ≠ j → a i j = 0
+
+Quantum.lean  L136
+QuantumAudit.two_updates (i j : Fin 8) :
+  QuantumAudit.sandwich (QuantumAudit.big 1) ↑i ↑j = 4 * QuantumAudit.g ↑i ↑j ∧
+    QuantumAudit.group (fun a => QuantumAudit.sandwich (QuantumAudit.fine a)) 1 ↑i ↑j = 16 * QuantumAudit.big 1 ↑i ↑j
+
+Quantum.lean  L143
+QuantumAudit.future_test :
+  QuantumAudit.tr QuantumAudit.g = 2 ∧
+    QuantumAudit.tr (QuantumAudit.big 1) = 8 ∧
+      QuantumAudit.g 0 0 + QuantumAudit.g 7 7 = 2 ∧
+        QuantumAudit.big 1 0 0 + QuantumAudit.big 1 7 7 = 2 ∧
+          QuantumAudit.tr (QuantumAudit.mul QuantumAudit.g QuantumAudit.g) = 4 ∧
+            QuantumAudit.tr (QuantumAudit.mul (QuantumAudit.big 1) (QuantumAudit.big 1)) = 16
+
+Questions.lean  L10
+Questions.title_iff {X H Y : Type} (legal : X → H → Prop) (F : X → H → Y) (f : X → Y)
+  (existsRun : ∀ (x : X), ∃ h, legal x h) :
+  (∀ (x : X) (h : H), legal x h → F x h = f x) ↔ ∀ (x : X) (y : Y), (∃ h, legal x h ∧ F x h = y) ↔ y = f x
+
+Questions.lean  L26
+Questions.cannot_decode {Y S : Type} (read : S → Y) {x y : S} (same : read x = read y) (diff : x ≠ y) :
+  ¬∃ decode, decode (read x) = x ∧ decode (read y) = y
+
+Questions.lean  L33
+Questions.endpoint_memory {H S M : Type} (answer : H → S) (remember : H → M) (read : M → S)
+  (correct : ∀ (h : H), read (remember h) = answer h) (labels : List S) (distinct : labels.Nodup)
+  (realized : ∀ (s : S), s ∈ labels → ∃ h, answer h = s) (memories : List M)
+  (covers : ∀ (h : H), remember h ∈ memories) : labels.length ≤ memories.length
+
+Questions.lean  L63
+Questions.endpoint_attained {H S : Type} (answer : H → S) (labels : List S) (listed : ∀ (h : H), answer h ∈ labels) :
+  ∃ remember, (∀ (h : H), remember h ∈ labels) ∧ ∀ (h : H), id (remember h) = answer h
+
+Questions.lean  L70
+Questions.exhaustive_iff {H : Type} (accept : H → Bool) (attempts : List H) (all : ∀ (h : H), h ∈ attempts) :
+  attempts.any accept = true ↔ ∃ h, accept h = true
+
+Questions.lean  L76
+Questions.exhaustive_same {H : Type} (accept : H → Bool) (xs ys : List H) (hx : ∀ (h : H), h ∈ xs)
+  (hy : ∀ (h : H), h ∈ ys) : xs.any accept = ys.any accept
+
+ReadingExamples.lean  L9
+ReadingExamples.order {α : Type} (s q r : α → Prop) (a : α) :
+  ReadingExamples.keep (ReadingExamples.keep s q) r a ↔ ReadingExamples.keep (ReadingExamples.keep s r) q a
+
+ReadingExamples.lean  L17
+ReadingExamples.twice {α : Type} (s q : α → Prop) (a : α) :
+  ReadingExamples.keep (ReadingExamples.keep s q) q a ↔ ReadingExamples.keep s q a
+
+ReadingExamples.lean  L25
+ReadingExamples.six (a : Nat) :
+  ReadingExamples.keep (ReadingExamples.keep ReadingExamples.choices ReadingExamples.evenNote) ReadingExamples.thirdNote
+      a ↔
+    a = 6
+
+ReadingExamples.lean  L49
+ReadingExamples.starts_blank (x b : Bool) :
+  ReadingExamples.cells x b 0 = (none, none) ∧ ReadingExamples.cells x b 1 = (some b, none)
+
+ReadingExamples.lean  L53
+ReadingExamples.left_fixed (x b : Bool) (n : Nat) : (ReadingExamples.cells x b (n + 1)).fst = some b
+
+ReadingExamples.lean  L57
+ReadingExamples.different_left (x : Bool) (n : Nat) :
+  (ReadingExamples.cells x true (n + 1)).fst ≠ (ReadingExamples.cells x false (n + 1)).fst
+
+ReadingExamples.lean  L62
+ReadingExamples.same_relation (x b : Bool) (n : Nat) :
+  ReadingExamples.readBit (ReadingExamples.cells x b (n + 2)) = some x
+
+Records.lean  L12
+Records.agree_if_meet {X A : Type} {R : X → X → Prop} {s t : X} {Q : X → A} (fs : Facts.Fixed R Q s)
+  (ft : Facts.Fixed R Q t) (meet : ∃ u, Facts.Reach R s u ∧ Facts.Reach R t u) : Q s = Q t
+
+Records.lean  L19
+Records.separation_iff {X O : Type} {R : X → X → Prop} {s t : X} (h : X → O) :
+  (∃ q, Facts.Fixed R (q ∘ h) s ∧ Facts.Fixed R (q ∘ h) t ∧ q (h s) ≠ q (h t)) ↔
+    ¬∃ y, Facts.Possible R h s y ∧ Facts.Possible R h t y
+
+Records.lean  L39
+Records.full_state_iff {X : Type} {R : X → X → Prop} {s t : X} :
+  (∃ q, Facts.Fixed R q s ∧ Facts.Fixed R q t ∧ q s ≠ q t) ↔ ¬∃ u, Facts.Reach R s u ∧ Facts.Reach R t u
+
+Records.lean  L53
+Records.closed_certificate_iff {X A : Type} {R : X → X → Prop} {s : X} (Q : X → A) :
+  Facts.Fixed R Q s ↔ ∃ B, B s ∧ (∀ (u v : X), B u → R u v → B v) ∧ ∀ (u : X), B u → Q u = Q s
+
+SingleShot.lean  L15
+SingleShot.from_measurements (i : Fin 8) :
+  QuantumAudit.sandwich (QuantumAudit.big 1) ↑i ↑i = SingleShot.massA ↑i ∧
+    QuantumAudit.group (fun a => QuantumAudit.sandwich (QuantumAudit.fine a)) 1 ↑i ↑i = 16 * SingleShot.massB ↑i
+
+SingleShot.lean  L20
+SingleShot.z_counts (i : Fin 8) : (SingleShot.massA ↑i = if ↑i = 0 ∨ ↑i = 7 then 4 else 0) ∧ SingleShot.massB ↑i = 1
+
+SingleShot.lean  L24
+SingleShot.different_cases :
+  SingleShot.massA 1 = 0 ∧ SingleShot.massB 1 = 1 ∧ SingleShot.massA 0 = 4 ∧ SingleShot.massB 0 = 1
+
+SingleShot.lean  L33
+SingleShot.best_on_z : SingleShot.score 129 = 14 ∧ ∀ (t : Fin 256), SingleShot.score ↑t ≤ 14
+
+Stability.lean  L14
+Durable.serial_closed {X : Type} (R : X → X → Prop) (x : X) : ∃ z, Durable.closed R x z
+
+Stability.lean  L20
+Durable.has_path {X : Type} {R : X → X → Prop} (total : ∀ (x : X), ∃ z, R x z) (s : X) : ∃ f, Endpoint.Path R s f
+
+Stability.lean  L41
+Durable.target_unique {X Y : Type} {R : X → X → Prop} (total : ∀ (x : X), ∃ z, R x z) {s : X} {q : X → Y} {a b : Y}
+  (h : Durable.Eventual R s q a) (h' : Durable.Eventual R s q b) : a = b
+
+Stability.lean  L49
+Durable.repeat_in_prefix {X : Type} (xs : List X) (f : Nat → X) (m : Nat) (len : xs.length = m)
+  (all : ∀ (i : Nat), i ≤ m → f i ∈ xs) : ∃ i j, i < j ∧ j ≤ m ∧ f i = f j
+
+Stability.lean  L71
+Durable.suffix {X : Type} {R : X → X → Prop} {s : X} {f : Nat → X} (ok : Endpoint.Path R s f) (k : Nat) :
+  Endpoint.Path R (f k) fun n => f (k + n)
+
+Stability.lean  L75
+Durable.splice {X : Type} {R : X → X → Prop} {s : X} {f g : Nat → X} (hf : Endpoint.Path R s f) (i : Nat)
+  (hg : Endpoint.Path R (f i) g) : Endpoint.Path R s fun n => if n < i then f n else g (n - i)
+
+Stability.lean  L94
+Durable.safe_later {X Y : Type} {R : X → X → Prop} {s : X} {q : X → Y} {y : Y} {f : Nat → X} {i j : Nat}
+  (hf : Endpoint.Path R s f) (safe : Durable.Safe R q y (f i)) (le : i ≤ j) : Durable.Safe R q y (f j)
+
+Stability.lean  L103
+Durable.deadline_cert {X Y : Type} {R : X → X → Prop} {s : X} {q : X → Y} {y : Y} {N : Nat}
+  (d : Durable.Deadline R s q y N) : Durable.Certifiable R s q y
+
+Stability.lean  L110
+Durable.cert_clean {X Y : Type} {R : X → X → Prop} {s : X} {q : X → Y} {y : Y} (c : Durable.Certifiable R s q y) :
+  Durable.Clean R s q y
+
+Stability.lean  L125
+Durable.clean_bound {X Y : Type} {R : X → X → Prop} {s : X} {q : X → Y} {y : Y} (xs : List X)
+  (finite : ∀ (f : Nat → X), Endpoint.Path R s f → ∀ (i : Nat), f i ∈ xs) (c : Durable.Clean R s q y) :
+  Durable.Deadline R s q y (xs.length - 1)
+
+Stability.lean  L132
+Durable.exact_criteria {X Y : Type} {R : X → X → Prop} {s : X} {q : X → Y} {y : Y} (xs : List X)
+  (finite : ∀ (f : Nat → X), Endpoint.Path R s f → ∀ (i : Nat), f i ∈ xs) :
+  (Durable.Certifiable R s q y ↔ Durable.Clean R s q y) ∧
+    (Durable.Clean R s q y ↔ ∃ N, Durable.Deadline R s q y N) ∧
+      ((∃ N, Durable.Deadline R s q y N) ↔ Durable.Deadline R s q y (xs.length - 1))
+
+Stability.lean  L143
+Durable.dead_end :
+  Durable.Eventual (fun x x_1 => False) () (fun x => false) true ∧
+    ¬Durable.Eventual (Durable.closed fun x x_1 => False) () (fun x => false) true
+
+Stability.lean  L167
+Durable.three_states :
+  Durable.Eventual Durable.arrows Durable.Place.A Durable.read false ∧
+    ¬Durable.Certifiable Durable.arrows Durable.Place.A Durable.read false ∧
+      ¬∃ N, Durable.Deadline Durable.arrows Durable.Place.A Durable.read false N
+
+Stability.lean  L210
+Durable.sharp_chain (m : Nat) :
+  (∀ (f : Nat → Nat), Endpoint.Path (Durable.chain m) 0 f → ∀ (k : Nat), f k ∈ List.range (m + 1)) ∧
+    ∀ (N : Nat), Durable.Deadline (Durable.chain m) 0 (Durable.atEnd m) true N ↔ m ≤ N
+
+Timed.lean  L29
+Timed.full_length_iff {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {Q : EdgeLift.Wires E → Prop} :
+  (∃ n, Timed.Hit g hc input s Q n) ↔ Timed.Hit g hc input s Q (Lengths.potential g hc input s)
+
+Timed.lean  L50
+Timed.predicate_interval {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s : EdgeLift.Wires E} {n : Nat} {Q : EdgeLift.Wires E → Prop}
+  (hit : Timed.Hit g hc input s Q n) :
+  ∃ lo,
+    Timed.Hit g hc input s Q lo ∧
+      ∀ (k : Nat),
+        Timed.Hit g hc input s Q k ↔
+          lo ≤ k ∧ k ≤ Lengths.potential g hc input s ∧ k % 2 = Lengths.potential g hc input s % 2
+
+Timed.lean  L91
+Timed.erase_choice {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} {pick : EdgeLift.Wires E → V}
+  (r : Timed.Guided g hc input pick n s t) : EdgeLift.Repairs g hc input n s t
+
+Timed.lean  L225
+Timed.guided_terminal_iff {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {pick : EdgeLift.Wires E → V}
+  (priority : Timed.Priority g hc input pick) :
+  Paths.Terminal g hc input s t ↔
+    Timed.Guided g hc input pick (Lengths.potential g hc input s) s t ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+
+Timed.lean  L237
+Timed.guided_hit_iff {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s : EdgeLift.Wires E} {Q : EdgeLift.Wires E → Prop} {pick : EdgeLift.Wires E → V}
+  (priority : Timed.Priority g hc input pick) :
+  (∃ n, Timed.Hit g hc input s Q n) ↔
+    ∃ t,
+      Timed.Guided g hc input pick (Lengths.potential g hc input s) s t ∧ (¬∃ u, EdgeLift.Repair g hc input t u) ∧ Q t
+
+Timed.lean  L249
+Timed.priority_exists {V E : Type} [DecidableEq V] (g : EdgeLift.Graph V E) (hc : EdgeLift.Connected g)
+  (input : V → Bool) : ∃ pick, Timed.Priority g hc input pick
+
+Timed.lean  L269
+Timed.guided_clock {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} {pick : EdgeLift.Wires E → V}
+  (priority : Timed.Priority g hc input pick) (r : Timed.Guided g hc input pick n s t) :
+  Lengths.potential g hc input s = Lengths.potential g hc input t + n
+
+Timed.lean  L302
+Timed.guided_finish_length {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {input : V → Bool} {s t : EdgeLift.Wires E} {n : Nat} {pick : EdgeLift.Wires E → V}
+  (priority : Timed.Priority g hc input pick) (r : Timed.Guided g hc input pick n s t)
+  (halt : ¬∃ u, EdgeLift.Repair g hc input t u) : n = Lengths.potential g hc input s
+
+TimedMatching.lean  L31
+TimedMatching.initial_cost {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) :
+  Lengths.potential (Matching.graph I) ⋯ Matching.inputs Matching.initial = 10 * I.zs.items.length
+
+TimedMatching.lean  L51
+TimedMatching.perfect_iff_ten {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) :
+  (∃ p, Matching.Perfect I p) ↔
+    ∃ t, Matching.Run I (10 * I.zs.items.length) Matching.initial t ∧ Matching.Stop I t ∧ Matching.pin t
+
+TimedMatching.lean  L57
+TimedMatching.perfect_iff_priority_ten {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) (pick : EdgeLift.Wires (Matching.Wire Z T) → Matching.Node X Y Z T)
+  (pr : Timed.Priority (Matching.graph I) ⋯ Matching.inputs pick) :
+  (∃ p, Matching.Perfect I p) ↔
+    ∃ t,
+      Timed.Guided (Matching.graph I) ⋯ Matching.inputs pick (10 * I.zs.items.length) Matching.initial t ∧
+        Matching.Stop I t ∧ Matching.pin t
+
+TimedMatching.lean  L68
+TimedMatching.same_terminal_lengths {X Y Z T : Type} [DecidableEq X] [DecidableEq Y] [DecidableEq Z] [DecidableEq T]
+  (I : Matching.Instance X Y Z T) {p : T → Bool} (h : Matching.Perfect I p) :
+  ∃ f,
+    Matching.Stop I f ∧
+      Matching.pin f ∧
+        f.output = false ∧
+          ∀ (j : Nat), j ≤ I.zs.items.length → Matching.Run I (8 * I.zs.items.length + 2 * j) Matching.initial f
+
+FactsComparison.lean  L12
+Facts.join {X : Type} {R : X → X → Prop} {s t u : X} (h : Facts.Reach R s t) (k : Facts.Reach R t u) : Facts.Reach R s u
+
+FactsComparison.lean  L48
+FactsComparison.failure_iff {X : Type} {A : X → X → Prop} {s t : X} (h : A s t) : FactsComparison.Failure A s t ↔ ¬A t s
+
+FactsComparison.lean  L65
+FactsComparison.fan_frame {X : Type} (A : X → X → Prop) : FactsComparison.Fan20 A ↔ ∀ (s t : X), A s t → A t s
+
+FactsComparison.lean  L81
+FactsComparison.local_comparison {X : Type} {R : X → X → Prop} {s t : X} (h : Facts.Reach R s t) :
+  FactsComparison.Fresh R s t ↔ FactsComparison.Failure (Facts.Reach R) s t
+
+FactsComparison.lean  L100
+FactsComparison.recover {X : Type} {R : X → X → Prop} {s t : X} (h : Facts.Reach R s t) :
+  (∃ q, ¬Facts.Fixed R q s ∧ Facts.Fixed R q t) ↔ ¬Facts.Reach R t s
+
+FactsComparison.lean  L104
+FactsComparison.global_comparison {X : Type} (R : X → X → Prop) :
+  FactsComparison.Fan20 (Facts.Reach R) ↔ ∀ (s t : X), Facts.Reach R s t → ¬FactsComparison.Fresh R s t
+
+FactsComparison.lean  L119
+FactsComparison.inverse (x : Int) :
+  FactsComparison.backward (FactsComparison.forward x) = x ∧ FactsComparison.forward (FactsComparison.backward x) = x
+
+FactsComparison.lean  L124
+FactsComparison.monotone_path {a b : Int} (p : Facts.Reach FactsComparison.step a b) : a ≤ b
+
+FactsComparison.lean  L131
+FactsComparison.shift_fresh (x : Int) : FactsComparison.Fresh FactsComparison.step x (FactsComparison.forward x)
+
+FactsComparison.lean  L142
+FactsComparison.parity_no_gain (x : Int) :
+  ¬∃ q,
+      ¬Facts.Fixed FactsComparison.step (q ∘ FactsComparison.parity) x ∧
+        Facts.Fixed FactsComparison.step (q ∘ FactsComparison.parity) (FactsComparison.forward x)
+

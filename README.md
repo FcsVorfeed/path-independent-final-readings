@@ -1,5 +1,7 @@
 # 分支与终局
 
+**English edition · [Branches and Final States](Branches-and-Final-States_ver1.4/README.md)**　｜　[PDF](Branches-and-Final-States_ver1.4/01-Read/Branches-and-Final-States_ver1.4.pdf)　｜　[Markdown](Branches-and-Final-States_ver1.4/02-Source/Branches-and-Final-States_ver1.4.md)　｜　[Verification guide](Branches-and-Final-States_ver1.4/03-Proofs/Verification.md)
+
 ## $F(x,\pi)=f(x)$?
 
 **从 P 与 NP 问题、多项式根的分支交换到量子测量的一次思想实验**
@@ -12,7 +14,9 @@
 
 ### 从哪里读起？
 
-[第 1.4 版](分支与终局_ver1.4/) · 2026 年 12 月 17 日
+[中文第 1.4 版](分支与终局_ver1.4/) · [英文第 1.4 版](Branches-and-Final-States_ver1.4/) · 2026 年 12 月 17 日
+
+中英文 PDF 的 92 页逐页对应。整套下载包含两种语言的阅读版、编辑稿和证明材料。
 
 | PDF 页码 | 内容 |
 | --- | --- |

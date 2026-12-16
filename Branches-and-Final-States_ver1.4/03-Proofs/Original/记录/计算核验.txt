@@ -1,0 +1,249 @@
+Python 3.14.5
+76c8e26eefba34ef2502ce21d2904b7f9846694696b4b1ec93607e967dd89af3 adversarial.py
+0c65b23ea5fb9d1478438cd0c8614299370a80f1befd7fe317cbc56f7b6631db bipartite.py
+663fca059cef6a0410ce590522ce1c8948cbb342afa81d0362c8c210dd0a89bd channels.py
+2704587c59d2eb7881eaaf8d7de1d9a0b1c93e87e05ff97d96ad2ad6bd58fdb2 check.py
+1b367d8c49c7846411e4fc7aeaf91acfec71e92f36728ee3f2cba2f5df379ee1 coherence.py
+c7f96711fa417fadb93197f103b8150467aeabdc95921f4dde3b27190e36ed8a conditions.py
+5217dcfcdf11785f4174ec93e4cff54f660ffd70658d57a9ef8641f7fc6602c0 deep.py
+dfe003d035b483db23edd9d6f1feb23bcfb4304a01c39506c84232168f7837aa depth4.py
+cbabac92e2f83920f1a8f4cda9bc4ba067b7aa20529f3817425de4ceb32bca51 erven.py
+b05f47661394e1bd00019ca25b6595064ab1dff8aa27f2781c2951bc8d59cfb8 examples_audit.py
+6cf1f6469bb76d8a9689a382534577c159077f60cdfed92601e0ddee65305434 logic_checks.py
+d713d3c0ecd218ee9514783556395adce41afcb06396593fc01509b329eec7fe matching_check.py
+ade871c5a45eef9eeeb2510a3cb8c7e17c5aa25c89e5a2c49ff1513b83615559 multiplicities.py
+30ec5bbb9f5aa152aa2b0de38f8b893ddda9ff00ec833bef42d2ad210ff0825d netverify.py
+137b1e5dd4bfbe649c5578f1aa61f46fb1f915fed7047989d1f9b688bd92b279 observables.py
+fa6f8f527b58e57fa85e8724909bfa1e2986afd7d8b7e49a812ef19bcc341074 one_sign.py
+f9fc4a115f88f6eb177703c5f66896e4ec0469f1fcfded42056d5bf995da3bfa path_pins.py
+0c4ede221a011601b0968f24b49fbf982db8ddd506fdc9ad5cb31e81c7b1dbd0 phase_noise.py
+baf94e2dddc3845fcfa5dcaf674ee33b4930a2bcf5887b11d31219c37fb653fc policies.py
+da22cfd3afe44acc87b4ca4f12887488529436485bcadc7daeef2d29fdd0f8d1 port_rule.py
+d59ad368eec3c3572d476bd8beca1b8b33e09c40952df2133d3d6fdf30beece3 quantum_check.py
+c350114db3ddc969bbf08883c4802af466e6ba4f7207752fea3793ff6544b8eb quantum_checks.py
+eb7203fee181d783ece540102cd8232a1a9ae6d0fc41a5398b32137e4772f489 records.py
+f9970768371cfeacc5c98c5502a53c300ed6afaed8abfb42c9f602d8921f9b09 route_flow.py
+c99f865c5c6ebd26a7aa6c0b9d30e6eefd2516437b1165db7173281aa1af90f0 留白与回路.py
+== adversarial.py ==
+no descent: forced port=True, smallest cycling graph=3 vertices
+no descent: forced port=False, smallest cycling graph=2 vertices
+legal two-step loop: A--B--D with fixed signs (-,+,+), other wires positive, AB flips twice, port D never lit
+literal signs: 44 graphs, 167 port placements, 80868 initial states, 170434 moves, 5122 terminals
+n, graphs, defect configurations, worst steps, worst highest-first: [(1, 1, 2, 1, 1), (2, 1, 8, 3, 2), (3, 4, 96, 6, 3), (4, 38, 2432, 10, 4), (5, 728, 116480, 15, 5)]
+highest-first need not minimize steps (edges, port, lit, high, opt): (((0, 1), (0, 2), (1, 3), (2, 3)), 0, (2, 3), 3, 1)
+wire parity differences for 119018 starts by lit set: {'reachable_pairs': 1625497, 'terminal_pairs': 149290, 'terminal_length_entries': 387912, 'restricted_starts': 92296}
+prescribed arc counts (1..4 vertices): {'dynamic': 26977, 'cases': 1709076, 'feasible': 26977, 'terminal': 5840, 'repeated': 9102}
+diamond S,R lit: flip SR in [1, 3, 5] steps or flip SL,LD,RD in [3, 5] steps
+static boundaries: 616326 cases, 236132 consistent (0..3 ordered ports, 1..4 vertices, disconnected included)
+directed n=1: 4 cases, eventual same bit=4, uniform deadline=4, max finite deadline=0
+directed n=2: 128 cases, eventual same bit=104, uniform deadline=104, max finite deadline=1
+directed n=3: 12288 cases, eventual same bit=6864, uniform deadline=6816, max finite deadline=2
+directed n=4: 4194304 cases, eventual same bit=1363744, uniform deadline=1345216, max finite deadline=3
+directed total=4206724; uniform=1352140; eventual only=18576; no common limit=2836008
+== bipartite.py ==
+q 1 {'matrices': 2, 'perfect_matchings': 1, 'empty_row_to_fixed_no': 1, 'pin_satisfying_terminal_targets': 1, 'all_terminal_targets': 2, 'yes_matrices': 1}
+q 2 {'matrices': 16, 'perfect_matchings': 8, 'empty_row_to_fixed_no': 7, 'pin_satisfying_terminal_targets': 8, 'all_terminal_targets': 23, 'yes_matrices': 7}
+q 3 {'matrices': 512, 'perfect_matchings': 384, 'empty_row_to_fixed_no': 169, 'pin_satisfying_terminal_targets': 384, 'all_terminal_targets': 1897, 'yes_matrices': 247}
+q 4 {'matrices': 131, 'perfect_matchings': 196, 'empty_row_to_fixed_no': 26, 'pin_satisfying_terminal_targets': 196, 'all_terminal_targets': 2229, 'yes_matrices': 71}
+total {'matrices': 661, 'perfect_matchings': 589, 'empty_row_to_fixed_no': 203, 'pin_satisfying_terminal_targets': 589, 'all_terminal_targets': 4151, 'yes_matrices': 326}
+== channels.py ==
+Damping: first contracting block = 2; all four two-step effects <= Q/2, sharp.
+Alternating escape: both constant actions converge; cycle length 2
+Survival kernels agree exactly with independent dual effects for 780 words.
+Certified contraction factors: first six lengths, noncoordinate and alternating checks passed.
+Iterator/list agreement, rank 2 checks, 7 malformed inputs rejected.
+Absorbing deterministic pairs, dimensions 1..4: 4182 {'converge': 151, 'avoid': 4031}
+== check.py ==
+S,L,R,D; wires SL,SR,LD,RD | lamp
+min schedule
+  ++++ | -    bad=S    weight=3
+  -+++ | -    bad=L    weight=2
+  -+-+ | -    bad=D    weight=1
+  -+-+ | +    bad=none    weight=0
+max schedule
+  ++++ | -    bad=S    weight=3
+  +-++ | -    bad=R    weight=2
+  +-+- | -    bad=D    weight=1
+  +-+- | +    bad=none    weight=0
+connected graphs=44, port choices across graphs=167
+one port: states=80868, legal moves=170434, terminal states=5122, max steps=10
+two ports on diamond: 16 inputs, 2 legal output pairs, 2 interiors per pair
+without descent, port still forced: A--B--D permits A--B--A
+GHZ: 512 angle triples, every marginal pair uniform, branch flip and mixture checked
+carry game: classical tables by number of wins={1: 32, 3: 32}, ideal GHZ=4/4
+constancy reduction: checked all 256 Boolean functions on three bits
+cycle criterion: 12420 labelled machines including every start, graph and binary readout up to 3 states
+== coherence.py ==
+diamond: three wires D=0, full cycle D=1/2; detail-dependent route biases P(SL=+) to 3/4
+connected graph+port 167 fixed inputs 2538 edge subsets across all cases 40434
+X-basis distance tested on every subset; cases by cycle rank {0: 33946, 1: 5656, 2: 768, 3: 64}
+parallel and theta, both k=2: D=3/4, optimal equal-prior success=7/8
+== conditions.py ==
+R 4 p 0 块的非对角元 1/4 迹距离 1/2 等先验最优猜对率 3/4
+R 4 p 1/10 块的非对角元 64/625 迹距离 128/625 等先验最优猜对率 753/1250
+R 4 p 1/2 块的非对角元 0 迹距离 0 等先验最优猜对率 1/2
+R 4 p 3/4 块的非对角元 1/64 迹距离 1/32 等先验最优猜对率 33/64
+R 4 p 1 块的非对角元 1/4 迹距离 1/2 等先验最优猜对率 3/4
+不读制备记录，长度 1 至 8 的统一上界 1 1/2 1/4 1/8 1/16 1/32 1/64 1/128
+读取重制记录后选操作，前 32 步每一步的 (g,a,b) 均为 0,1/2,1/2。
+== deep.py ==
+Counter({'subproblems': 209333, 'max_lamp_patterns': 14111, 'all_endings': 1252, 'max_endings': 88, 'boards': 50})
+Counter({'subproblems': 483138, 'max_lamp_patterns': 20902, 'all_endings': 3780, 'max_endings': 240, 'boards': 100})
+Counter({'subproblems': 787295, 'max_lamp_patterns': 20902, 'all_endings': 7164, 'max_endings': 256, 'boards': 150})
+Counter({'subproblems': 1179913, 'max_lamp_patterns': 29350, 'all_endings': 13636, 'max_endings': 536, 'boards': 200})
+Counter({'subproblems': 1472537, 'max_lamp_patterns': 29350, 'all_endings': 16628, 'max_endings': 536, 'boards': 250})
+Counter({'subproblems': 1868134, 'max_lamp_patterns': 29350, 'all_endings': 22676, 'max_endings': 536, 'boards': 300})
+Counter({'subproblems': 2262451, 'max_lamp_patterns': 29350, 'all_endings': 28612, 'max_endings': 536, 'boards': 350})
+Counter({'subproblems': 2776260, 'all_endings': 38980, 'max_lamp_patterns': 29350, 'max_endings': 536, 'boards': 400})
+All unpruned Counter({'subproblems': 3008262, 'all_endings': 45828, 'max_lamp_patterns': 39359, 'max_endings': 960, 'boards': 416})
+== depth4.py ==
+Python 3.14.5 NetworkX 3.7
+simple base graphs 35 pin cases 156542 yes 30330
+multi base graphs 59 pin cases 444722 yes 102060
+simple random pin cases 9000 yes 3980
+multi random pin cases 8100 yes 3918
+3DM, q=2, X and Y covered: 207 of which perfect: 175 both gadgets verified
+== erven.py ==
+Total coincidences 2472, even settings 1232
+set   N+  N-   E(table) E(figure) SE(model) SE(figure)
+000  277  51   0.689024    0.6890  0.040017     0.0400
+001  119 196  -0.244444   -0.2444  0.054634     0.0546
+010  117 202  -0.266458   -0.2665  0.053965     0.0540
+011   40 236  -0.710145   -0.7101  0.042379     0.0424
+100  130 191  -0.190031   -0.1900  0.054798     0.0538
+101   48 292  -0.717647   -0.7176  0.037768     0.0378
+110   48 240  -0.666667   -0.6552  0.043921     0.0444
+111  153 132   0.073684    0.0737  0.059074     0.0591
+M: table 2.78348304, model SE 0.082175, rounded figure sum 2.7719, reported 2.7720
+M-prime: table 0.77461749, model SE 0.111309, rounded figure sum 0.7746, reported 0.7746
+== examples_audit.py ==
+两根沿单位圆正反方向各绕两圈，四组初值、每组每向五个采样点，均满足平方与比值关系。经过 0 时可由 −1 变到 +1。
+单灯例，起初亮 ['S'] 终局与步数 {(-1, 1, -1, 1, 1): [3], (1, -1, 1, -1, 1): [3]}
+两灯例最近优先 (-1, 1, -1, -1, 1) [('RD', 'D_', 'SL', 'LD', 'D_')]
+两灯例最近优先 (1, -1, 1, 1, 1) [('RD', 'D_', 'SR', 'RD', 'D_')]
+两灯例自由选择 {(-1, 1, -1, -1, 1): [3, 5], (1, -1, 1, 1, 1): [1, 3, 5]}
+若额外强制出口点一亮就抢先处理，第一张表少了 3 步，第二张也失去 3 步 {(-1, 1, -1, -1, 1): [5], (1, -1, 1, 1, 1): [1, 5]}
+七点图 65 53 54 31 42 10 20，亮 3456。自由调度可在 3 步完成，最远优先只有 5 步且缺一终局，最近优先两终局都有且均为 15 步。
+五点图，观察 ua va aD [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)] 非零行行列式 2
+圈数 2 删除观察边后 0 仿射维数在 F₂ 为 2，在实数域为 3。
+Z 读到 001，甲、乙各自概率 0 1/8 。Bρ_A=ρ_A/4，等先验单份判对率 7/8。
+8 个设置的 8 种输出逐项核对，12 对有理参数共 768 格。
+两基圈共边，p=1/10。联合分布 {(0, 0): Fraction(1393, 2500), (0, 1): Fraction(369, 2500), (1, 0): Fraction(369, 2500), (1, 1): Fraction(369, 2500)} 相对均匀分布的总变差 192/625
+== logic_checks.py ==
+n = 1 {'graphs': 2, 'machines': 4, 'eventual': 4, 'uniform': 4, 'eventual_only': 0, 'no_answer': 0, 'all_pairs': 6, 'distinct_pairs': 0, 'separated': 0, 'hidden': 0, 'reachable_pairs': 6}
+n = 2 {'graphs': 16, 'machines': 128, 'eventual': 104, 'uniform': 104, 'eventual_only': 0, 'no_answer': 24, 'all_pairs': 576, 'distinct_pairs': 288, 'separated': 48, 'hidden': 24, 'reachable_pairs': 432}
+n = 3 {'graphs': 512, 'machines': 12288, 'eventual': 6864, 'uniform': 6816, 'eventual_only': 48, 'no_answer': 5424, 'all_pairs': 124416, 'distinct_pairs': 82944, 'separated': 5760, 'hidden': 4608, 'reachable_pairs': 93312}
+total {'graphs': 530, 'machines': 12420, 'eventual': 6972, 'uniform': 6924, 'eventual_only': 48, 'no_answer': 5448, 'all_pairs': 124998, 'distinct_pairs': 83232, 'separated': 5808, 'hidden': 4632, 'reachable_pairs': 93750}
+== matching_check.py ==
+000,011,101,110: static YES, dynamic NO; replace 110 with 111 or add 111: YES; both answers to the partial predicate
+q=1 covered triple sets=1, matching=yes 1, static only=0, projected states=43
+q=2 covered triple sets=193, matching=yes 175, static only=18, projected states=3849726
+seeded q=3..6: 21 covered, 14 positive witnesses replayed (not exhaustive)
+== multiplicities.py ==
+simple n <= 5, outlet fixed {'graphs': 772, 'starts': 23942, 'terminal_plans': 86205, 'plans': 567794, 'targets': 326063, 'terminal_targets': 30006, 'nonterminal_plans': 481589, 'nonterminal_targets': 296057, 'multiple_lengths': 141611, 'repeats_needed': 14322}
+multi n <= 4, <=2 edges per pair, at least one double {'graphs': 603, 'starts': 9508, 'terminal_plans': 60705, 'plans': 230437, 'targets': 135928, 'terminal_targets': 24246, 'nonterminal_plans': 169732, 'nonterminal_targets': 111682, 'multiple_lengths': 58178, 'repeats_needed': 3214}
+random {'graphs': 60, 'starts': 240, 'nonterminal_plans': 36642, 'plans': 39284, 'terminal_plans': 2642, 'targets': 11736, 'nonterminal_targets': 11361, 'terminal_targets': 375, 'multiple_lengths': 7785, 'repeats_needed': 790}
+sum {'graphs': 1435, 'starts': 33690, 'terminal_plans': 149552, 'plans': 837515, 'targets': 473727, 'terminal_targets': 54627, 'nonterminal_plans': 687963, 'nonterminal_targets': 419100, 'multiple_lengths': 207574, 'repeats_needed': 18326}
+chain heights [1, 2] terminal targets [('0b1', [1, 3])]
+diamond S=3 R=2 L=1 heights [1, 2, 2, 3] terminal targets [('0b10', [1, 3, 5]), ('0b1101', [3, 5])]
+far first fails heights [1, 2, 2, 3, 3, 4, 5] terminal targets [('0b1111001', [5, 7, 9, 11, 13, 15]), ('0b111', [3, 5, 7, 9, 11, 13, 15])]
+bridge heights [1, 2, 2, 3, 4, 5] terminal targets [('0b1', [1, 3, 5, 7, 9]), ('0b111101', [7, 9])]
+== netverify.py ==
+diamond bit order SL SR LD RD out, (free, nearest, farthest) {2: [[1, 3, 5], [5], [1]], 13: [[3, 5], [5], [3]]}
+P-W-S, five changed wires, lengths [7, 9]
+observed 2 sources 1 patterns 3 first b-1 all ones possible True
+observed 3 sources 1 patterns 4 first b-1 all ones possible False
+observed 3 sources 2 patterns 7 first b-1 all ones possible True
+observed 4 sources 3 patterns 15 first b-1 all ones possible True
+observed 5 sources 4 patterns 31 first b-1 all ones possible True
+observed 6 sources 5 patterns 63 first b-1 all ones possible True
+three-way example 4 simple states 14875 terminals 60 qualified []
+three-way example 4 parallel states 4643 terminals 60 qualified []
+three-way example 5 simple states 31762 terminals 134 qualified [([16, 18, 20], [20])]
+three-way example 5 parallel states 9808 terminals 134 qualified [([12, 14, 16], [16])]
+three-way catalogues {'xy_covered': 207, 'xyz_covered': 193, 'satisfiable': 175, 'matchings': 256}
+bipartite 1 {'matrices': 2, 'perfect_matchings': 1, 'zero_rows': 1, 'also_stepped': 1}
+bipartite 2 {'matrices': 16, 'perfect_matchings': 8, 'zero_rows': 7, 'also_stepped': 9}
+bipartite 3 {'matrices': 512, 'perfect_matchings': 384, 'zero_rows': 169, 'also_stepped': 343}
+bipartite 4 {'matrices': 65536, 'perfect_matchings': 98304, 'zero_rows': 14911}
+matching-label tests 121961 satisfiable 54935
+graph scan 5 1 {'graphs': 772, 'full_state_tests': 1174804, 'reachable_full_states': 326063, 'reachable_nonterminal': 296057, 'extra_pairs_necessary': 14322, 'starts': 23942, 'terminal_pairs': 30006, 'projected_dimension_checks': 269252, 'triangular_tight': 34, 'self_consistent_but_unreachable': 7088}
+graph scan 4 2 {'graphs': 603, 'full_state_tests': 779360, 'self_consistent_but_unreachable': 24634, 'reachable_full_states': 135928, 'reachable_nonterminal': 111682, 'extra_pairs_necessary': 3214, 'starts': 9508, 'terminal_pairs': 24246, 'projected_dimension_checks': 174558, 'triangular_tight': 49}
+All assertions passed. Finite samples only.
+== observables.py ==
+diamond: downstream difference, cancellation, unreachable fork and fixed product passed
+r=2: 3 reachable terminal states, 3 joint readouts, affine dimension=2, constant nonempty combinations=0
+r=3: 16 reachable terminal states, 7 joint readouts, affine dimension=3, constant nonempty combinations=0
+readouts: 000 001 010 011 100 101 110 missing 111
+r=4: 125 reachable terminal states, 15 joint readouts, affine dimension=4, constant nonempty combinations=0
+r=2..8: path DP gives all but the all-negative observation
+64 diamonds: 128 readouts, rank 64, 2^64 constant combinations including empty
+all simple connected graphs on 1..4 vertices {'graphs_with_port': 167, 'raw_states': 80868, 'edge_subsets': 40434, 'dim_0': 36114, 'linear_masks': 80868, 'lit_sets': 2538, 'dim_1': 4320}
+seed 312164, 5..8 vertices {'linear_masks': 4800, 'edge_subsets': 3840, 'dim_0': 1826, 'dim_1': 1074, 'cases': 120, 'with_parallel': 80, 'dim_2': 738, 'dim_3': 161, 'dim_4': 30, 'dim_5': 11}
+== one_sign.py ==
+q=1, |T|<=1, covered: YES=1, NO=0
+q=2, |T|<=8, covered: YES=175, NO=18
+q=3, |T|<=4, covered: YES=900, NO=1026
+negative pins {'violating_replay': 2120, 'satisfying_replay': 1076, 'full_searches': 6, 'full_states': 1449592}
+positive pins {'violating_replay': 2120, 'satisfying_replay': 1076, 'full_searches': 6, 'full_states': 56555}
+== path_pins.py ==
+Python 3.14.5 NetworkX 3.7
+simple n<=4 {'all_dark': 11676, 'cases': 152730, 'depth_ge_5': 0, 'feasible': 18876, 'frozen_pinned': 105264, 'graphs': 44, 'one_pin_path': 103596, 'outlet_pinned': 101820, 'uses_star_option': 106740, 'zero_pin_path': 49134}
+non-simple n<=3, at most 2 copies {'all_dark': 6345, 'cases': 48348, 'depth_ge_5': 0, 'feasible': 7272, 'frozen_pinned': 34128, 'graphs': 17, 'one_pin_path': 31440, 'outlet_pinned': 32232, 'uses_star_option': 34587, 'zero_pin_path': 16908}
+mixed n=5..10 seed=201611 {'all_dark': 10842, 'cases': 56712, 'depth_ge_5': 28708, 'feasible': 12903, 'frozen_pinned': 15506, 'graphs': 72, 'one_pin_path': 37047, 'outlet_pinned': 32912, 'uses_star_option': 42630, 'zero_pin_path': 19665}
+limit <= 1 {'all_dark': 28863, 'cases': 257790, 'depth_ge_5': 28708, 'feasible': 39051, 'frozen_pinned': 154898, 'graphs': 133, 'one_pin_path': 172083, 'outlet_pinned': 166964, 'uses_star_option': 183957, 'zero_pin_path': 85707}
+limit = 2 {'full_outcomes_checks': 18, 'gadget_cases': 416, 'q1_catalogues': 1, 'q1_solutions': 1, 'q2_catalogues': 207, 'q2_solutions': 175, 'visited_states_total': 909096}
+No differences found.
+== phase_noise.py ==
+Exact spectra, noise and X readout: 44 graphs, 647 subsets x 5 rates = 3235 cases
+Subsets by cycle dimension: {0: 545, 1: 89, 2: 12, 3: 1}
+K2,3: D=3*(1-2p)^4/4, overlapping cycle covariance a^4-a^8 for a=1-2p (8 rates)
+Triangle + square, p=1/4: optimal D=1/16; all-plus decision alone attains 25/512
+== policies.py ==
+simple n<=5 {'graphs': 772, 'starts': 23942, 'terminals': 30006, 'far_excludes': 192}
+multi n<=4 {'graphs': 603, 'starts': 9508, 'terminals': 24246, 'far_excludes': 1232}
+all 3DM q=2 {'lists': 207, 'yes_lists': 175, 'multi_solution_lists': 67, 'perfect_matchings': 256, 'networks': 414, 'reachable_terminal_targets': 45824, 'pin_satisfying_terminal_targets': 512}
+sample 3DM q=3 {'lists': 242, 'yes_lists': 64, 'multi_solution_lists': 8, 'perfect_matchings': 72, 'networks': 484, 'reachable_terminal_targets': 77620, 'pin_satisfying_terminal_targets': 144}
+all [(121, [5, 7, 9, 11, 13, 15]), (7, [3, 5, 7, 9, 11, 13, 15])]
+first [(121, [15]), (7, [15])]
+far [(121, [5])]
+== port_rule.py ==
+选到 D 才必须翻出口 {('SL', 'LD', 'RD'): [3, 5], ('SR',): [1, 3, 5]}
+D 一亮就立即抢先翻出口 {('SL', 'LD', 'RD'): [5], ('SR',): [1, 5]}
+三步中第一步 RD 后 D 已亮。若出口抢先，第二步 SR 就不能执行。
+两种规则的全部停机历史数分别为 11 5
+== quantum_check.py ==
+Matrix probabilities: 20480 comparisons; maximum absolute error 1.94e-16; Z pair equality 1.00
+Restricted slider: 2450 settings x 8 outcomes exactly modelled up to 5.55e-17 by a local model
+Exact local mixture: 256 integer coefficients verified; table counts {(2, 2): 16, (2, -2): 16, (-2, 2): 16, (-2, -2): 16}
+M0+i M1 = 8|000><111| exactly; 7 readout/phase cases; independent flip boundary p=0.1031497370
+Instruments: 128 matrix-unit tests exact; GHZ+ has XXX=+1 in both, later all Z agree with probabilities 1 and 1/4
+== quantum_checks.py ==
+Z 读数判别：256 张表最大成功率 7/8 ；乙出现非全同的概率 3/4
+GHZ 预填表：答对题数与表数 {1: 32, 3: 32}
+吸收图： 4182 {'收敛': 151, '可避开': 4031}
+A/B 递推：0 至 12 步共 8191 个动作字逐系数通过，始终用 A 的 a 初态取等。
+20 步，精确上界 1/1024 即 0.09765625%
+40 步，精确上界 1/1048576 即 9.5367431640625e-05%
+无穷动作族示例：前 50 步剩余比例 0.577576190173205
+独立 Z 翻相 p=1/10：C4、C6、四边圈判别成功率 256/625 4096/15625 753/1250
+== records.py ==
+1 {'graphs': 2, 'certificates': 8, 'observer_pairs': 6, 'distinguishable': 0}
+2 {'graphs': 16, 'certificates': 256, 'observer_pairs': 576, 'distinguishable': 48, 'hidden_by_observation': 24}
+3 {'graphs': 512, 'certificates': 24576, 'observer_pairs': 124416, 'distinguishable': 5760, 'hidden_by_observation': 4608}
+TOTAL RECORDS {'graphs': 530, 'certificates': 24840, 'observer_pairs': 124998, 'distinguishable': 5808, 'hidden_by_observation': 4632}
+== route_flow.py ==
+theta: 4 static, 3 reachable; blocked 127; cut (0, 1, 2, 3)
+bridge: Hamming 5, possible {7,9}, shortest trace (edge IDs) (1, 2, 3, 0, 1, 4, 5)
+re-routing test: possible {8,10}, rejected 3 bad certificates
+parallel {'reachable': 50, 'cut': 78, 'frozen': 192}
+64 diamonds: shortest 128 longest 192
+exhaustive: reset to start zero, all initial lamp and target masks {'reachable': 18457, 'cut': 27403, 'extra_pairs': 582, 'frozen': 35008}
+larger seeded multigraphs {'frozen': 2880, 'reachable': 12861, 'cut': 3622, 'extra_pairs': 1409}
+== 留白与回路.py ==
+simple_n_le_4 {'both_positive': 0, 'cases': 185370, 'full_reachable': 694, 'full_static': 742, 'graphs': 44, 'max_min_rank': 0, 'max_rank': 1, 'starts': 646, 'static_only': 2160, 'yes': 22468}
+random_seed_171201 {'both_positive': 39341, 'cases': 205708, 'full_reachable': 3555, 'full_static': 10079, 'graphs': 252, 'max_min_rank': 3, 'max_rank': 6, 'parallel': 172, 'starts': 1470, 'static_only': 12703, 'yes': 21274}
+TOTAL {'both_positive': 39341, 'cases': 391078, 'full_reachable': 4249, 'full_static': 10821, 'graphs': 296, 'parallel': 172, 'starts': 2116, 'static_only': 14863, 'yes': 43742}
+All checks passed.
+Round 1 OK. SHA-256 dd345652ad70f6ab45d4e36f074bf37d37c7b268936993119cfbd313ec6158f4
+Round 2 OK. SHA-256 dd345652ad70f6ab45d4e36f074bf37d37c7b268936993119cfbd313ec6158f4

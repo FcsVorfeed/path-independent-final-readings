@@ -1,0 +1,20 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Nanoda nanoda_bin 0.4.33 executable SHA-256 1bc4f4f9312d9035fa39f5a86ccd97ea6b4b80364cc87d0963dd763d1eff4739
+检查器开关　unpermitted_axiom_hard_error=true　unsafe_permit_all_axioms=false　nat_extension=true　string_extension=true
+lean4export Main.lean LF SHA-256 bd8e350903f1382b25fe767f9086dd9882000f01085f7046ea06545e7848842a
+lean4export Export.lean LF SHA-256 c1c154a1b5d308acb6db78f9bfe8663c7f06c2e7ea288b31ff4e70f0225af704
+全书 28 份证明源码，核对输入摘要后重新构建。
+Show.lean 通过。#print 50 #check 52 匿名测试 0
+Counterexamples.lean 通过。#print 0 #check 0 匿名测试 18
+另用 Lean #check 逐条导出类型 269 行目标。
+paper 模块 27 目标 269 导出字节 22655411 SHA-256 c701642995fef16669264461591f36f93c9e5ecc0c763e861935ef8e65e93101
+Timed.guided_finish_length　停机前提中 Repair 的末两个参数为外层末态 #5 和内层存在量 #0。
+逐名核验目标齐全且都带证明。目标与传递依赖中共 2250 条 theorem，公理 ['Classical.choice', 'Quot.sound', 'propext']
+Checked 3905 declarations with no errors
+另用 Lean #check 逐条导出类型 10 行目标。
+comparison 模块 1 目标 10 导出字节 4636806 SHA-256 b94ce37efa8afdf1571e6212596b1051c09a7687e890338006d75159fe6b07e6
+逐名核验目标齐全且都带证明。目标与传递依赖中共 703 条 theorem，公理 ['Classical.choice', 'Quot.sound', 'propext']
+Checked 1551 declarations with no errors
+阳性对照 Checked 15 declarations with no errors
+阴性对照　把 1 = 1 的证明放到 2 = 2 上，检查器拒绝。
+assertion failed: self.def_eq(u, v)

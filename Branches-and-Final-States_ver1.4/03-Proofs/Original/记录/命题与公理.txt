@@ -1,0 +1,319 @@
+Python 3.14.5
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+a1c5852d6dd56c133951e54df748f3d9ac9590ad0f07e28f5606758599399bed 正文与附录 Blocks.lean
+47006d9671d7f2d32cfc635f3ee80a4c888045b53eea56c52ea7c12c9846340b 正文与附录 Branches.lean
+8803b2ba5037c53adedb17c5bf25de4366659376188bb21eaddb4902bdff9687 正文与附录 Coherence.lean
+ffaf3db891454ca6e1223704bc486d823ce16befd6de22a45803fcdaad180e04 正文与附录 Counting.lean
+585106bd274ffa5acc60bafa76b9712c6fe596db15d32f342f80d5ef79ed5f06 正文与附录 Diamond.lean
+a4893d74f6b62b3af8dad2c7b624c84d18df8348af46175f86b036df636101e1 正文与附录 EdgeLift.lean
+c8c4e329dfeaaa19739473ad68d2b708c045558446c2312b65c9d7bdf1013282 正文与附录 Endpoint.lean
+13e864466452c7de2db423c439db2390d64c1019309f3244b5032f01f79c0ae4 正文与附录 Examples.lean
+b76f8193c7f3661cdf9233634d08ced1900b67a8ac96dde88acab2af8b54635f 正文与附录 Facts.lean
+7203b259c180898e061fbedec48b1f29e288afbd22ac0e15e0666e3934809e3c 独立对照 FactsComparison.lean
+438a905f27aa1932bb803ae1e45eabb43b5555b16fc2e08daaf40d4079fb9011 正文与附录 Farthest.lean
+757d504d00cf4995646a3edc6e84161513a46e6598622944ea260968a2392102 正文与附录 FinalAndVisible.lean
+731c7037ff9b589a2e81dc70e543eebc6b7ea86e075c3e365ad1ae19e0925695 正文与附录 Lengths.lean
+77fed76eb0411a96fe38d0524a1ab50e0164cfd9d1740e2f35b87f58b08d33a2 正文与附录 LogicBridge.lean
+a96de065632d5cc3bce69a9d3cf295f23ce3e70e13cc01a027b262a66d1a190d 正文与附录 Matching.lean
+d000f4378c639a056384b0b6fbea123f504077391d6ebe260bf8941f80d5f052 正文与附录 MatchingBounds.lean
+32415a933c64475bd3c45fdee777035b96040ef9223e2d47c52d0c3c49917454 正文与附录 MatchingExample.lean
+d6cc135a299f377e4d184d21eadd5f8399c1ad37b86550e3ca97ff9f77f7b68b 正文与附录 Paths.lean
+9c8e16cfbe5edcc30ff8769f56562bed5c7763da258f1c3d0ad5f712e7ae32ab 正文与附录 Plan.lean
+d5f591c15d1fe3fb3ff4c6ae465a02017d8f59dfd0c7c9dea8ad1d4853822ed7 正文与附录 Projected.lean
+2f3d4cbc43b695c2132959caca8dc13cff64c62ae1328d835adafa66b6020459 正文与附录 Quantum.lean
+b0c40e6c3ef7b5edba1d3357dd456a15da9a0dd8570f2b9c2e39131b02cb6927 正文与附录 Questions.lean
+7595160725e3d1018d408082a3e39458de074a2e7153d8b0787e9a7f05946fd2 正文与附录 ReadingExamples.lean
+56f66da7a24aed35d3c0570c4ca4189aa4584685617c819b5feef21c14fd17a4 正文与附录 Records.lean
+a820141f05816c46910c87957b540e6abef34e5494d1cb3384d73ba90ca0d417 正文与附录 SingleShot.lean
+9820179e392cd5fd9f0c4901ca2615f304e53cc36b79e6e750462ba3afa2d5ad 正文与附录 Stability.lean
+a550cdc7d5f4f991d67124b5fc73e7b99804f4aa8aef1c983ac8b3f3b408effd 正文与附录 Timed.lean
+ca4724892770806ab796354ed5c617b41a8b9fb2860bfd5ce7730354b35a9996 正文与附录 TimedMatching.lean
+Lean 源码从空目录构建后另起进程导入，逐项打印公理依赖。
+--trust=0 -DwarningAsError=true -j2
+允许的标准公理 Classical.choice, Quot.sound, propext
+正文与附录　269 条，零公理 49 条
+独立对照　10 条，零公理 2 条
+FactsComparison 独立声明的 10 条中含重复的 Facts.join。各组不能相加当作不同成果数。
+
+分组	源码	起始行	公开名称	公理依赖
+正文与附录	Blocks.lean	16	Blocks.first_length	propext
+正文与附录	Blocks.lean	51	Blocks.deep_child	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	76	Blocks.unbounded_iff_infinite	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	97	Blocks.uniform_tail_iff	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	115	Blocks.uniform_level_iff	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	143	Blocks.single_step	Quot.sound,propext
+正文与附录	Blocks.lean	148	Blocks.two_steps	Quot.sound,propext
+正文与附录	Blocks.lean	154	Blocks.word_bound	Quot.sound,propext
+正文与附录	Blocks.lean	176	Blocks.no_loss_iff	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	197	Blocks.no_loss_closed	Classical.choice,Quot.sound,propext
+正文与附录	Blocks.lean	204	Blocks.still_positive	Quot.sound,propext
+正文与附录	Blocks.lean	214	Blocks.sharp_bound	Quot.sound,propext
+正文与附录	Branches.lean	28	Branches.no_common_fixed	无
+正文与附录	Branches.lean	37	Branches.no_frozen_label	无
+正文与附录	Branches.lean	43	Branches.invariant_on_reach	无
+正文与附录	Branches.lean	49	Branches.invariant_constant	无
+正文与附录	Branches.lean	55	Branches.label_reachable	无
+正文与附录	Branches.lean	60	Branches.label_surjective	无
+正文与附录	Branches.lean	87	Branches.memory_bound	Classical.choice,Quot.sound,propext
+正文与附录	Branches.lean	96	Branches.identity_attains	Quot.sound,propext
+正文与附录	Branches.lean	104	Branches.shift_transitive	Quot.sound,propext
+正文与附录	Branches.lean	111	Branches.cycle_two	propext
+正文与附录	Branches.lean	113	Branches.cycle_three	propext
+正文与附录	Coherence.lean	14	Coherence.cancel_left	Quot.sound,propext
+正文与附录	Coherence.lean	23	Coherence.exchange	Quot.sound,propext
+正文与附录	Coherence.lean	30	Coherence.outside_add	Quot.sound,propext
+正文与附录	Coherence.lean	42	Coherence.same_block	Quot.sound,propext
+正文与附录	Coherence.lean	52	Coherence.off_diagonal	Quot.sound,propext
+正文与附录	Coherence.lean	70	Coherence.maps_fibres	Quot.sound,propext
+正文与附录	Coherence.lean	82	Coherence.correction_exists	Classical.choice,Quot.sound,propext
+正文与附录	Coherence.lean	91	Coherence.equal_blocks	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	50	Counting.assignments_length	Quot.sound,propext
+正文与附录	Counting.lean	93	Counting.assignments_cover	Quot.sound,propext
+正文与附录	Counting.lean	97	Counting.assignments_unique	Quot.sound,propext
+正文与附录	Counting.lean	120	Counting.allWires_length	Quot.sound,propext
+正文与附录	Counting.lean	125	Counting.allWires_cover	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	131	Counting.allWires_unique	Quot.sound,propext
+正文与附录	Counting.lean	181	Counting.uniform_partition	Quot.sound,propext
+正文与附录	Counting.lean	191	Counting.equal_via	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	220	Counting.balanced_iff	Quot.sound,propext
+正文与附录	Counting.lean	227	Counting.twice	Quot.sound,propext
+正文与附录	Counting.lean	248	Counting.add_syndrome	propext
+正文与附录	Counting.lean	260	Counting.realizable	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	264	Counting.same_size	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	294	Counting.fiber_size	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	307	Counting.fits_iff	Quot.sound,propext
+正文与附录	Counting.lean	312	Counting.fits_output	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	321	Counting.incompatible	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	327	Counting.both_outputs	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	337	Counting.fixed_output_count	Classical.choice,Quot.sound,propext
+正文与附录	Counting.lean	361	Counting.interior_count	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	53	Diamond.connected	propext
+正文与附录	Diamond.lean	63	Diamond.distances	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	89	Diamond.route_one	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	97	Diamond.route_two	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	107	Diamond.route_three	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	119	Diamond.route_four	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	129	Diamond.signs	无
+正文与附录	Diamond.lean	144	Diamond.initial_energy	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	160	Diamond.stopped_iff	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	189	Diamond.lengths_first	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	199	Diamond.lengths_second	Classical.choice,Quot.sound,propext
+正文与附录	Diamond.lean	214	Diamond.all_terminals	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	21	EdgeLift.below_cons	propext
+正文与附录	EdgeLift.lean	25	EdgeLift.below_mono	Quot.sound,propext
+正文与附录	EdgeLift.lean	32	EdgeLift.rank_strict	Quot.sound,propext
+正文与附录	EdgeLift.lean	78	EdgeLift.rank_sum_twice	Quot.sound,propext
+正文与附录	EdgeLift.lean	90	EdgeLift.weights_le	Quot.sound,propext
+正文与附录	EdgeLift.lean	98	EdgeLift.ranked_run	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	109	EdgeLift.triangular_bound	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	160	EdgeLift.shortest	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	164	EdgeLift.dist_port	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	167	EdgeLift.closer	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	188	EdgeLift.unit_drop	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	251	EdgeLift.view_start	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	264	EdgeLift.view_output	Quot.sound,propext
+正文与附录	EdgeLift.lean	286	EdgeLift.view_edge	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	334	EdgeLift.step_projects	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	345	EdgeLift.step_lifts	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	353	EdgeLift.stop_iff	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	363	EdgeLift.run_projects	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	380	EdgeLift.run_lifts	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	384	EdgeLift.prefix_bound	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	389	EdgeLift.no_infinite	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	396	EdgeLift.can_finish	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	403	EdgeLift.edge_endpoint	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	473	EdgeLift.worst_length	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	485	EdgeLift.sharp_energy_bound	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	535	EdgeLift.chain_walk	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	544	EdgeLift.chain_connected	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	556	EdgeLift.chain_distance	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	580	EdgeLift.chain_energy	Classical.choice,Quot.sound,propext
+正文与附录	EdgeLift.lean	598	EdgeLift.chain_attains	Classical.choice,Quot.sound,propext
+正文与附录	Endpoint.lean	38	Endpoint.outside	propext
+正文与附录	Endpoint.lean	48	Endpoint.change	Quot.sound,propext
+正文与附录	Endpoint.lean	82	Endpoint.at_node	Quot.sound,propext
+正文与附录	Endpoint.lean	86	Endpoint.input_total	Quot.sound,propext
+正文与附录	Endpoint.lean	103	Endpoint.step	Quot.sound,propext
+正文与附录	Endpoint.lean	124	Endpoint.halt_iff	无
+正文与附录	Endpoint.lean	148	Endpoint.bound	Quot.sound,propext
+正文与附录	Endpoint.lean	156	Endpoint.no_infinite_run	Quot.sound,propext
+正文与附录	Endpoint.lean	168	Endpoint.finish	Classical.choice,Quot.sound,propext
+正文与附录	Endpoint.lean	179	Endpoint.endpoint	Quot.sound,propext
+正文与附录	Endpoint.lean	193	Endpoint.constant_iff_unsat	propext
+正文与附录	Endpoint.lean	203	Endpoint.ghz_no_table	无
+正文与附录	Endpoint.lean	220	Endpoint.repeat_segment	Quot.sound,propext
+正文与附录	Endpoint.lean	249	Endpoint.stable_iff	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	14	Examples.dead_any	无
+正文与附录	Examples.lean	18	Examples.completed_dead	无
+正文与附录	Examples.lean	36	Examples.parallel_connected	propext
+正文与附录	Examples.lean	43	Examples.parallel_counts	propext
+正文与附录	Examples.lean	50	Examples.chain_counts	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	69	Examples.disconnected_parity_insufficient	propext
+正文与附录	Examples.lean	97	Examples.same_initial	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	102	Examples.ghost_one	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	110	Examples.ghost_absent	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	118	Examples.real_one_leaves_defect	Classical.choice,Quot.sound,propext
+正文与附录	Examples.lean	128	Examples.real_two	Classical.choice,Quot.sound,propext
+正文与附录	Facts.lean	15	Facts.join	无
+正文与附录	Facts.lean	28	Facts.possible_before	无
+正文与附录	Facts.lean	33	Facts.fixed_iff	无
+正文与附录	Facts.lean	44	Facts.fixed_after	无
+正文与附录	Facts.lean	48	Facts.on_cycle	无
+正文与附录	Facts.lean	54	Facts.new_question_iff	Classical.choice,Quot.sound,propext
+正文与附录	Facts.lean	84	Facts.no_return_iff	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	71	Farthest.fixed_after_top	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	127	Farthest.no_high_hit	Classical.choice,Quot.sound,propext
+正文与附录	Farthest.lean	132	Farthest.priority_gap	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	17	FinalAndVisible.longer_prefix	无
+正文与附录	FinalAndVisible.lean	23	FinalAndVisible.one_answer	无
+正文与附录	FinalAndVisible.lean	41	FinalAndVisible.prepend	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	57	FinalAndVisible.final_before	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	63	FinalAndVisible.final_visible	无
+正文与附录	FinalAndVisible.lean	67	FinalAndVisible.unique_final	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	78	FinalAndVisible.eventual_of_singleton	无
+正文与附录	FinalAndVisible.lean	87	FinalAndVisible.waiting_gap	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	112	FinalAndVisible.drop_bound	Classical.choice,Quot.sound,propext
+正文与附录	FinalAndVisible.lean	130	FinalAndVisible.state_bound	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	34	Lengths.expand_collision	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	71	Lengths.one_step	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	118	Lengths.run_step	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	133	Lengths.add_pairs	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	144	Lengths.longest_same_endpoint	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	152	Lengths.prefix_interval	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	176	Lengths.terminal_interval	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	220	Lengths.high_legal	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	225	Lengths.high_run_legal	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	312	Lengths.highest_bound	Classical.choice,Quot.sound,propext
+正文与附录	Lengths.lean	315	Lengths.highest_finishes	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	14	LogicBridge.completion	无
+正文与附录	LogicBridge.lean	30	LogicBridge.prefix_reach	无
+正文与附录	LogicBridge.lean	37	LogicBridge.safe_step	无
+正文与附录	LogicBridge.lean	51	LogicBridge.safe_iff_fixed	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	68	LogicBridge.finite_confirmation	Classical.choice,Quot.sound,propext
+正文与附录	LogicBridge.lean	80	LogicBridge.same_bit_not_same_fixed	propext
+正文与附录	LogicBridge.lean	101	LogicBridge.asynchronous_meeting	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	194	Matching.budget_matching	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	232	Matching.matching_budget	Quot.sound,propext
+正文与附录	Matching.lean	341	Matching.descends	无
+正文与附录	Matching.lean	344	Matching.no_parallel	propext
+正文与附录	Matching.lean	360	Matching.sizes	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	375	Matching.walk	Quot.sound,propext
+正文与附录	Matching.lean	389	Matching.connected	Quot.sound,propext
+正文与附录	Matching.lean	400	Matching.exact_level	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	403	Matching.orientation	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	435	Matching.initial_lights	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	444	Matching.edge_lights	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	450	Matching.allowed	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	554	Matching.ledger	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	612	Matching.pinned_budget	Quot.sound,propext
+正文与附录	Matching.lean	645	Matching.necessary	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	718	Matching.pair_lights	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	725	Matching.pair_run	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	739	Matching.pair_via	propext
+正文与附录	Matching.lean	744	Matching.pair_fan	propext
+正文与附录	Matching.lean	772	Matching.perfect_size	Quot.sound,propext
+正文与附录	Matching.lean	876	Matching.sufficient	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	881	Matching.partial_prefix_iff	Classical.choice,Quot.sound,propext
+正文与附录	Matching.lean	890	Matching.partial_terminal_iff	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	154	MatchingBounds.prefix_lower	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	163	MatchingBounds.terminal_lower	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	183	MatchingBounds.same_terminal_exact	Classical.choice,Quot.sound,propext
+正文与附录	MatchingBounds.lean	199	MatchingBounds.hit_iff	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	41	MatchingExample.noTable	propext
+正文与附录	MatchingExample.lean	45	MatchingExample.no	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	54	MatchingExample.yes	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	59	MatchingExample.size_check	Quot.sound,propext
+正文与附录	MatchingExample.lean	72	MatchingExample.static	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	79	MatchingExample.fake_unreachable	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	105	MatchingExample.yes_added	Classical.choice,Quot.sound,propext
+正文与附录	MatchingExample.lean	110	MatchingExample.size_added	Quot.sound,propext
+正文与附录	Paths.lean	69	Paths.route_exists	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	79	Paths.each_route_exits	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	172	Paths.decompose	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	241	Paths.walk_nearest	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	283	Paths.schedule	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	328	Paths.terminal_iff_paths	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	410	Paths.possible_iff	Classical.choice,Quot.sound,propext
+正文与附录	Paths.lean	444	Paths.fixed_product_iff	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	52	Plan.commute	Quot.sound
+正文与附录	Plan.lean	63	Plan.perm_effect	Quot.sound,propext
+正文与附录	Plan.lean	67	Plan.perm_balance	Quot.sound,propext
+正文与附录	Plan.lean	275	Plan.executes	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	282	Plan.arrange	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	302	Plan.schedule	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	308	Plan.needs	Classical.choice,Quot.sound,propext
+正文与附录	Plan.lean	332	Plan.reachable_iff	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	37	Projected.propagate_iff	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	67	Projected.transition_iff	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	98	Projected.process_iff	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	137	Projected.projected_terminal_iff	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	173	Projected.cut_fixed	Classical.choice,Quot.sound,propext
+正文与附录	Projected.lean	235	Projected.reduced_iff	Classical.choice,Quot.sound,propext
+正文与附录	Quantum.lean	26	QuantumAudit.mermin_bound	无
+正文与附录	Quantum.lean	44	QuantumAudit.mixture_coefficients	无
+正文与附录	Quantum.lean	61	QuantumAudit.mermin_operator	无
+正文与附录	Quantum.lean	84	QuantumAudit.same_projector	无
+正文与附录	Quantum.lean	90	QuantumAudit.fine_projectors	无
+正文与附录	Quantum.lean	94	QuantumAudit.fine_orthogonal	无
+正文与附录	Quantum.lean	110	QuantumAudit.masks_equal_iff	无
+正文与附录	Quantum.lean	136	QuantumAudit.two_updates	无
+正文与附录	Quantum.lean	143	QuantumAudit.future_test	无
+正文与附录	Questions.lean	10	Questions.title_iff	无
+正文与附录	Questions.lean	26	Questions.cannot_decode	无
+正文与附录	Questions.lean	33	Questions.endpoint_memory	Classical.choice,Quot.sound,propext
+正文与附录	Questions.lean	63	Questions.endpoint_attained	无
+正文与附录	Questions.lean	70	Questions.exhaustive_iff	Quot.sound,propext
+正文与附录	Questions.lean	76	Questions.exhaustive_same	Quot.sound,propext
+正文与附录	ReadingExamples.lean	9	ReadingExamples.order	无
+正文与附录	ReadingExamples.lean	17	ReadingExamples.twice	无
+正文与附录	ReadingExamples.lean	25	ReadingExamples.six	无
+正文与附录	ReadingExamples.lean	49	ReadingExamples.starts_blank	无
+正文与附录	ReadingExamples.lean	53	ReadingExamples.left_fixed	无
+正文与附录	ReadingExamples.lean	57	ReadingExamples.different_left	无
+正文与附录	ReadingExamples.lean	62	ReadingExamples.same_relation	propext
+正文与附录	Records.lean	12	Records.agree_if_meet	无
+正文与附录	Records.lean	19	Records.separation_iff	Classical.choice,Quot.sound,propext
+正文与附录	Records.lean	39	Records.full_state_iff	Classical.choice,Quot.sound,propext
+正文与附录	Records.lean	53	Records.closed_certificate_iff	无
+正文与附录	SingleShot.lean	15	SingleShot.from_measurements	无
+正文与附录	SingleShot.lean	20	SingleShot.z_counts	无
+正文与附录	SingleShot.lean	24	SingleShot.different_cases	无
+正文与附录	SingleShot.lean	33	SingleShot.best_on_z	无
+正文与附录	Stability.lean	14	Durable.serial_closed	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	20	Durable.has_path	Classical.choice
+正文与附录	Stability.lean	41	Durable.target_unique	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	49	Durable.repeat_in_prefix	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	71	Durable.suffix	无
+正文与附录	Stability.lean	75	Durable.splice	Quot.sound,propext
+正文与附录	Stability.lean	94	Durable.safe_later	Quot.sound,propext
+正文与附录	Stability.lean	103	Durable.deadline_cert	Quot.sound,propext
+正文与附录	Stability.lean	110	Durable.cert_clean	Quot.sound,propext
+正文与附录	Stability.lean	125	Durable.clean_bound	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	132	Durable.exact_criteria	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	143	Durable.dead_end	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	167	Durable.three_states	Classical.choice,Quot.sound,propext
+正文与附录	Stability.lean	210	Durable.sharp_chain	Quot.sound,propext
+正文与附录	Timed.lean	29	Timed.full_length_iff	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	50	Timed.predicate_interval	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	91	Timed.erase_choice	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	225	Timed.guided_terminal_iff	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	237	Timed.guided_hit_iff	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	249	Timed.priority_exists	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	269	Timed.guided_clock	Classical.choice,Quot.sound,propext
+正文与附录	Timed.lean	302	Timed.guided_finish_length	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	31	TimedMatching.initial_cost	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	51	TimedMatching.perfect_iff_ten	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	57	TimedMatching.perfect_iff_priority_ten	Classical.choice,Quot.sound,propext
+正文与附录	TimedMatching.lean	68	TimedMatching.same_terminal_lengths	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	12	Facts.join	无
+独立对照	FactsComparison.lean	48	FactsComparison.failure_iff	无
+独立对照	FactsComparison.lean	65	FactsComparison.fan_frame	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	81	FactsComparison.local_comparison	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	100	FactsComparison.recover	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	104	FactsComparison.global_comparison	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	119	FactsComparison.inverse	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	124	FactsComparison.monotone_path	Quot.sound,propext
+独立对照	FactsComparison.lean	131	FactsComparison.shift_fresh	Classical.choice,Quot.sound,propext
+独立对照	FactsComparison.lean	142	FactsComparison.parity_no_gain	Quot.sound,propext
+Round 1 OK. SHA-256 1b40e7a1fc80c15d2b6b01f489d3191ef23133c5bad0e67cf3b1e88a9fe63d2d
+Round 2 OK. SHA-256 1b40e7a1fc80c15d2b6b01f489d3191ef23133c5bad0e67cf3b1e88a9fe63d2d
