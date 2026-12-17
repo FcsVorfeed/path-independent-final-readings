@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 648 155" width="648" height="155">
+<title>m 等于 3。四盏初灯各连三个峰，三个峰和三个谷组成唯一六边圈。</title>
+<style>text{font:14px "Microsoft YaHei",sans-serif;text-anchor:middle;fill:#1e3853}
+.b{font-weight:700;fill:#00695e}.a{font-weight:700;fill:#a7471e}.n{fill:white;stroke:#284d68;stroke-width:1.45}.on{fill:#fff2dc;stroke:#ab431b;stroke-width:1.65}
+.c{font-size:12.5px;fill:#456174}.s{fill:none;stroke:#70889b;stroke-width:1.5;stroke-dasharray:4 3}.v{fill:none;stroke:#007664;stroke-width:2.8}.j{fill:#fff;stroke:#638096;stroke-width:1.25}</style>
+<rect width="648" height="155" fill="#f2f7f8" rx="6"/>
+<text x="28" y="47" class="c">初亮</text><text x="28" y="67" class="c">4 盏</text>
+<path class="s" d="M73 21 L217 30 M73 21 L217 73.5 M73 21 L217 117 M73 56 L217 30 M73 56 L217 73.5 M73 56 L217 117 M73 91 L217 30 M73 91 L217 73.5 M73 91 L217 117 M73 126 L217 30 M73 126 L217 73.5 M73 126 L217 117 M422 30 L550 73.5 M422 73.5 L550 73.5 M422 117 L550 73.5 M550 73.5 H604"/>
+
+<path class="v" d="M217 30 H422 M217 73.5 H422 M217 117 H422 M217 30 L422 73.5 M217 73.5 L422 117"/><path stroke="#f2f7f8" stroke-width="8" d="M217 117 L422 30"/><path class="v" d="M217 117 L422 30"/>
+<circle cx="73" cy="21" r="13" class="on"/><text x="73" y="25.9" class="a">H₁</text><circle cx="73" cy="56" r="13" class="on"/><text x="73" y="60.9" class="a">H₂</text><circle cx="73" cy="91" r="13" class="on"/><text x="73" y="95.9" class="a">H₃</text><circle cx="73" cy="126" r="13" class="on"/><text x="73" y="130.9" class="a">H₄</text>
+<circle cx="217" cy="30" r="14" class="n"/><text x="217" y="34.9" class="b">P₁</text><circle cx="422" cy="30" r="14" class="n"/><text x="422" y="34.9" class="b">V₁</text><circle cx="217" cy="73.5" r="14" class="n"/><text x="217" y="78.4" class="b">P₂</text><circle cx="422" cy="73.5" r="14" class="n"/><text x="422" y="78.4" class="b">V₂</text><circle cx="217" cy="117" r="14" class="n"/><text x="217" y="121.9" class="b">P₃</text><circle cx="422" cy="117" r="14" class="n"/><text x="422" y="121.9" class="b">V₃</text>
+<circle cx="550" cy="73.5" r="14" class="n"/><text x="550" y="78.4" class="b">D</text>
+<text x="585" y="62" class="c">出口</text>
+<text x="145" y="149" class="c">四盏灯各选一个峰</text><text x="320" y="149" class="b">六条可见线</text><text x="507" y="149" class="c">谷的出线记录奇偶</text>
+</svg>

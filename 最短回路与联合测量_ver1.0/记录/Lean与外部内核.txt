@@ -1,0 +1,71 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release) --trust=0 -DwarningAsError=true -j2
+ShortSignals.lean 957bd6855da7b6f1c69e6bac96f95978df5ed84a2aa53e38d530d1b93fd2fe2f
+public theorems 9
+structure ShortSignals.Table (V H : Type) : Type
+number of parameters: 2
+fields:
+  ShortSignals.Table.records : List H
+  ShortSignals.Table.unique : self.records.Nodup
+  ShortSignals.Table.complete : ∀ (h : H), h ∈ self.records
+  ShortSignals.Table.live : V → H → Bool
+  ShortSignals.Table.dist : V → V → Nat
+constructor:
+  ShortSignals.Table.mk {V H : Type} (records : List H) (unique : records.Nodup) (complete : ∀ (h : H), h ∈ records)
+    (live : V → H → Bool) (dist : V → V → Nat) : ShortSignals.Table V H
+def ShortSignals.weight : {V H : Type} → ShortSignals.Table V H → V → Nat :=
+fun {V H} T u => List.countP (T.live u) T.records
+def ShortSignals.shared : {V H : Type} → ShortSignals.Table V H → V → V → Nat :=
+fun {V H} T u v => List.countP (fun h => T.live u h && T.live v h) T.records
+def ShortSignals.layer : {V H : Type} → ShortSignals.Table V H → Nat → V → V → Nat :=
+fun {V H} T g u v => if T.dist u v = g then ShortSignals.shared T u v else 0
+def ShortSignals.shortest : {V H : Type} → ShortSignals.Table V H → Nat → Prop :=
+fun {V H} T g =>
+  g > 0 ∧
+    (∃ u v, T.dist u v = g ∧ ShortSignals.shared T u v > 0) ∧
+      ∀ (u v : V), 0 < T.dist u v → ShortSignals.shared T u v > 0 → g ≤ T.dist u v
+def ShortSignals.balanced : {V H : Type} → ShortSignals.Table V H → Nat → Prop :=
+fun {V H} T g =>
+  ∀ (u v : V), T.dist u v = g → ShortSignals.shared T u v > 0 → ShortSignals.weight T u = ShortSignals.weight T v
+def ShortSignals.squareEigen : {R : Type} → [Lean.Grind.Field R] → R → R → R → R → R → R → Prop :=
+fun {R} [Lean.Grind.Field R] a b m x y r =>
+  (a * x + m * y) ^ 2 - (a * x) ^ 2 = r * x ^ 2 ∧
+    (a * x + m * y) * (m * x + b * y) - a * x * (b * y) = r * x * y ∧ (m * x + b * y) ^ 2 - (b * y) ^ 2 = r * y ^ 2
+ShortSignals.witness {V H : Type} (T : ShortSignals.Table V H) (u v : V) :
+  ShortSignals.shared T u v > 0 ↔ ∃ h, T.live u h = true ∧ T.live v h = true
+ShortSignals.shared_le {V H : Type} (T : ShortSignals.Table V H) (u v : V) :
+  ShortSignals.shared T u v ≤ ShortSignals.weight T u
+ShortSignals.reliability_bound {V H : Type} (T : ShortSignals.Table V H) (u v : V) :
+  2 * ShortSignals.shared T u v ≤ ShortSignals.weight T u + ShortSignals.weight T v
+ShortSignals.commute_iff {V H : Type} (T : ShortSignals.Table V H) (g : Nat) :
+  (∀ (u v : V),
+      ShortSignals.weight T u * ShortSignals.layer T g u v = ShortSignals.layer T g u v * ShortSignals.weight T v) ↔
+    ShortSignals.balanced T g
+ShortSignals.gap_witness {V H : Type} (T : ShortSignals.Table V H) (g : Nat) (hg : ShortSignals.shortest T g)
+  (hb : ¬ShortSignals.balanced T g) :
+  ∃ u v h,
+    T.dist u v = g ∧
+      T.live u h = true ∧
+        T.live v h = true ∧
+          ShortSignals.weight T u ≠ ShortSignals.weight T v ∧
+            0 < g ∧ 2 * ShortSignals.shared T u v < ShortSignals.weight T u + ShortSignals.weight T v
+ShortSignals.one_double (xs : List Nat) (hp : ∀ (x : Nat), x ∈ xs → 0 < x) (hs : xs.sum = xs.length + 1) :
+  List.countP (fun x => x == 2) xs = 1 ∧ ∀ (x : Nat), x ∈ xs → x = 1 ∨ x = 2
+ShortSignals.det_collapse {R : Type} [Lean.Grind.Field R] (a b m x y r : R)
+  (eig : ShortSignals.squareEigen a b m x y r) : (m * (a * x ^ 2 - b * y ^ 2)) ^ 2 = 0
+ShortSignals.no_square {R : Type} [Lean.Grind.Field R] (a b m x y r : R) (ne : a ≠ b) (m0 : m ≠ 0) (r0 : r ≠ 0)
+  (nz : x ≠ 0 ∨ y ≠ 0) : ¬ShortSignals.squareEigen a b m x y r
+ShortSignals.equal_example {R : Type} [Lean.Grind.Field R] (a m : R) :
+  ShortSignals.squareEigen a a m 1 1 ((a + m) ^ 2 - a ^ 2)
+'ShortSignals.witness' depends on axioms: [propext, Quot.sound]
+'ShortSignals.shared_le' depends on axioms: [propext, Quot.sound]
+'ShortSignals.reliability_bound' depends on axioms: [propext, Quot.sound]
+'ShortSignals.commute_iff' depends on axioms: [propext, Quot.sound]
+'ShortSignals.gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSignals.one_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSignals.det_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSignals.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSignals.equal_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+nanoda_bin 0.4.33 46dcca5533b534a90f2fe0f38baff08f09dcb0524ac88c2bbac11308e1ba790d
+NDJSON SHA-256 0df73be516f945e2fef6e2963bb20c8195afb0ce3192e447a0c055fb57652ea6
+axioms, theorems incl. dependencies, lines (['Classical.choice', 'Quot.sound', 'propext'], 1259, 197852)
+Checked 2564 declarations with no errors

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 648 160" width="648" height="160">
+<title>两个网络。深绿实线是共同的四边圈，橙色节点初亮。</title>
+<style>text{font:14px "Microsoft YaHei",sans-serif;text-anchor:middle;fill:#1e3853}
+.b{font-weight:700;fill:#00695e}.a{font-weight:700;fill:#a7471e}.n{fill:white;stroke:#284d68;stroke-width:1.45}.on{fill:#fff2dc;stroke:#ab431b;stroke-width:1.65}
+.c{font-size:12.5px;fill:#456174}.s{fill:none;stroke:#70889b;stroke-width:1.5;stroke-dasharray:4 3}.v{fill:none;stroke:#007664;stroke-width:2.8}.j{fill:#fff;stroke:#638096;stroke-width:1.25}</style>
+<rect width="648" height="160" fill="#f2f7f8" rx="6"/>
+<g transform="translate(0 0)">
+<text x="162" y="20" class="b">甲网　H 有四条两步路径</text>
+<path class="s" d="M25 80 L75 35 L127 49 M25 80 L75 54 L127 49 M25 80 L75 73 L127 49 M25 80 L75 111 L127 111"/>
+<circle class="j" cx="75" cy="35" r="4.3"/><circle class="j" cx="75" cy="54" r="4.3"/><circle class="j" cx="75" cy="73" r="4.3"/><circle class="j" cx="75" cy="111" r="4.3"/>
+<circle cx="25" cy="80" r="12" class="on"/><text x="25" y="84.9" class="a">H</text>
+<path class="s" d="M224 49 L295 80 L224 111 M295 80 H318"/>
+<path class="v" d="M127 49 H224 L127 111 H224 Z"/>
+<path stroke="#f2f7f8" stroke-width="7" d="M163 72 L188 88"/><path class="v" d="M160 70.09 L191 89.91"/>
+<circle cx="127" cy="49" r="12" class="n"/><text x="127" y="53.9" class="b">P</text><circle cx="127" cy="111" r="12" class="on"/><text x="127" y="115.9" class="a">Q</text><circle cx="224" cy="49" r="12" class="n"/><text x="224" y="53.9" class="b">U</text><circle cx="224" cy="111" r="12" class="n"/><text x="224" y="115.9" class="b">V</text><circle cx="295" cy="80" r="12" class="on"/><text x="295" y="84.9" class="a">D</text>
+</g>
+<g transform="translate(324 0)">
+<text x="162" y="20" class="b">乙网　三个顶点各选一行</text>
+<path class="s" d="M127 49 L36 40 L127 111 M127 49 L36 80 L127 111 M127 49 L36 120 L127 111"/>
+<circle cx="36" cy="40" r="13" class="on"/><text x="36" y="44.9" class="a">H₁</text><circle cx="36" cy="80" r="13" class="on"/><text x="36" y="84.9" class="a">H₂</text><circle cx="36" cy="120" r="13" class="on"/><text x="36" y="124.9" class="a">H₃</text>
+<path class="s" d="M224 49 L295 80 L224 111 M295 80 H318"/>
+<path class="v" d="M127 49 H224 L127 111 H224 Z"/>
+<path stroke="#f2f7f8" stroke-width="7" d="M163 72 L188 88"/><path class="v" d="M160 70.09 L191 89.91"/>
+<circle cx="127" cy="49" r="12" class="n"/><text x="127" y="53.9" class="b">P</text><circle cx="127" cy="111" r="12" class="n"/><text x="127" y="115.9" class="b">Q</text><circle cx="224" cy="49" r="12" class="n"/><text x="224" y="53.9" class="b">U</text><circle cx="224" cy="111" r="12" class="n"/><text x="224" y="115.9" class="b">V</text><circle cx="295" cy="80" r="12" class="n"/><text x="295" y="84.9" class="b">D</text>
+</g><path stroke="#bfd1d8" d="M324 6V133"/>
+<path class="v" d="M94 146 H125"/><text x="168" y="151">可见内线</text>
+<path class="s" d="M251 146 H282"/><text x="321" y="151">隐藏线</text>
+<circle class="on" cx="410" cy="146" r="6"/><text x="482" y="151">橙色节点初亮</text>
+</svg>

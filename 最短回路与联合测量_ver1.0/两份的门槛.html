@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两份够不够？｜最短回路与联合测量</title>
+<style>
+:root{--fg:#152f44;--light:#f0f6f7;--a:#007065;--b:#ad4920;--c:#5864ae;--grey:#536b7b;--hair:#ccdbdf;--paper:white}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:#eef3f4;font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(100%,960px);margin:30px auto;padding:clamp(15px,4vw,46px);background:var(--paper);box-shadow:0 5px 25px #1226360c}
+h1{font-size:clamp(25px,3vw,34px);margin:20px 0 4px;line-height:1.36}p{margin:6px 0 13px}header{padding-bottom:12px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--a);gap:5px;font-size:14px}
+a{color:var(--a);text-underline-offset:3px}small{color:var(--grey);font-size:14px}button,input{font:inherit;accent-color:var(--a)}button{padding:7px 12px;min-height:42px;border:1px solid var(--hair);background:white;border-radius:6px;color:var(--fg);cursor:pointer}button:hover,button.sel{background:var(--a);color:white;border-color:var(--a)}
+fieldset{margin:18px 0 12px;padding:16px;background:var(--light);border:none;border-radius:8px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.top label{font-weight:bold}.set{display:flex;align-items:center;gap:6px}input[type=number]{width:126px;background:white;color:var(--fg);border:1px solid #a7b7bd;border-radius:6px;padding:6px 9px;font-weight:bold;text-align:right}input[type=range]{width:100%;margin:10px 0;height:29px}div.presets,.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.legend{gap:6px 17px;font-size:14px;justify-content:center}.legend span{white-space:nowrap}.legend b{margin-right:4px}
+output{display:block;padding:11px 14px;border-left:4px solid var(--a);color:#124a47;background:#eaf6f2;margin:12px 0 20px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 12px;border-bottom:1px solid var(--hair);text-align:right}td:first-child,th:first-child{text-align:left}th{background:#f2f6f7;color:var(--grey);font-weight:normal}td:last-child{font-weight:bold}
+svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}details{margin-top:20px;border-top:1px solid var(--hair);padding-top:16px}summary{cursor:pointer;color:var(--a);font-weight:bold}details img{display:block;width:100%;margin:16px 0}.sheet{display:block;overflow:auto}
+@media(max-width:560px){main{margin:0}body{font-size:15px}fieldset{padding:12px}td,th{padding:8px 4px;font-size:13px}td:last-child{min-width:62px}.legend{font-size:13px}button{font-size:14px}.set input{width:110px}small{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>分支与终局　/　第四问续篇</span><a href="最短回路与联合测量_ver1.0.html#s3">接线与证明 ↗</a></header>
+<h1>看同一只四边圈，两份够不够？</h1>
+<p>等概率选定叠加源或混合源。每一份都来自刚才选定的源。只交出中间四根线，目标是猜对的概率至少达到三分之二。</p>
+<fieldset>
+<div class="top"><label for="p">每根线独立翻相的概率</label><div class="set"><input id="p" type="number" min="0" max="50" step="any" value="6" inputmode="decimal" aria-label="翻相百分比">%</div></div>
+<input type="range" min="0" max="50" step="0.00001" value="6" id="slider" aria-label="调节翻相概率百分比">
+<div class="presets"><button data-p="0">无噪声</button><button data-p="5.7622">5.7622%</button><button data-p="6">6%</button><button data-p="10">10%</button><button data-p="50">完全失相</button></div>
+</fieldset>
+<div class="legend"><span style="color:var(--a)"><b>━</b>甲网两份最优</span><span style="color:var(--b)"><b>━</b>乙网两份最优</span><span style="color:var(--c)"><b>┄</b>共同的单份最优</span></div>
+<svg id="plot" role="img" aria-label="两张接线的一份和两份判别率曲线"></svg>
+<output id="summary" aria-live="polite"></output>
+<div class="sheet"><table><thead><tr><th>测量方式</th><th>成功率</th><th>达标</th></tr></thead><tbody id="values"></tbody></table></div>
+<p><small>图中横轴为每根线的翻相百分比。可点击曲线区域调节。三份多数决仅给出一种可实现的成功率。表中使用浮点近似，门槛附近的严格比较见<a href="最短回路与联合测量_ver1.0.html#s5">第 5 页</a>和<a href="最短回路与联合测量_ver1.0.html#s18">第 18 页</a>。</small></p>
+<details><summary>为什么单份相同，两份会不同？</summary>
+<img alt="两张接线的共同可见四边圈与隐藏上游" src="图/两张接线.svg">
+<p>甲网有 14 张可达表，乙网有 28 张。两网各有 6/7 的表能在完整翻转四边圈后找到搭档。这个比例足以决定单份的最优率。</p>
+<p>甲网每对有搭档的可见串各配 3 种隐藏记录。对每份先读串对标签，再读正负号，便能保留最优判别所需的全部信息。乙网的搭档一端有 4 种隐藏记录，另一端只有 3 种。只要还存在相干信号，两份的最优判决就需要跨两份的测量。</p>
+<p>取 5.7622% 时，内文用有理数证明了一个比图中更细的差别。乙网两份联合测量达标，所有跨两份可分的测量都未达标。只传递经典信息的逐份方案需要三份。</p></details>
+</main>
+<script>
+const el=id=>document.getElementById(id),threshold=2/3
+const curves=['#007065','#ad4920','#5864ae']
+function rates(p){
+ const t=(1-p/50)**4,q=6/7,x=3*t
+ const one=.5+q*t/4, a=.5+q*(1-q)*t/2+q*q*(t/4+t*t/8)
+ const poly=l=>l**3-l*l*x*x-l*x**4-50*l*x*x+x**6-48*x**4
+ let lo=0,hi=49
+ for(let i=0;i<64;i++){const mid=(lo+hi)/2;if(poly(mid)>0)hi=mid;else lo=mid}
+ const b=.5+(lo+hi)/196
+ const s=.5+x/7,maj=.25+(3*s*s-2*s*s*s)/2
+ return [a,b,one,.5+q*t/4+q*q*t*t/8,maj]
+}
+let p=6,X,inv
+function draw(){
+ const W=Math.max(242,Math.round(el('plot').getBoundingClientRect().width)),H=W<450?258:290
+ el('plot').setAttribute('viewBox','0 0 '+W+' '+H)
+ const L=44,R=W-22,T=20,D=H-30,Y=y=>D-(D-T)*(y-.5)/.36
+ X=x=>L+(R-L)*x/50;inv=x=>50*(x-L)/(R-L)
+ let s='<g font-size="12" fill="#526b7b">'
+ for(let y of [.5,.6,2/3,.75,.85]){
+   s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+R+'" y2="'+Y(y)+'" stroke="'+(y===threshold?'#627889':'#d7e2e5')+'" stroke-dasharray="'+(y===threshold?'5 3':'none')+'"/><text x="'+(L-6)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+(y===threshold?'2/3':(y*100)+'%')+'</text>'
+ }
+ for(let x=0;x<=50;x+=10)s+='<text x="'+X(x)+'" y="'+(D+21)+'" text-anchor="middle">'+x+'%</text>'
+ s+='</g>'
+ const vals=Array.from({length:301},(_,j)=>rates(j/6))
+ curves.forEach((color,k)=>{
+  s+='<path d="'+vals.map((v,i)=>(i?'L':'M')+X(i/6).toFixed(2)+' '+Y(v[k]).toFixed(2)).join(' ')+'" stroke="'+color+'" stroke-width="2.4" fill="none" '+(k===2?'stroke-dasharray="6 4"':'')+'/>'
+ })
+ const data=rates(p)
+ s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+T+'" y2="'+D+'" stroke="#718897" stroke-width="1.3"/>'
+ curves.forEach((color,k)=>{s+='<circle cx="'+X(p)+'" cy="'+Y(data[k])+'" r="4" stroke="white" stroke-width="1.2" fill="'+color+'"/>'})
+ el('plot').innerHTML=s
+}
+function update(value,keep=false){
+ p=Math.min(50,Math.max(0,value))
+ if(!keep)el('p').value=+p.toFixed(6)
+ el('slider').value=p
+ const [a,b,o,x,m]=rates(p)
+ const labels=['两网单份最优','甲网两份最优','乙网两份最优','两网两份只测 X 后最优','两网三份圈符号多数决']
+ el('values').innerHTML=[o,a,b,x,m].map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+(v*100).toFixed(7)+'%</td><td style="color:'+(v>=threshold?curves[0]:curves[1])+'">'+(Math.abs(v-threshold)<1e-12?'临界':v>=threshold?'是':'否')+'</td></tr>').join('')
+ let msg=o>=threshold?'两网都是一份就够。':a>=threshold&&b>=threshold?'两网各需两份。':a>=threshold?'甲网两份达标，乙网至少三份。':'两网都至少需要三份。'
+ if(p===50)msg='两种来源在可见线上的状态完全相同，任何份数都无效。'
+ else if(p>=5.7622-1e-12&&p<=5.76223+1e-12)msg='乙网联合测两份刚好达标，逐份测至少需三份。这个差别由有理数界确认。'
+ else if(a>=threshold&&b<threshold&&m>=threshold)msg='甲网恰需两份。乙网即使允许联合测量也恰需三份。'
+ else if(a<threshold&&b<threshold&&m>=threshold)msg='两网各需三份。三次圈符号取多数就能达标。'
+ if(Math.min(...[a,b,o,m].map(y=>Math.abs(y-threshold)))<1e-12)msg='接近门槛，需用高精度或有理数确认。'
+ el('summary').textContent=msg
+ document.querySelectorAll('button').forEach(e=>{e.classList.toggle('sel',p===+e.dataset.p);e.setAttribute('aria-pressed',String(p===+e.dataset.p))})
+ draw()
+}
+el('p').oninput=e=>{if(e.target.value!==''&&e.target.validity.valid)update(+e.target.value,true)}
+el('p').onchange=e=>update(e.target.value===''?p:+e.target.value)
+el('slider').oninput=e=>update(+e.target.value)
+document.querySelectorAll('button').forEach(e=>e.onclick=()=>update(+e.dataset.p))
+el('plot').onclick=e=>update(Math.round(inv(e.clientX-el('plot').getBoundingClientRect().left)*10000)/10000)
+window.addEventListener('resize',draw)
+update(6)
+</script></body></html>
