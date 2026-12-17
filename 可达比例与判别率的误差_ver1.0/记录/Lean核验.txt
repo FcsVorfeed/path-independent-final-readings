@@ -1,0 +1,83 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release) --trust=0 -DwarningAsError=true -j2
+Density.lean 1f23c818db5ef92242919701ed071f3f62b38fffca9a95d932296b5b109e9fcd
+public theorems 19
+@[reducible] def Density.Rows : Type :=
+List (List Bool)
+def Density.widths : Density.Rows → List Nat :=
+fun T => List.map (fun r => List.count true r) T
+def Density.occupied : List Nat → Int :=
+fun d => (List.map Int.ofNat d).sum
+def Density.boxes : List Nat → Int :=
+fun d => ↑d.length
+def Density.ordered : Density.Rows → Nat :=
+fun T => (List.map (fun r => List.count true (List.flatMap (fun a => List.map (fun b => a && b) r) r)) T).sum
+def Density.squares : List Nat → Int :=
+fun d => (List.map (fun x => ↑x * ↑x) d).sum
+def Density.extra : Int → List Nat → Int :=
+fun a d => (List.map (fun x => (↑x - a) * (↑x - a - 1)) d).sum
+def Density.dispersion : Int → Int → List Nat → Int :=
+fun a b d => (List.map (fun x => (a * ↑x - b) * (a * ↑x - b)) d).sum
+Density.count_pairs (T : Density.Rows) : ↑(Density.ordered T) = Density.squares (Density.widths T)
+Density.count_true (T : Density.Rows) : Density.occupied (Density.widths T) = ↑(List.count true (List.flatten T))
+Density.width_bound {G : Nat} {T : Density.Rows} (h : ∀ (r : List Bool), r ∈ T → r.length = G) (n : Nat) :
+  n ∈ Density.widths T → n ≤ G
+Density.dispersion_expand (a b : Int) (d : List Nat) :
+  Density.dispersion a b d = a * a * Density.squares d - 2 * a * b * Density.occupied d + Density.boxes d * b * b
+Density.dispersion_nonneg (a b : Int) (d : List Nat) : 0 ≤ Density.dispersion a b d
+Density.dispersion_zero (a b : Int) (d : List Nat) : Density.dispersion a b d = 0 ↔ ∀ (x : Nat), x ∈ d → a * ↑x = b
+Density.variance_identity (d : List Nat) :
+  Density.dispersion (Density.boxes d) (Density.occupied d) d =
+    Density.boxes d * (Density.boxes d * Density.squares d - Density.occupied d * Density.occupied d)
+Density.cauchy (d : List Nat) (h : 0 < Density.boxes d) :
+  Density.occupied d * Density.occupied d ≤ Density.boxes d * Density.squares d
+Density.cauchy_eq (d : List Nat) (h : 0 < Density.boxes d) :
+  Density.boxes d * Density.squares d = Density.occupied d * Density.occupied d ↔
+    ∀ (x : Nat), x ∈ d → Density.boxes d * ↑x = Density.occupied d
+Density.extra_nonneg (a : Int) (d : List Nat) : 0 ≤ Density.extra a d
+Density.extra_zero (a : Int) (d : List Nat) : Density.extra a d = 0 ↔ ∀ (x : Nat), x ∈ d → ↑x = a ∨ ↑x = a + 1
+Density.extra_expand (a : Int) (d : List Nat) :
+  Density.extra a d = Density.squares d - (2 * a + 1) * Density.occupied d + Density.boxes d * a * (a + 1)
+Density.discrete_floor (a r : Int) (d : List Nat) (h : Density.occupied d = Density.boxes d * a + r) :
+  Density.boxes d * a * a + (2 * a + 1) * r ≤ Density.squares d
+Density.fixed_dimension (G : Int) (d : List Nat) :
+  G * Density.occupied d - Density.squares d ≤ (G - 1) * (Density.boxes d * G - Density.occupied d)
+Density.invert (d : List Nat) (G x y z w : Int) (hn : 0 < Density.occupied d)
+  (hx : x * (Density.occupied d * G) = y * Density.squares d)
+  (hz : z * (Density.occupied d * Density.occupied d) = w * Density.squares d) : x * w * G = z * y * Density.occupied d
+Density.empty_row_matters :
+  Density.boxes [2, 2, 2] * Density.squares [2, 2, 2] = Density.occupied [2, 2, 2] * Density.occupied [2, 2, 2] ∧
+    Density.boxes [2, 2, 2, 0] * Density.squares [2, 2, 2, 0] ≠
+      Density.occupied [2, 2, 2, 0] * Density.occupied [2, 2, 2, 0]
+Density.no_empty (G : Nat) (d : List Nat) (h : ∀ (x : Nat), x ∈ d → x ≤ G)
+  (few : Density.boxes d * ↑G - Density.occupied d < ↑G) : ¬0 ∈ d
+Density.defect_remainder {R : Type} [Lean.Grind.CommRing R] (G L b : R) :
+  (2 * (G - 1) - G * b) * (L * G * G - 2 * (G - 1) - G * b) =
+    (G - 1) * (G - 2) * (G - 2) + G * G * ((G - 1) * (2 * L - 1) - b * (L * G - b))
+Density.phase_cap (s t d e C : Nat) (hs : 0 < s) (ht : 0 < t) (mass : (s + t) * d ≤ t * C) (pos : s * e ≤ t * d)
+  (neg : t * e ≤ s * d) : 2 * e ≤ C
+'Density.count_pairs' depends on axioms: [propext, Quot.sound]
+'Density.count_true' depends on axioms: [propext]
+'Density.width_bound' depends on axioms: [propext, Quot.sound]
+'Density.dispersion_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.dispersion_nonneg' depends on axioms: [propext, Quot.sound]
+'Density.dispersion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.cauchy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.extra_nonneg' depends on axioms: [propext, Quot.sound]
+'Density.extra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.extra_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.discrete_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.fixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.empty_row_matters' does not depend on any axioms
+'Density.no_empty' depends on axioms: [propext, Quot.sound]
+'Density.defect_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.phase_cap' depends on axioms: [propext, Quot.sound]
+反例被拒 Density.ordered [[true,false,true]] = 2
+反例被拒 Density.occupied [1,3] * Density.occupied [1,3] = Density.boxes [1,3] * Density.squares [1,3]
+反例被拒 Density.extra 1 [0,2] = 0
+nanoda_bin 0.4.33 46dcca5533b534a90f2fe0f38baff08f09dcb0524ac88c2bbac11308e1ba790d
+NDJSON SHA-256 a8eebf8d077dc2b0ee396a2738b93b912c96d0a7b0a1f45a46222186f70e75b2
+axioms, theorems incl. dependencies, lines (['Classical.choice', 'Quot.sound', 'propext'], 1342, 219800)
+Checked 2777 declarations with no errors

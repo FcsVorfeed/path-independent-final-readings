@@ -2,6 +2,9 @@
 /README.md text eol=lf
 
 # 版本目录使用原始字节，以便在不同平台核对 SHA256SUMS.txt。
+可达比例与判别率的误差_ver*/** -text
+可达比例与判别率的误差_ver*/记录/*.txt whitespace=cr-at-eol
+可达比例与判别率的误差_ver*/证明与检验/** whitespace=cr-at-eol
 最短回路与联合测量_ver*/** -text
 最短回路与联合测量_ver*/记录/*.txt whitespace=cr-at-eol
 最短回路与联合测量_ver*/验证/** whitespace=cr-at-eol

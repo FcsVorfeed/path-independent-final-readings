@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="154" viewBox="0 0 640 154" role="img">
+<title>三盏灯通过同一点，到出口的五条路径中三条可见、两条隐藏。</title><style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#173851;text-anchor:middle}
+.s{fill:#3f5e73;font-size:13px}
+.t{fill:#006658;font-weight:bold}
+.a{fill:#a94222;font-weight:bold}
+.n{fill:#fff;stroke:#285571;stroke-width:1.5}
+.o{fill:#ffe7c8;stroke:#b94a21;stroke-width:1.7}
+.l{stroke:#537086;stroke-width:2;fill:none}
+.h{stroke:#587689;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#007469;stroke-width:3;fill:none}
+</style>
+<rect width="640" height="154" rx="6" fill="#f3f8fa"/>
+<path class="h" d="M34 25 L174 76 L34 127 M34 76 H174"/>
+<circle cx="34" cy="25" r="9" class="o"/><circle cx="34" cy="76" r="9" class="o"/><circle cx="34" cy="127" r="9" class="o"/>
+<path class="v" d="M174 76 L317 15 L462 76"/><circle cx="317" cy="15" r="6" class="n"/><path class="v" d="M174 76 L317 46 L462 76"/><circle cx="317" cy="46" r="6" class="n"/><path class="v" d="M174 76 L317 77 L462 76"/><circle cx="317" cy="77" r="6" class="n"/><path class="h" d="M174 76 L317 108 L462 76"/><circle cx="317" cy="108" r="6" class="n"/><path class="h" d="M174 76 L317 139 L462 76"/><circle cx="317" cy="139" r="6" class="n"/>
+<circle cx="174" cy="76" r="13" class="n"/><text x="174" y="81" class="t">B</text><circle cx="462" cy="76" r="13" class="n"/><text x="462" y="81" class="t">D</text>
+<text x="96" y="20" class="a">三盏初灯</text><text x="171" y="138" class="s">分叉点</text>
+<path d="M489 12 V142" stroke="#c6d6da"/>
+<text x="562" y="28" class="t">五条支路</text>
+<path class="v" d="M504 56 H531"/><text x="579" y="61">可见 3 条</text>
+<path class="h" d="M504 86 H531"/><text x="579" y="91">隐藏 2 条</text>
+<text x="562" y="126" class="a">缺少 11111</text>
+</svg>

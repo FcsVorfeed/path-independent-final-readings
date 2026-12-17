@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="128" viewBox="0 0 640 128" role="img">
+<title>两支路可见、一支路隐藏。分别有两个和一个可达补全。</title><style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#173851;text-anchor:middle}
+.s{fill:#3f5e73;font-size:13px}
+.t{fill:#006658;font-weight:bold}
+.a{fill:#a94222;font-weight:bold}
+.n{fill:#fff;stroke:#285571;stroke-width:1.5}
+.o{fill:#ffe7c8;stroke:#b94a21;stroke-width:1.7}
+.l{stroke:#537086;stroke-width:2;fill:none}
+.h{stroke:#587689;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#007469;stroke-width:3;fill:none}
+</style>
+<rect width="640" height="128" rx="6" fill="#f3f8fa"/>
+<path d="M30 64 L142 20 L254 64 L142 64 Z" class="v"/><path d="M30 64 L142 108 L254 64" class="h"/>
+<circle cx="30" cy="64" r="14" class="o"/><text x="30" y="69" class="a">S</text><circle cx="142" cy="20" r="11" class="n"/><text x="142" y="25" class="t">L</text><circle cx="142" cy="64" r="11" class="n"/><text x="142" y="69" class="t">M</text><circle cx="142" cy="108" r="11" class="n"/><text x="142" y="113" class="t">R</text><circle cx="254" cy="64" r="13" class="n"/><text x="254" y="69" class="t">D</text>
+<text x="225" y="29" class="t">可见</text><text class="s" x="225" y="111">隐藏</text>
+<path d="M285 12 V116" stroke="#c7d6dd"/>
+<text x="344" y="26" class="t">隐藏支路</text><text x="465" y="26" class="t">三支路位</text><text x="586" y="26" class="t">组长</text>
+<rect x="297" y="37" width="331" height="32" fill="#e0f0ef" rx="4"/><text x="344" y="59">0</text><text x="465" y="59">100　010</text><text x="586" y="59">2</text>
+<text x="344" y="99">1</text><text x="438" y="99">001</text><text x="494" y="99" class="a">111</text><line x1="476" y1="94" x2="512" y2="94" stroke="#b04420" stroke-width="2"/><text x="586" y="99">1</text>
+</svg>
