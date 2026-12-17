@@ -1,0 +1,22 @@
+import BothWays
+import Budget
+import Certificate
+import Common
+import Converse
+import GateBounds
+import Histories
+import HistoryTest
+import Incoming
+import Lamp
+import Masks
+import Nearest
+import NetworkBudget
+import Packing
+import RecordDimension
+import Reduced
+import Scores
+import Seed
+import Switch
+import Triangle
+import WireMoves
+example : Observable.Readout.invisible (fun (_ : Bool) (_ : Fin 1) => false) := by rw [Observable.Readout.invisible_iff]; unfold Function.Injective; simp

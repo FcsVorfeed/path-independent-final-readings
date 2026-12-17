@@ -1,0 +1,22 @@
+import BothWays
+import Budget
+import Certificate
+import Common
+import Converse
+import GateBounds
+import Histories
+import HistoryTest
+import Incoming
+import Lamp
+import Masks
+import Nearest
+import NetworkBudget
+import Packing
+import RecordDimension
+import Reduced
+import Scores
+import Seed
+import Switch
+import Triangle
+import WireMoves
+example : Observable.Triangle.keep (fun (_ : Bool) (_ : Unit) (_ : Unit) => 1) (fun _ _ => 1/2) (fun _ => 1/2) 1 true () () = 0 := by norm_num [Observable.Triangle.keep]

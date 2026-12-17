@@ -1,0 +1,2 @@
+Wrong7.lean:22:257: error: unsolved goals
+⊢ False

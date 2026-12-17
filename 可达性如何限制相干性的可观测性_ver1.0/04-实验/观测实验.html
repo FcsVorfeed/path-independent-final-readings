@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>可达性如何限制相干性的可观测性？ | 观测实验</title>
+<style>
+:root{--ink:#142e42;--fg:#263c46;--mut:#486371;--teal:#006e63;--orange:#b94416;--soft:#e4f4ee;--pale:#f3f7f7;--sky:#d7e3e7;--blue:#2b5e87;--line:#d3e0e1}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:var(--fg);font:16px/1.68 "Microsoft Yahei","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:4px}
+body>header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1110px;margin:0 auto;padding:0 32px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px;gap:10px;color:var(--teal);font-size:14px}
+.top b{letter-spacing:1px}
+h1,h2,h3{line-height:1.4;color:var(--ink)}
+h1{font-size:clamp(23px,3.2vw,32px);margin:8px 0 13px;letter-spacing:.7px}
+h2{font-size:clamp(21px,2.8vw,26px);margin:0 0 10px}
+h3{font-size:18px;margin:22px 0 8px}p{margin:9px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input[type=number]{border:1px solid #b9cbcd;background:white;border-radius:7px;padding:7px 13px;cursor:pointer}
+button{font-weight:600}button:hover,select:hover{background:var(--pale);border-color:#719a9d}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,.edge:focus-visible{outline:3px solid #de9a24;outline-offset:3px}
+nav{display:flex;gap:22px;overflow:auto;margin-top:10px;scrollbar-width:thin}
+nav button{border-radius:0;border:0;background:transparent;padding:13px 2px;font-size:15.5px;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent}
+nav button[aria-current=true]{border-bottom-color:var(--teal);color:var(--teal)}
+article{margin:26px 0;padding:28px 32px 26px;border:1px solid #d5e1e2;border-radius:15px;background:white}
+article[hidden]{display:none}
+.sub{color:var(--mut);max-width:840px}
+.meta{font-size:14px;color:var(--mut);margin:7px 0}
+.foot{font-size:14px;color:var(--mut);margin:26px 0 45px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0}
+.wide{justify-content:space-between}
+label{font-size:15px;font-weight:600;color:var(--mut)}
+.group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.group>span{margin-right:7px;font-size:15px;color:var(--mut);font-weight:600}
+input[type=range]{accent-color:var(--teal);cursor:pointer;width:100%;display:block;min-width:90px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);vertical-align:-3px;margin-right:7px}
+output{font-weight:700;color:var(--ink)}.metric{font-size:14px;color:var(--mut);line-height:1.55}
+.metric output{display:block;color:var(--teal);font-size:clamp(22px,2.5vw,30px);line-height:1.42;padding:3px 0;letter-spacing:.02em}
+.metric output.orange{color:var(--orange)}
+.metrics{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:19px 0 13px;padding:15px 0}
+.lit{color:var(--teal);font-weight:700}.gold{color:var(--orange);font-weight:700}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.control{display:flex;min-width:185px;flex:1;flex-direction:column;gap:7px}
+.control>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chart{width:100%;background:#f6fafa;border-radius:10px;padding:10px;margin:17px 0 9px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+#network .edge{cursor:pointer}
+#network .edge:hover line.visible{stroke-width:5.8}
+#network .edge:hover line.hit{stroke:#c8dfda80}
+.note{border-left:4px solid var(--teal);background:var(--soft);padding:12px 16px;margin:13px 0}
+.figure{font-size:14.5px;color:var(--mut);margin:8px 0}
+details{margin:15px 0}summary{cursor:pointer;color:var(--teal);font-weight:650}
+.small button,.small select,.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+th{color:var(--teal);background:var(--soft)}tbody tr.here{background:#f9ece3}
+.scroll{overflow-x:auto;margin:13px 0}
+.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+canvas{width:100%;height:auto;display:block;cursor:crosshair}
+.seg{background:var(--pale);border-radius:9px;padding:8px 16px}
+textarea{display:block;margin-top:8px;width:100%;min-height:90px;padding:10px 12px;font:14px/1.5 Consolas,monospace;color:var(--ink);background:var(--pale);border:1px solid var(--line);border-radius:6px;resize:vertical;word-break:break-all}
+code{font:15px/1.45 Consolas,monospace}
+.track{height:36px;background:linear-gradient(90deg,#dfeef8 var(--cut),#f8e3d9 var(--cut));position:relative;margin:11px 0 5px;border-radius:5px}
+.track:before,.track:after{content:"";position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--ink);left:var(--cut)}
+.track:after{border-color:var(--teal);border-left-style:dashed;left:var(--val)}
+.scale{color:var(--mut);display:flex;justify-content:space-between;font-size:13px}
+#steps{display:flex;height:220px;align-items:end;gap:16px;padding:0 1% 0 0;position:relative;margin:18px 0 0;border-bottom:1px solid var(--sky)}
+#steps::before{position:absolute;left:0;right:0;bottom:66.66667%;border-top:1.5px dashed var(--orange);content:''}
+#steps .bar{flex:1;background:#9cbfc0;color:var(--ink);position:relative;height:var(--height);border-radius:7px 7px 0 0;box-shadow:inset 0 0 0 1px #0001}
+#steps .bar.live{background:#007169;color:white}
+.bar span{position:absolute;left:0;right:0;bottom:15px;text-align:center;font-weight:700;font-size:14px}
+#stepNums{display:flex;gap:16px;margin-bottom:12px}#stepNums div{flex:1;text-align:center;font-size:14px}
+@media(max-width:720px){
+.wrap{padding:0 12px}article{padding:19px 14px;margin:16px 0}body{font-size:15px}.top{font-size:13px}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px}nav button{font-size:14px;padding:7px 3px}h1{font-size:clamp(17px,5.1vw,22px);letter-spacing:0}h2{font-size:clamp(18px,4.7vw,22px);text-wrap:balance}
+button,select{padding:6px 9px}select{max-width:100%}
+.metrics{gap:10px;grid-template-columns:1fr 1fr}.metrics .metric:first-child{grid-column:span 2}
+.metric output{font-size:23px}.control{min-width:140px}.row{gap:7px}
+.sliders,.pair{grid-template-columns:1fr;gap:16px}td,th{white-space:nowrap;padding:7px 9px}.chart{padding:5px}
+#network{overflow:auto}#network svg{min-width:570px}.bar span{font-size:11px}#steps,#stepNums{gap:3px}
+}
+#shared .pair{grid-template-columns:1fr 1fr;align-items:start;gap:32px}
+#shared .chart{margin:6px 0 8px;padding:8px}
+#shared .seg{padding:11px 14px}
+#phaseGrid,.boardHeading{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.boardHeading{font-size:14px;font-weight:bold;text-align:center;margin:12px 0 6px}
+.boardHeading span{grid-column:span 4;padding:6px;border-radius:4px;background:var(--soft);color:var(--teal)}
+.boardHeading span+span{background:#e6eff6;color:var(--blue)}
+#phaseGrid button{display:flex;min-width:0;gap:7px;align-items:center;justify-content:center;padding:8px 3px;font:600 14px/1.2 Calibri,Arial,sans-serif;border:1px solid transparent;background:#f0f8f6}
+#phaseGrid button:nth-child(8n+5),#phaseGrid button:nth-child(8n+6),#phaseGrid button:nth-child(8n+7),#phaseGrid button:nth-child(8n+8){background:#f0f5f9}
+#phaseGrid button:hover{border-color:var(--teal);background:#f9ecde}
+#phaseGrid button:focus-visible{outline-offset:0}
+#phaseGrid svg{width:24px;height:24px;min-width:18px}
+@media(max-width:920px){
+#phaseGrid button{flex-direction:column;padding:6px 1px;gap:3px;font-size:13px}
+#shared .pair{gap:18px}
+}
+@media(max-width:720px){
+#shared .pair{grid-template-columns:1fr;gap:3px}#shared .pair h3{margin-top:10px}
+#shared .chart{max-width:480px;margin:0 auto}
+#phaseGrid,.boardHeading{gap:4px}
+nav button:last-child{grid-column:span 2}
+#phaseGrid button{font-size:clamp(9px,2.65vw,13px);letter-spacing:-.2px}
+#phaseGrid svg{width:21px;height:21px}
+}
+#tail .metric output{font-size:clamp(20px,2.02vw,27px)}
+#tail td,#tail th{font-size:14px;white-space:nowrap;padding:8px}
+#tail .seg{padding:8px 17px 17px}
+#tailGroups .band{display:flex;height:13px;border-radius:5px;overflow:hidden;margin:8px 0}
+#tailGroups .meta{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13.5px}
+@media(max-width:720px){nav button:last-child{grid-column:span 1}#tail .metric output{font-size:19px}}
+#equal .metric output,#joint .metric output{font-size:clamp(21px,2.1vw,28px)}
+#equal .control,#joint .control{min-width:0}
+#jointTable td,#jointTable th{padding:9px 6px;text-align:center}
+#jointTable td{vertical-align:middle}
+#j10{background:#e4f3ed}#j01{background:#ffece1}
+#joint .jmetrics{grid-template-columns:1fr 1fr}
+#joint .jmetrics>.metric:first-child{grid-column:span 1}
+#joint .pair h3{margin:13px 0}
+#joint .pair{align-items:start}
+nav{gap:14px}
+nav button{font-size:15px}
+@media(min-width:721px) and (max-width:1010px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 9px}}
+@media(max-width:720px){nav{gap:2px 5px}nav button{font-size:13.5px;padding:7px 0}#joint .pair{grid-template-columns:1fr}#jointTable th,#jointTable td{font-size:13.1px;padding:8px 3px}#joint .jmetrics{margin:12px 0 10px}#joint .jresults{grid-template-columns:1fr 1fr;gap:12px 4px}#joint .jresults>.metric:first-child{grid-column:span 1}#joint .jresults>.metric:last-child{grid-column:1/-1}#joint .metric output,#equal .metric output{font-size:clamp(16px,4.8vw,21px)}#joint .chart{max-width:418px;margin:14px auto 0}#equal .chart{padding:6px 3px}#equal .metrics{grid-template-columns:1fr 1fr}#equal .metric:first-child{grid-column:span 1}#equal .metric:last-child{grid-column:1/-1}}
+</style></head>
+<body><header><div class="wrap"><div class="top"><b>分支与终局　/　观测实验</b><a href="../01-阅读/全文与证明_ver1.0.html">阅读正文与证明 ↗</a></div>
+<h1>可达性如何限制相干性的可观测性？</h1>
+<nav aria-label="实验选择">
+<button data-target="switch" aria-current="true">01　两区互换</button><button data-target="threshold">02　五支路门槛</button><button data-target="chain">03　千段观测</button><button data-target="copies">04　相位与份数</button>
+<button data-target="shared">05　两轮共用相位</button><button data-target="tail">06　共同末段</button><button data-target="equal">07　两边同宽</button><button data-target="joint">08　同一批线</button></nav></div></header>
+<main class="wrap">
+<article id="switch"><h2>同一张接线，哪一边能看出相干性？</h2>
+<p class="sub">两种来源各占一半。一个是公开相位的相干叠加，另一个只保留相同终局概率。只拿一份，允许在所选线之间做任意联合测量。</p>
+<div class="row wide">
+<div class="group"><span>制备范围</span><button data-lamps="1" aria-pressed="true">一灯可达</button><button data-lamps="0">一灯静态</button><button data-lamps="5">五灯可达</button></div>
+<div class="group"><span>可操作区域</span><button data-side="0" aria-pressed="true">只看甲</button><button data-side="1">只看乙</button></div>
+</div>
+<p id="modeHint" class="meta"></p><div id="network" class="chart"></div>
+<p class="figure">点一根线可切换可见性。实线可见，虚线留在外部。点另一边的线可以换区。灰色确定线和出口不参与观测。</p>
+<div class="row small"><button id="all">看全本区</button><button id="oneCycle">只看乙区一个圈</button><button id="twoCycles">只看乙区指定八根</button><button id="missing">从八根中漏掉一根</button><button id="resetA">复原</button></div>
+<div class="metrics" aria-live="polite">
+<div class="metric">单份最优判别率<output id="pbest"></output><span id="wires"></span></div>
+<div class="metric">参加制备的终局<output id="stops"></output><span id="routes"></span></div>
+<div class="metric">非零交叉项（成对计数）<output id="pairs"></output><span id="pairInfo"></span></div>
+</div>
+<div id="explainA" class="note"></div>
+<div class="row wide">
+<label>相位程序　<select id="phase"><option value="1">六个受控翻相门</option><option value="0">全部同相</option></select></label>
+<label>分束规则　<select id="law"><option value="1">按负线数分束，终局均匀</option><option value="0">每次公平五选一</option></select></label></div>
+<div class="row wide"><div class="control"><div><label for="noise">每根可见线的独立翻相率</label><output id="pnoise"></output></div><input id="noise" type="range" min="0" max="50" value="0" step=".1"></div>
+<label><input type="checkbox" id="tag">终局在外部留下完整正交副本</label></div>
+<h3>若把某一整区都交出来</h3>
+<div class="scroll"><table><thead><tr><th>制备范围</th><th>只看甲 12 根</th><th>只看乙 10 根</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="meta">两区合起来保持纯态且未加噪声时，即使任意改动公开相位，整区比较仍是一灯选甲、五灯选乙。五灯时即使每次都公平五选一，乙区也至少多赢 2.394 个百分点。</p><details><summary>怎样得到这些数？</summary><p>将每条支路写成两个相同线位。只让隐藏串完全一样的两张终局彼此贡献，对跨越 d 根可见线的项再乘 (1−2p)<sup>d</sup>。按可见串相加后，对差矩阵做实对称本征值分解。显示的判别率是 1/2 加本征值绝对值之和的 1/4。交叉项只计上三角，显示阈值与计算精度见下。</p>
+<p>甲的每段左右等概率。乙区参考规则按负线数 0 至 5 决定让它增加的概率，依次为 1、2/3、3/4、1/2、1/4、0，再从对应符号的线中均匀挑一根。假设能在终局把路线合成向量旋到共同状态。若打开外部副本，各交叉项全消失。</p>
+<p>本页用双精度数值计算。无噪声下小于 10⁻¹² 的求和残差按零处理，翻相率小于 50% 时，翻相只缩小非零项。极小的胜率差可能在显示时舍入。</p></details>
+</article>
+<article id="threshold" hidden><h2>把静态解都算进去，会把极限看反吗？</h2>
+<p class="sub">五条两步支路串联重复。一盏灯从头走到底，每段只能产生五张表。只解停机方程，每段允许十六张奇数表。下图比较的是固定模长、相位可设计且公开的长链极限。</p>
+<div class="row small"><button id="set63" class="primary">论文参数</button><button id="set50">无噪声的中点</button><button id="low">低于两个门槛</button><button id="high">高于两个门槛</button></div>
+<div class="sliders">
+<div class="control"><div><label for="vis">单线可见率 a</label><output id="vVal"></output></div><input type="range" id="vis" min="0" max="100" step=".01" value="63"></div>
+<div class="control"><div><label for="flip">可见线独立翻相率 p</label><output id="fVal"></output></div><input type="range" id="flip" min="0" max="30" step=".01" value="10"></div></div>
+<div class="pair" id="thData"><div></div><div></div></div>
+<div class="chart"><div class="meta">放大两个临界点附近　<span class="key" style="background:#b8d4e7"></span>最低趋于 50%　<span class="key" style="background:#f2c9ae"></span>一定趋于 100%</div><div id="tracks"></div></div>
+<div id="thNote" class="note" aria-live="polite"></div>
+<p class="meta">实线表示各门槛。虚线表示所选可见率，超出放大范围时不画。数值为双精度近似。63% 对照的严格有理数包络见附录丙 16–18。</p>
+<details><summary>怎样理解长链极限？</summary><p>这里每段的字母可以自由组合，整体为纯态。单段信息量 μ 是可见熵减去隐藏串与噪声记录的分块谱熵，再对掩码求平均。它比较的是“设计相位尽量隐藏，观察者还能看出多少”。单次实验按已知的程序、已知的可见区域做最优测量。</p><p>正的 μ 保证所有公开相位都趋于可辨。负的 μ 保证存在一列足够好的公开程序。临界取不限制制备记忆的极限，见丙二。均值很接近零时，累积成明显差别可能需要很长的链。线与线之间有强相关、制备者保留额外的永久环境等情况不在这里。</p></details></article>
+<article id="chain" hidden><h2>把同一批线一点点交给观察者</h2>
+<p class="sub">1,000 段菱形，4,000 根内线。一张固定的公开相位表，段间最多携带 12 个量子比特。图中每格代表一段。移动可见率只改变开放条件，保留每根线原来的抽数。读出前没有额外翻相。</p>
+<div class="row wide small"><div class="group"><button id="c45" aria-pressed="true">开放 45%</button><button id="c55">追加到 55%</button></div><div class="group"><button id="newSample">另抽一组</button><button id="origSample">恢复论文示例</button></div></div>
+<div class="control"><div><label for="rate">单线可见率</label><output id="rateVal"></output></div><input type="range" id="rate" min="0" max="100" value="45" step="1"></div>
+<div class="metrics" aria-live="polite">
+<div class="metric">本区域的最优判别率<output id="chainP"></output><span id="err"></span></div>
+<div class="metric">独立校验数 k<output id="checks"></output><span id="eq"></span></div>
+<div class="metric">看得到的物理线<output id="seen"></output><span id="source"></span></div></div>
+<div class="chart">
+<div class="row small wide" style="margin:0 5px 8px">
+<span><i class="key" style="background:#007368"></i>完整可见 <b id="cF"></b></span><span><i class="key" style="background:#bd4b1d"></i>完全隐藏 <b id="cH"></b></span><span><i class="key" style="background:#c3d4da"></i>部分可见 <b id="cC"></b></span></div>
+<canvas id="raster" width="1600" height="296" tabindex="0" aria-label="一千段的可见状态。点击选中段，或用方向键切换。"></canvas></div>
+<div class="seg">
+<div class="row small">
+<label for="cellNo">第 <input id="cellNo" type="number" min="1" max="1000" value="1" style="width:84px"> 段</label>
+<div class="group" id="cellBtns"></div><span class="meta" id="cellUV"></span></div><p class="meta">点格子或输入段号，在这一段里逐根改动。切回可见率或重新抽取会清除手动改动。</p>
+</div>
+<div id="chainText" class="note"></div>
+<details><summary>自己输入一整组掩码</summary><p>按段顺序输入 1,000 个十六进制数码。每个数码从低到高的四位对应第一支路上、下边和第二支路上、下边。1 代表可见。0 全藏，F 全开，1 至 E 均为部分可见。允许空格和换行。</p>
+<textarea id="encoded" aria-label="掩码串" spellcheck="false"></textarea><div class="row small"><button id="readMask">载入当前掩码</button><button id="applyMask">使用输入</button><output id="maskInfo"></output></div></details>
+<details><summary>检查第一条独立关系</summary><p id="parity"></p><p>先读部分可见段的计算基符号，在完整段上消去已知相位。测量各完整菱形四线的 X 乘积。相干来源满足所有独立校验，混合来源每条独立通过的概率为 1/2。判别率等于 1−2<sup>−k−1</sup>。</p></details>
+<details><summary>99.6188% 保证和本次试验的区别</summary><p>该保证针对未手动改动、彼此独立的均匀抽取。45% 时局部态严格相同、55% 时单份最优率至少 1−2<sup>−17</sup>，这两件事同时发生的概率至少为 99.6188%。上面的图每次只取一个具体可见区域。样本不是这条总体保证的证明。</p><p>使用附录甲 24 的相位表，1,000 对向量已嵌入。论文示例用固定的 4,000 个整数，每个在 0 至 19 之间，为使拖动连续，在每个 5% 的小区间内另加一组固定小数。45% 和 55% 两处的区域与论文完全相同。</p></details></article>
+<article id="copies" hidden><h2>同一套相位，反复给几份才够？</h2>
+<p class="sub">三个菱形，前两个完整可见，最后一个隐藏。八张表均匀，无额外翻相。保证的成功率要达到 2/3，先挑测量，再按最不利的相位程序算。每份相干输出都使用同一个未知程序。</p>
+<div class="metrics">
+<div class="metric">程序已知<output>1 份</output>最坏单份 75%</div>
+<div class="metric">只缺正负号<output>4 份</output>第四份有明确投影证书</div>
+<div class="metric">完全未知复角度<output>5 份</output>第四份仍低于 2/3</div></div>
+<h3>完全未知复角度的精确胜率</h3>
+<div id="steps" role="img" aria-label="任意复角度一至五份的最优胜率，橙色虚线标示三分之二"></div>
+<div id="stepNums"></div>
+<div class="row wide"><div class="control"><div><label for="howmany">独立同态输出份数</label><output id="qu"></output></div><input id="howmany" type="range" min="1" max="5" value="4" step="1"></div><label><input id="redraw" type="checkbox">每份重新独立抽取全部角度</label></div>
+<div class="note" id="complexText" aria-live="polite"></div>
+<p class="meta">柱形按纵向 0 到 100% 显示，橙色虚线为 2/3。数值来自附录丁的精确公式和有限矩阵证明。重复抽取时每张表各自独立取均匀相位且保密。</p>
+<h3>能在中途给线加一次相位，会发生什么？</h3>
+<p>换成一个菱形走三遍的实验。两台机器每一步实测都公平。在第一遍结束后给右支加相位，不读中间线表。最后看右支为零的概率。</p>
+<div class="control"><div><label for="phi">插入的相位角</label><output id="phival"></output></div><input id="phi" type="range" min="0" max="360" value="90" step="1"></div>
+<div class="pair"><div class="note"><b>每次新记忆</b>　50%</div><div class="note"><b>一位循环记忆</b>　<output id="pPhi"></output></div></div>
+<p class="meta">这里有中途施加相位的权限。两台装置怎样逐线操作，见附录乙 12–13。</p></article>
+<article id="shared" hidden>
+<h2>一套相位，能让两轮都看不出来吗？</h2>
+<p class="sub">15 个点的接线，甲有 6 种读数，乙从 4 种增加到 8 种。只看每轮较弱的区域。观察者知道相位，有一份输出。两种来源的概率各占一半。</p>
+<div class="row small"><button id="balance">两边平衡</button><button id="hideOld">藏好第一轮</button><button id="hideFull">藏好第二轮</button><button id="realBoth">二等分</button><button id="threeBoth">三等分</button><button id="fourBoth">四等分</button><button id="apart">两轮分开调</button></div>
+<div class="metrics" aria-live="polite">
+<div class="metric">两个胜率中较高的一个<output id="maxPQ"></output><span id="slotInfo"></span></div>
+<div class="metric">第一轮　只看乙<output class="orange" id="pOld"></output>一盏灯，6 × 4 张表</div>
+<div class="metric">第二轮　只看甲<output id="qFull"></output>三盏灯，6 × 8 张表</div>
+</div>
+<div class="pair">
+<div><div class="chart" id="frontier"></div>
+<div class="meta">横轴为第一轮乙区胜率 p，纵轴为第二轮甲区胜率 q。绿色线段是共用表能做到的最低边界。橙色底表示共用时不能进入。</div></div>
+<div><h3>沿着最优边界调节</h3>
+<div class="control"><div><label for="tDial">cos²θ 的值</label><output id="tInfo"></output></div>
+<input type="range" id="tDial" value="200" min="0" max="300" step="1"></div>
+<div class="scale"><span>0　优先藏第二轮</span><span>1/4　优先藏第一轮</span></div>
+<div class="note" id="sharedNote"></div>
+<div class="seg"><span class="meta">按 1 比 2 随机抽取轮次的平均胜率</span><br><b>(p + 2q) / 3　</b><output id="avgPQ"></output></div>
+</div></div>
+<h3>改动一张具体的相位表</h3>
+<p id="editTip">每行对应一种甲区读数。前四列在两轮中共用，后四列只在第二轮出现。点击任一格改变角度，观察能否同时压低两个胜率。</p>
+<div class="row small">
+<label>每点一次增加　<select id="turn"><option value="120">120°</option><option value="60" selected>60°</option><option value="90">90°</option><option value="180">180°</option><option value="15">15°</option><option value="1">1°</option></select></label>
+<button id="shuffleAngle">随机六等分</button><button id="shuffleSign">随机正负号</button><button id="allSame">全部同相</button>
+</div>
+<div id="sharedBoard"><div class="boardHeading"><span>第一轮也能到</span><span>第二轮新增</span></div><div id="phaseGrid"></div></div>
+<div id="mStatus" class="meta"></div>
+<div class="scroll"><table><thead><tr><th>轮次</th><th>只看甲</th><th>只看乙</th></tr></thead><tbody id="allPQ"></tbody></table></div>
+<details><summary>这些角度和胜率是怎样算的？</summary>
+<p>甲区先二选一，再三选一。两根直线之后是乙区四条并行支路。第二轮加亮两根直线右端的灯。乙区走一遍时只有四张一负表，走三遍时还可以产生四张三负表。按附录戊的分束律，每一轮内各张表等概率，路线记录已对齐。</p>
+<p>滑块用附录戊 6 给出的 3 × 4 相位表与二阶 Hadamard 矩阵做张量积。角度显示到 0.1°，计算保留双精度。列 1 至 4 中的负支路依次编号 1 至 4，列 5 至 8 分别是它们逐位取反。分开调时，第一轮用 θ = 60°，第二轮用 θ = 90°。</p>
+<p>将每格的角度写成模为一的复数。两次分别取前四列和全表，除以该轮表数的平方根。计算甲区密度矩阵的本征值。两边非零谱相同，对照态各自在自己的支撑上均匀，故把每个本征值超过 1/支撑大小的部分加起来，除以二，再加一半即为胜率。图上用未舍入的结果定位。</p>
+<a href="../01-阅读/全文与证明_ver1.0.html#e4">查看证明和限制 ↗</a></details>
+</article>
+<article id="tail" hidden>
+<h2>一盏灯，很多菱形共用一个末段</h2>
+<p class="sub">16,384 个菱形后接 4,096 条并行支路。初态和相位表固定。两种算法使用完全相同的可见线，比较各自的相干态与对应的对角混合态。</p>
+<div class="row small"><button id="tailSample">随稿样例</button><button id="tailZero">关掉噪声</button><button id="tailChange">另抽一组线</button><button id="tailEighty">只看前 80 根</button></div>
+<div class="sliders">
+<div class="control"><div><label for="tailA">每根线的可见率</label><output id="tailAv"></output></div><input type="range" id="tailA" min="0" max="100" step="1" value="45"></div>
+<div class="control"><div><label for="tailP">每根线的独立翻相率</label><output id="tailPv"></output></div><input type="range" id="tailP" min="0" max="50" step=".1" value="10"></div>
+</div>
+<div class="metrics" aria-live="polite">
+<div class="metric">实际可达　已证判别率下界<output id="dynP"></output><span id="dynWhy"></span></div>
+<div class="metric">全静态　最优率<output class="orange" id="statP"></output><span id="statWhy"></span></div>
+<div class="metric">实际给出的线<output id="nWires"></output><span id="nType"></span></div>
+</div>
+<div class="note" id="endSummary"></div>
+<div class="pair">
+<div>
+<h3>抽到了哪些单元？</h3>
+<div class="meta">每行标出全部看见、看见部分和全部隐藏的单元所占比例。</div>
+<div id="tailGroups"></div>
+</div>
+<div><h3>静态侧两次二元消元</h3>
+<div class="scroll"><table><thead><tr><th>方向</th><th>要填满</th><th>实际秩</th><th>差值</th></tr></thead><tbody id="tailRank"></tbody></table></div>
+<p class="meta">乙区末支路的总奇偶已受限，所以第二行的维数通常比完整支路数少一。</p></div></div>
+<h3>只改变噪声，长链的极限怎样变？</h3>
+<div class="seg"><div class="row wide"><span>共用末段的静态分界</span><output id="tailCrit"></output></div>
+<div class="track" id="tailTrack"></div>
+<div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<p class="meta" id="tailLimit"></p></div>
+<details><summary>下界、精确值和极限怎么分开读？</summary>
+<p>实际一灯只走一条末支路。下界只使用完整菱形的 X 乘积，按 4,096 列组成的带噪声名单判别。其他零散线并没用在这条下界里。无噪声时还用列数直接给出更好的下界。显示下界向下留量，仍是双精度参考值。附录己 9–10 的指定数字另用整数包络核验。</p>
+<p>静态侧对全部可见线求二元秩。两差值皆零时最优率严格为 50%，同一组线给再多份也不能超过。若差值之和 K 大于零，无噪声最优率为 1 − 2<sup>−K−1</sup>。有翻相时这里仅判断能否严格超过 50%，未近似最优谱。翻相率恰为一半，全部相干都消失。</p>
+<p>上图的黑实线是大规模极限的分界，绿虚线是所选可见率。极限针对按规模预先抽好的典型程序序列及随机区域平均，不用来断言上面这一个有限掩码的胜率。样例 45% 使用随稿位串，拖动时按固定的附加抽数嵌套增减。另抽按钮保持程序不变。</p>
+<a href="../01-阅读/全文与证明_ver1.0.html#f3">查看共同末段的证明 ↗</a></details>
+</article>
+<article id="equal" hidden>
+<h2>两边各给 56 根线，40 个门能做什么？</h2>
+<p class="sub">一盏灯走过一排菱形，最后选一条两步支路。甲区和乙区拿到的物理线一样多。两次比较用同一个公开相位程序，叠加和混合来源的先验各占一半。</p>
+<div class="row small"><button id="eq14">论文参数</button><button id="eqQuiet">无噪声</button><button id="eqNoisy">10% 翻相</button><button id="eqEdge">两个菱形</button><button id="eqHalf">完全退相干</button></div>
+<div class="sliders">
+<div class="control"><div><label for="eqR">甲区菱形数</label><output id="eqRout"></output></div><input id="eqR" type="range" min="2" max="14" step="1" value="14"></div>
+<div class="control"><div><label for="eqP">每根可见线的独立翻相率</label><output id="eqPout"></output></div><input id="eqP" type="range" min="0" max="50" step="1" value="0"></div>
+</div>
+<div class="metrics" aria-live="polite">
+<div class="metric">只用可达表　只看甲<output id="eqActual"></output>这次只看乙的最优率恒为 50%</div>
+<div class="metric">使用静态解　只看乙<output class="orange" id="eqStatic"></output>这次只看甲的最优率恒为 50%</div>
+<div class="metric">跨区相位门数<output id="eqCost"></output><span id="eqWires"></span></div>
+</div>
+<div id="eqMessage" class="note"></div>
+<div class="chart"><svg id="eqGrid" role="img" aria-label="菱形与末段支路之间的相位门接线"></svg></div>
+<p class="meta" id="eqHint"></p>
+<details><summary>为什么这就是最少门数？</summary>
+<p>要求只给实际走法的乙区时严格看不出相干性。无噪声下，各列必须正交。只允许在同相态制备以后用两线对角门，不借辅助位，也不插入非对角门。令 r 为菱形数，最多 1 列不接跨区门，最多 r+1 列只接 0 个或 1 个。因此 2r 列至少需要 (2r−1)+(r−1) 个门。上图逐一画出这 3r−2 个门，第一列空着。</p>
+<p>翻相率低于一半时，一张没有完全隐藏的图仍会留下一点信号。恰好一半时任何程序均已完全退相干，图上显示的是原设计的门数。</p></details>
+<details><summary>判别率怎样算？</summary>
+<p>用整数计算物理翻相的影响和两个 Walsh 变换，最后才除以共同分母并四舍五入。若最优率严格超过一半却被舍入到 50%，显示大于号。在甲区读每个菱形的四线 X 乘积。乙区用相邻对的每条支路、两个对应单点和零列组成独立校验。依据整串结果做似然检验。</p>
+<p id="eqBasis" class="meta"></p><a href="../01-阅读/全文与证明_ver1.0.html#g2">查看公式与证明 ↗</a></details>
+</article>
+<article id="joint" hidden>
+<h2>平均分相同，具体到每组线呢？</h2>
+<p class="sub">这里允许在同一区域内部加相位，使用附录庚的典型公开程序。先看无噪声的极限。每根线独立以一半概率交出。实际和静态两种模型的平均最优率都趋于 75%。</p>
+<div class="row small"><button id="jointFour">4 倍菱形</button><button id="jointHalf">同样多的线</button><button id="jointFew">少量菱形</button><button id="jointRoot">菱形数取平方根</button></div>
+<div class="control"><div><label for="jointPower">菱形数 ÷ 末段支路数</label><output id="jointRatio"></output></div><input id="jointPower" type="range" min="-8" max="8" value="2" step=".125"></div>
+<div class="pair">
+<div><div class="chart"><svg viewBox="0 0 400 255" id="jointWheel" role="img" aria-label="两条分界线和分歧区域"></svg></div><div class="meta">横轴、纵轴分别是标准化的甲乙余量。两项余量都按完整数减全藏数计算。</div></div>
+<div><h3>同一个区域上的联合极限</h3>
+<table id="jointTable"><thead><tr><th>实际 ∖ 静态</th><th>只能猜</th><th>几乎全对</th></tr></thead><tbody><tr><th>只能猜</th><td id="j00"></td><td id="j01" class="gold"></td></tr><tr><th>几乎全对</th><td id="j10" class="lit"></td><td id="j11"></td></tr></tbody></table>
+<div class="metrics jmetrics"><div class="metric">分歧区域合计<output id="jointDiff"></output></div><div class="metric">夹角<output id="jointAngle"></output></div></div>
+<p class="meta">低的一侧严格为一半，高的一侧至少为 1−1/d²。d 表示末段支路数。这里给出 d 趋于无穷时的区域概率，着色的两个方向各占一半的分歧。</p></div>
+</div>
+<h3>换成有噪声的实验，两个门槛相隔多远？</h3>
+<p>下方另取菱形数固定为支路数的 4 倍，保持等幅制备，允许给每张表任意调相。显示制备方尽量隐藏时，单份平均最优率的大规模极限。</p>
+<div class="row small"><button id="joint63">63% 可见、10% 翻相</button><button id="jointNone">都在无噪声门槛</button><button id="jointMid">两道门槛的中点</button></div>
+<div class="sliders">
+<div class="control"><div><label for="jointA">每根线的可见率</label><output id="jointAv"></output></div><input id="jointA" type="range" min="0" max="100" value="63" step=".01"></div>
+<div class="control"><div><label for="jointP">每根线的翻相率</label><output id="jointPv"></output></div><input id="jointP" type="range" min="0" max="40" value="10" step=".1"></div>
+</div>
+<div class="metrics jresults">
+<div class="metric">实际可达的门槛<output id="jR"></output><span id="jRp"></span></div>
+<div class="metric">全部静态的门槛<output class="orange" id="jS"></output><span id="jSp"></span></div>
+<div class="metric">相差的百分点<output id="jGap"></output>单线可见率的差</div>
+</div>
+<div id="jNote" class="note"></div><p class="meta">临界值由熵公式和二分法求得，显示值经过四舍五入。置于中点后使用未舍入数值，若再拖动可见率则恢复 0.01 个百分点的步长。</p>
+<a href="../01-阅读/全文与证明_ver1.0.html#g14">查看联合极限 ↗</a>　　 <a href="../01-阅读/全文与证明_ver1.0.html#g21">查看任意相位门槛 ↗</a>
+</article>
+<div class="foot">本地计算　·　理想量子网络模型　·　ver1.0　　所有百分比都是给定观测权限与制备条件下的理论结果。</div>
+</main><script>
+"use strict"
+const data={"uv":[[1,3719],[2,2085],[4,4079],[8,1568],[16,1440],[32,2768],[64,92],[128,2262],[256,3883],[512,1573],[1024,527],[2048,1906],[1437,3420],[2907,2094],[994,3351],[1809,1199],[4024,2716],[3522,528],[2044,1929],[3279,750],[1594,2392],[1885,852],[109,2723],[442,1976],[2704,2544],[1646,2882],[246,1314],[935,3562],[2311,1992],[1541,389],[3716,436],[3765,1252],[3871,2608],[2692,3585],[1075,1095],[991,244],[833,3980],[1336,1112],[2633,3124],[1142,274],[3603,1489],[4073,1215],[4020,1259],[2333,3763],[3536,1129],[3826,2310],[3909,910],[3079,1226],[3371,2713],[1230,1047],[1158,2018],[17,3696],[1989,2209],[3573,3417],[1310,3228],[2797,3713],[3920,333],[214,4048],[3617,1476],[860,3835],[1477,1551],[190,2224],[3195,3559],[3171,3221],[1781,584],[3298,3706],[457,886],[623,3481],[547,2690],[3734,3671],[1240,2912],[618,1900],[3015,3742],[1441,3085],[3078,1343],[692,2360],[1627,2492],[370,2531],[1391,3180],[3613,2283],[1375,31],[3666,2886],[2398,2377],[825,3546],[3245,748],[63,2763],[553,3320],[2438,1101],[949,3307],[2355,3943],[430,3740],[2984,3788],[198,3440],[4059,3177],[265,2233],[3599,2780],[452,1413],[494,181],[3921,2466],[3976,74],[557,2132],[2153,1851],[1756,1569],[918,2050],[2594,2542],[2235,2673],[2051,2871],[461,1530],[2171,1604],[1449,358],[3439,3123],[2033,2242],[3495,80],[3963,811],[3618,3934],[2996,1449],[1119,1318],[2882,9],[726,1998],[1084,3877],[3959,3838],[805,220],[2084,1902],[1672,1441],[3234,2120],[1095,73],[44,1986],[2819,2622],[2229,129],[1355,1051],[2828,2115],[4069,890],[3581,480],[1636,423],[1729,2398],[2212,1885],[1717,366],[3117,3223],[1579,1549],[1680,1078],[3293,1809],[586,1381],[2601,1229],[980,3619],[3795,2550],[4050,2588],[1044,2403],[2842,292],[2991,1521],[1545,560],[4060,982],[987,2182],[3454,120],[2543,1049],[203,469],[2288,2580],[2806,1914],[2647,3362],[1813,2187],[2737,1287],[4,2080],[2652,83],[3496,1939],[1403,2385],[2427,743],[3380,2468],[3562,4044],[1612,1561],[3998,1780],[1092,2779],[2702,3504],[2774,2317],[295,3730],[3785,2380],[1086,1952],[3723,1635],[1939,1552],[3514,438],[2338,204],[907,731],[4094,467],[582,2077],[270,3159],[2166,2514],[2147,744],[693,25],[978,3395],[2760,2493],[625,4020],[3367,980],[2711,3674],[1886,1378],[728,1083],[3881,1074],[3506,719],[178,3985],[1319,317],[1562,41],[3409,2828],[504,3147],[1537,550],[1461,2501],[3290,532],[2136,485],[1239,2454],[1855,997],[2713,4079],[361,1937],[1621,3122],[1828,3289],[2847,2565],[1960,510],[2993,1448],[3270,193],[3109,1640],[614,493],[25,384],[1503,1342],[2003,3426],[2133,1828],[2705,2376],[974,2083],[2551,2210],[1519,513],[3284,2113],[1036,2936],[2279,2134],[823,354],[1256,1326],[3756,196],[991,3033],[1795,915],[2021,657],[526,4078],[1734,1735],[3771,341],[2939,268],[172,390],[1210,1979],[3973,2503],[1671,49],[2489,1651],[2534,4034],[4005,3910],[3979,628],[2916,763],[2377,2121],[1526,1327],[1350,1870],[3524,685],[290,3564],[328,3641],[3097,3963],[1825,568],[1611,3707],[2154,3578],[2035,3194],[3833,640],[3101,1843],[105,1042],[2429,1900],[2309,1301],[1895,212],[3439,1169],[1787,2387],[1802,3746],[1629,2098],[2097,2524],[39,3736],[2746,207],[952,3907],[821,436],[2219,1165],[167,2085],[2785,961],[1205,2960],[1353,1080],[3151,1629],[484,1968],[3473,3536],[2339,2351],[417,672],[3475,518],[3086,2034],[884,3737],[2312,3490],[1861,1056],[226,1510],[2790,3651],[1375,1932],[3535,3335],[3064,1463],[3456,412],[2392,481],[575,3249],[4089,1048],[3346,2920],[2567,4058],[597,3260],[1370,862],[780,3881],[2123,2244],[4024,3043],[763,1995],[2208,730],[1126,1110],[1283,953],[1045,3662],[2720,1129],[1618,1540],[1722,2008],[210,2634],[1257,1531],[1018,1263],[3551,3052],[1558,586],[3285,2951],[1054,148],[2199,2827],[3820,3425],[2689,2436],[579,2428],[3812,2630],[2896,168],[2278,3947],[35,2128],[278,2358],[1675,2393],[3373,2312],[145,3956],[1121,1511],[3261,3710],[1799,3958],[1195,544],[2911,611],[858,3042],[3287,1314],[2426,3191],[3830,1441],[2982,548],[833,2535],[738,1592],[1777,1135],[3515,2049],[510,1426],[3534,3975],[3605,1819],[3336,704],[2443,3612],[2037,290],[59,1983],[3779,1224],[3280,2181],[673,2677],[2765,107],[3067,1465],[3434,2038],[652,3853],[3760,2030],[2115,2741],[1908,2909],[826,1081],[2699,1791],[1813,4092],[2810,2969],[1740,1100],[3785,1692],[2850,1749],[547,3221],[656,2005],[3425,296],[3106,906],[954,1765],[3583,948],[2297,1632],[631,3113],[3736,1226],[2248,3976],[3873,3795],[3275,3281],[2726,3727],[946,2207],[3991,3153],[1342,665],[1557,4046],[2625,1734],[1193,1621],[2236,2992],[2844,1533],[384,1393],[812,985],[610,431],[754,3092],[3394,3928],[501,2319],[2156,2354],[299,385],[3201,2761],[2034,74],[3643,2170],[3809,262],[2449,898],[2215,4004],[1927,360],[3145,2688],[3134,1308],[3704,2844],[2371,1921],[1229,316],[133,1601],[2377,758],[2453,991],[3963,848],[6,694],[797,3903],[3869,4064],[206,3195],[705,2150],[1365,582],[1971,2712],[1350,1139],[450,558],[3227,755],[3408,2172],[3314,3264],[285,411],[1864,1564],[392,1037],[2440,958],[1611,2759],[163,2352],[2373,1660],[1692,1066],[2853,3835],[541,4006],[1702,3355],[2981,3523],[672,476],[1473,3631],[696,1218],[2715,3463],[3857,3543],[1359,67],[21,282],[3428,2173],[1968,3314],[611,2468],[386,2575],[437,2217],[627,2533],[2196,22],[2217,4049],[482,2299],[1917,1858],[2194,557],[3889,1984],[2275,3411],[4048,2691],[521,1873],[983,956],[3570,12],[2191,2715],[982,2019],[2873,2436],[940,3024],[630,3430],[1083,2070],[4089,1339],[2123,1475],[1196,1329],[2334,3508],[3648,2809],[495,1065],[2720,3336],[892,1982],[998,841],[2102,3356],[2912,1566],[255,537],[3365,3009],[1007,911],[300,302],[2455,519],[1382,2221],[4027,3],[881,1501],[3166,2264],[3337,3217],[1402,3238],[345,2723],[3321,3706],[3110,3726],[2425,1236],[3772,2213],[749,893],[45,243],[1301,2087],[3852,3943],[1688,1083],[361,4091],[3231,1415],[607,980],[2781,2313],[685,2543],[3155,932],[835,2168],[900,2537],[2811,3628],[1357,3383],[4085,2958],[3243,844],[3608,132],[155,2842],[2038,2996],[1352,200],[3720,506],[283,2218],[3078,434],[2607,315],[257,2323],[816,1672],[3550,2349],[2561,1388],[207,3475],[3465,169],[3222,1267],[1685,952],[379,3636],[2667,1694],[3291,3143],[3956,1246],[2756,816],[2033,3380],[3839,4086],[3706,525],[3230,2725],[2786,4088],[2419,927],[1784,954],[3214,722],[3567,337],[1225,33],[3064,3947],[2432,2597],[2684,3173],[279,4043],[3226,2380],[3287,2844],[3472,1700],[951,8],[984,2489],[812,494],[2301,3511],[970,1621],[3595,961],[2356,3916],[3823,3451],[2808,3595],[3644,1596],[1606,55],[3251,1102],[2797,3621],[3858,3243],[1404,374],[3884,3316],[1391,1965],[2437,3232],[3704,3510],[1748,1711],[3248,2148],[2004,18],[2474,1810],[3896,3699],[454,298],[3598,277],[1683,74],[1227,1430],[1374,82],[1614,3540],[2537,3139],[1376,1095],[4066,1903],[3307,2584],[991,2926],[887,2757],[2569,3404],[171,646],[1539,145],[3371,2408],[3673,1850],[1597,2868],[1112,3765],[1363,3435],[3923,4058],[686,1460],[1440,3423],[3645,3990],[3662,3939],[1616,447],[1264,2897],[2047,1225],[1305,2729],[3589,150],[3966,3463],[665,3049],[3496,3915],[719,1023],[425,3857],[3871,17],[1008,3698],[1862,1078],[3316,2220],[1028,790],[4033,2540],[2264,1466],[3009,1333],[1543,1695],[3804,3507],[3086,3096],[1038,829],[2730,518],[2107,2592],[2556,4032],[1212,111],[2709,1769],[2589,2136],[1540,1652],[3842,7],[2772,1920],[245,2743],[1490,3809],[2833,483],[3999,1255],[3420,1416],[2800,933],[2284,586],[1545,3550],[1834,2208],[3077,2026],[2986,3846],[2487,3516],[1880,3349],[562,1826],[29,1015],[3837,3338],[592,2583],[3761,2442],[2363,913],[2081,1526],[4087,655],[1607,2458],[711,1900],[3062,2033],[2415,1734],[2628,3543],[1151,2809],[2570,4001],[3124,3106],[2230,2770],[2246,2507],[2658,344],[346,526],[2771,3260],[2620,985],[1559,3057],[3992,2024],[1476,3761],[664,1856],[3415,2784],[198,416],[2181,1559],[1423,1648],[573,3258],[253,3828],[1262,4076],[700,464],[2792,4039],[1278,943],[3718,2845],[2406,3818],[1569,858],[3183,1848],[3941,4017],[2841,2409],[809,990],[2543,972],[1315,247],[3802,1311],[1796,1494],[445,3467],[1066,2454],[1482,3090],[1936,2933],[461,1815],[836,1047],[2551,3377],[3429,2795],[1673,12],[2610,789],[3190,1213],[623,2423],[1143,600],[3101,2200],[1927,101],[2289,3519],[1687,348],[1486,816],[3759,2352],[2169,2290],[3322,1028],[1182,2744],[3488,2992],[2582,1394],[497,3832],[1842,1127],[3160,2182],[2860,2931],[1252,3973],[1449,3255],[1474,1841],[4017,1880],[997,3475],[3629,3276],[3587,4087],[2247,3925],[395,402],[3088,2854],[1691,293],[3309,1386],[2916,2435],[1258,390],[2641,1879],[3963,2261],[2962,970],[2597,241],[3041,203],[3173,67],[1655,3868],[3448,1419],[1639,76],[2048,3729],[3301,3593],[1433,1567],[3544,3879],[3571,2908],[2135,3825],[3693,1478],[1388,2625],[271,1081],[3787,2185],[2057,3876],[2736,105],[965,3920],[2367,1057],[877,1676],[1122,1529],[3481,426],[2051,3837],[512,2224],[3680,3382],[1158,3473],[3682,95],[3363,3956],[3811,583],[1561,1349],[538,3722],[2509,1353],[3672,1385],[2917,3457],[276,461],[1119,3079],[2490,2449],[3703,1587],[1267,1431],[3993,1448],[3639,1347],[2865,2467],[2119,4033],[500,2504],[3435,1513],[1332,3555],[15,2001],[1875,2959],[569,3601],[4003,2077],[1826,3523],[2418,2607],[2273,3881],[2440,1909],[3308,1172],[163,3511],[2204,1901],[3389,1930],[1916,2585],[453,2823],[2579,3010],[1394,1229],[3952,2980],[2329,2447],[944,1596],[893,2299],[3361,1715],[3313,1398],[2366,908],[2200,978],[125,3927],[914,855],[3188,3418],[709,2729],[117,4039],[1737,3767],[1534,1731],[3910,2222],[2968,2918],[2396,1765],[1599,3996],[2098,1993],[2412,2210],[2731,2469],[3612,3817],[1522,3434],[3938,3723],[2178,2653],[2695,2683],[1032,954],[293,1640],[2358,363],[3970,313],[2797,1922],[3607,505],[2902,3751],[778,186],[459,2022],[1651,2657],[314,113],[3015,1528],[3676,3373],[2115,2925],[1797,2005],[3185,3676],[2883,2916],[3044,30],[806,2667],[1088,1358],[825,2168],[2295,2708],[2873,3297],[3986,1846],[3769,2554],[2960,2805],[2512,3611],[2948,1491],[843,143],[1712,3786],[54,3210],[3423,1295],[2628,951],[2958,3206],[2203,3427],[1081,3935],[2571,20],[671,3314],[1294,3967],[432,3062],[182,3110],[3029,3690],[718,3490],[2832,612],[1456,3156],[121,2177],[3296,1546],[2922,3803],[1864,3191],[419,3089],[1405,971],[438,976],[631,5],[3622,3305],[1931,2625],[4058,2755],[1383,569],[1305,2786],[1951,422],[3367,3768],[526,369],[3482,2283],[446,3742],[2164,1681],[2081,3756],[1593,1159],[1450,165],[2689,161],[3723,1764],[1140,2691],[4017,2842],[1789,347],[3173,3281],[3000,289],[2973,566],[660,1485],[3672,2420],[3447,3114],[549,1459],[456,1654],[877,2841],[2982,2914],[2398,1447],[2177,3616],[3331,1289],[3987,415],[3220,2103],[178,2905],[2347,1316],[2189,3327],[3744,1887],[291,3785],[1387,630],[2293,1522],[1985,3120],[3704,227],[31,1065],[3711,3609],[1453,3261],[1568,2891],[427,738],[2422,414],[518,401],[3870,3540],[819,1345],[1870,3585],[2344,623],[3771,1047],[2607,2325],[2808,482],[2896,2346],[2336,2572],[693,3135],[1640,388],[2671,1872],[983,3823],[2937,2483],[2661,3278],[1924,984],[2835,2262],[1933,1328],[2454,556],[2867,520],[978,739],[3277,549],[4043,2223],[1607,637],[2319,647],[3228,2812],[3053,2075],[3038,445],[157,3955],[994,3358],[385,1206],[3720,1247],[820,528],[4,753],[1911,3203],[985,587],[3856,3428],[900,76],[3176,3404],[2753,172],[3811,3662],[2616,2978],[3766,2268],[1695,2106],[1078,991],[170,714],[629,455],[75,3669],[3918,736],[3111,1210],[396,3936],[587,3546],[2168,675],[667,1015],[2523,1103],[2098,3813],[1564,1392],[3754,2680],[3601,2353],[10,1434],[296,2509],[3488,2048],[3365,1024],[2511,512],[2436,256],[3275,128],[318,64],[223,32],[2710,16],[2235,8],[1873,4],[32,2],[2294,1]],"seed":[8,10,6,7,6,3,9,15,17,19,7,4,17,16,0,8,0,15,5,6,16,12,5,10,10,3,2,17,8,17,15,6,7,6,2,2,6,17,14,19,17,2,3,6,10,2,3,18,14,2,17,3,8,14,17,3,11,16,1,12,18,19,16,7,7,18,15,12,4,12,0,1,1,15,1,11,13,3,8,16,18,15,1,15,3,4,9,16,2,0,15,11,13,18,0,1,15,4,0,0,7,2,14,3,12,15,3,4,7,8,6,2,5,5,4,0,1,7,16,12,18,19,13,15,16,8,19,3,15,19,13,9,17,8,9,14,6,0,18,15,2,1,0,4,0,2,3,16,6,2,13,5,3,12,9,14,15,17,12,6,13,8,9,2,16,10,10,6,8,11,15,16,12,16,17,12,8,12,17,9,2,8,3,4,4,11,1,6,18,19,17,19,18,1,16,0,18,3,4,8,5,10,1,16,19,18,12,2,9,2,11,14,19,0,1,14,4,15,12,17,2,13,0,3,1,12,4,1,8,19,8,5,17,2,2,1,17,12,16,2,5,15,6,17,18,10,10,15,7,6,15,18,13,18,12,17,6,12,3,6,19,9,10,10,13,6,16,16,11,6,8,11,7,5,11,4,8,16,14,9,9,15,7,3,15,18,2,8,9,5,0,9,18,13,13,16,16,19,13,12,3,14,17,11,15,15,12,5,12,12,17,13,19,8,0,19,9,9,14,16,14,18,0,18,2,12,10,11,8,19,3,11,11,4,3,14,4,5,1,15,18,9,10,11,2,8,4,5,10,13,0,15,18,3,16,13,7,6,18,1,15,3,19,13,0,2,0,1,11,15,14,8,12,17,2,6,16,11,16,7,18,1,18,5,5,17,6,8,11,9,1,17,17,2,16,6,11,14,15,7,3,17,15,14,12,13,18,14,3,11,5,3,15,7,9,16,10,8,10,15,11,10,7,0,1,0,17,7,19,0,13,2,6,13,7,19,15,7,9,10,7,3,10,15,19,18,15,5,12,15,13,4,5,0,1,1,5,0,11,15,8,17,14,16,2,8,13,17,3,19,14,1,4,11,14,5,3,5,17,8,9,3,11,16,8,0,5,9,8,14,7,13,8,10,5,0,17,15,5,1,0,13,12,6,12,4,3,9,3,10,9,6,18,14,7,17,8,12,3,4,0,3,16,18,0,4,9,13,3,14,8,19,4,7,16,4,15,2,10,19,16,7,13,12,12,12,0,6,6,1,19,6,12,13,3,3,17,4,16,18,11,19,16,18,16,4,5,9,14,4,2,17,2,2,0,13,8,12,9,4,16,7,14,0,13,14,13,12,8,11,1,3,7,9,1,16,19,3,9,9,3,14,13,6,13,10,2,0,9,13,10,9,9,0,9,8,11,2,6,0,15,16,15,3,10,12,1,18,12,9,7,17,5,18,7,0,12,15,1,13,12,11,19,9,2,1,0,17,7,12,16,9,0,7,12,11,14,16,10,12,16,18,0,13,18,13,13,6,0,19,1,3,2,15,9,6,10,10,8,7,14,17,5,10,4,17,11,11,19,1,5,13,4,13,12,12,5,1,18,17,3,16,18,13,4,6,18,17,5,4,12,3,4,16,0,11,6,7,12,0,1,19,15,15,16,15,15,3,1,18,9,5,15,8,0,1,3,18,5,15,3,11,9,2,12,0,16,19,7,4,2,3,15,11,18,3,8,8,13,15,10,9,3,14,14,3,4,1,9,3,0,0,10,14,13,2,17,14,7,18,7,9,14,16,13,10,3,16,1,17,4,5,5,4,17,15,16,6,18,2,5,11,6,5,10,19,9,1,13,1,12,11,11,5,3,18,18,17,7,1,11,13,6,10,2,11,10,1,1,19,0,1,5,17,11,1,1,15,5,12,9,5,3,8,15,2,8,15,17,4,1,14,12,16,3,6,15,2,14,5,15,10,17,8,11,4,19,14,12,15,16,14,17,16,17,5,13,12,19,9,4,18,15,10,7,8,14,5,15,18,16,10,19,0,3,9,16,12,7,19,7,13,18,16,19,2,15,5,0,5,4,0,10,7,14,13,12,10,5,19,11,19,4,14,14,12,0,18,10,0,18,15,17,9,8,16,11,7,15,13,2,1,6,13,6,3,16,13,1,7,4,1,8,14,5,2,13,17,2,13,0,5,19,8,11,3,10,11,12,16,4,19,10,10,0,13,18,15,2,8,13,2,9,16,9,17,16,3,10,3,7,0,16,3,6,1,15,13,17,17,9,14,14,12,3,9,14,10,18,7,9,4,9,7,3,4,4,19,13,3,11,12,15,7,17,13,4,17,9,19,10,2,19,10,19,0,9,1,1,5,18,14,6,7,4,2,5,2,0,9,10,13,10,8,7,19,0,5,7,3,12,10,7,16,5,7,0,19,5,7,4,17,1,8,5,12,6,17,8,11,3,14,9,18,2,3,9,14,0,8,6,11,12,8,13,13,1,16,0,17,19,0,15,0,14,0,1,3,4,15,16,1,5,6,15,0,5,1,9,6,8,12,14,14,19,1,3,2,18,4,2,10,10,2,16,19,4,19,0,2,6,0,5,14,16,8,8,14,11,1,19,18,3,1,2,4,2,16,7,12,8,9,10,17,14,13,12,8,18,12,0,8,14,0,2,18,6,13,8,11,19,18,2,11,10,18,8,10,13,5,14,19,3,11,19,4,14,19,19,13,11,19,0,12,18,8,1,1,16,17,12,12,1,0,9,3,9,8,11,8,9,11,5,0,3,17,17,3,3,11,5,0,11,11,8,4,12,17,3,4,17,9,11,12,19,19,10,17,15,3,0,4,18,17,2,18,8,11,8,9,1,14,7,5,3,19,18,14,4,14,14,2,16,17,10,3,8,4,18,15,0,17,0,19,11,16,19,9,15,13,1,4,9,8,4,6,13,5,2,5,7,13,7,6,5,3,10,12,10,10,16,15,10,9,16,13,8,8,12,18,13,6,7,17,16,1,11,9,8,16,15,5,0,0,4,4,10,15,8,6,0,3,15,5,12,1,13,19,12,8,17,6,0,14,7,5,2,7,13,10,2,16,8,18,5,16,11,13,12,18,4,18,4,17,3,12,19,12,11,2,8,13,2,18,3,10,0,19,2,3,5,7,14,12,10,5,16,17,1,1,2,2,8,11,13,9,14,1,7,16,8,5,13,5,9,9,8,7,5,12,7,11,2,14,1,3,3,6,6,1,18,4,14,11,10,18,19,2,3,10,18,17,9,4,6,1,13,2,8,1,16,5,6,14,9,12,8,5,16,14,16,5,9,3,11,4,15,9,19,10,9,16,12,18,12,3,11,9,5,3,10,10,7,1,11,3,8,3,0,10,1,3,17,16,15,12,15,9,19,17,3,14,3,16,14,19,3,15,1,3,12,9,0,18,3,3,5,5,1,16,5,12,18,5,13,3,6,8,13,5,6,5,10,0,3,15,0,19,18,10,11,4,14,9,13,15,1,6,1,16,6,5,17,2,14,9,6,3,9,9,18,1,17,1,11,18,16,0,8,15,13,8,15,12,2,2,4,18,4,17,2,1,18,17,8,11,12,17,16,15,1,9,8,6,19,1,8,19,7,13,2,5,19,15,14,18,15,0,6,1,11,7,1,17,12,10,14,8,18,6,7,13,7,1,5,9,7,18,6,8,4,6,11,7,0,12,15,3,10,1,16,11,6,1,3,7,16,15,19,19,5,5,14,8,4,15,19,9,17,6,8,1,11,9,8,12,7,11,7,6,5,17,18,1,0,18,9,15,11,5,14,16,16,11,8,16,1,0,2,4,5,3,6,7,8,14,16,18,17,15,5,11,9,13,10,17,14,15,9,4,3,6,0,19,12,13,18,16,15,8,12,11,17,16,14,7,9,8,14,13,18,14,15,4,15,13,4,6,11,16,17,11,7,4,1,10,7,10,16,8,0,6,8,11,18,19,12,1,6,2,4,9,2,14,11,1,0,12,18,15,7,14,3,1,14,18,4,11,1,2,17,17,3,0,16,14,13,17,8,14,7,9,19,0,8,14,14,7,13,6,8,11,13,19,17,10,11,8,18,9,17,3,1,3,10,10,8,16,1,17,17,15,6,7,5,18,19,14,17,6,9,4,3,0,4,17,18,18,4,14,12,12,11,5,0,13,2,14,3,15,7,11,18,13,2,13,0,0,12,8,10,18,13,13,13,4,13,9,9,10,13,8,6,0,15,12,3,14,17,9,8,6,18,4,18,17,6,11,8,3,15,19,4,10,17,15,1,10,12,12,4,10,3,14,16,5,12,18,3,11,8,13,15,13,6,13,18,9,8,15,16,7,8,8,12,13,14,6,1,12,13,8,0,19,14,1,4,9,10,4,4,12,17,6,17,13,9,0,5,0,14,13,5,6,12,1,3,13,0,10,19,8,3,6,8,17,2,5,16,1,5,3,0,0,19,19,0,15,5,7,5,8,19,4,15,7,1,16,10,10,11,19,10,16,5,15,2,15,14,9,15,12,1,3,17,8,19,12,11,12,9,1,12,10,10,15,13,4,18,4,10,11,0,6,4,18,1,12,8,13,7,4,2,1,5,19,12,11,15,9,19,16,18,1,0,18,18,16,0,16,7,2,19,6,16,4,15,13,5,3,1,11,8,12,2,16,6,2,9,14,16,19,7,2,12,19,10,0,19,16,11,5,6,8,11,5,18,5,12,17,13,17,11,11,4,15,6,12,4,2,12,19,0,2,6,7,15,2,0,7,5,0,7,13,10,3,6,0,19,19,9,10,7,11,1,5,0,1,5,12,10,11,15,14,10,1,17,19,12,14,3,0,19,5,4,6,1,15,17,16,4,9,15,18,9,19,2,9,3,9,4,2,3,9,17,18,9,13,2,8,14,18,14,4,10,2,16,10,3,3,0,4,17,8,15,1,1,12,14,2,17,16,8,6,17,0,14,19,8,17,3,5,14,19,2,5,19,13,5,1,19,0,0,10,0,11,0,12,18,7,7,0,18,0,8,14,11,5,16,12,10,1,9,12,14,17,13,14,18,2,9,16,4,3,2,4,17,5,7,12,4,10,15,11,17,13,9,1,8,7,17,9,5,2,6,17,1,2,17,18,13,10,16,8,11,14,1,14,4,8,16,4,18,12,4,5,11,0,18,4,12,18,0,19,1,15,4,7,16,19,6,15,19,13,0,6,14,18,7,19,17,17,12,19,6,15,1,15,4,17,13,4,4,12,18,1,14,1,7,11,10,10,19,14,9,6,15,16,8,4,11,5,3,4,13,10,1,13,15,1,0,2,9,9,3,14,5,2,18,12,4,13,10,13,17,11,13,9,17,6,7,19,7,6,11,3,5,7,18,9,4,3,5,5,18,18,18,6,5,10,18,6,5,6,7,4,7,18,6,16,16,17,11,10,13,11,12,9,12,6,16,4,14,14,2,7,15,19,11,7,5,15,3,13,6,8,10,5,11,4,5,17,5,5,2,3,14,2,19,12,6,8,14,3,18,3,6,18,17,17,10,14,18,9,3,19,6,6,3,17,15,7,14,13,10,5,6,15,15,14,10,7,7,3,0,3,17,5,1,19,14,8,12,15,5,16,16,7,11,3,19,12,4,15,3,12,9,5,18,1,18,8,8,14,2,4,14,5,13,14,5,16,11,4,15,13,6,5,8,8,10,12,13,8,8,8,15,1,11,19,4,19,4,14,8,14,5,4,18,5,4,10,9,10,10,9,13,8,0,1,3,17,9,1,11,4,4,5,12,15,0,15,15,10,3,18,18,9,6,0,12,13,16,2,19,10,0,5,9,5,7,15,12,17,15,12,9,5,19,17,9,15,7,9,12,1,15,6,3,14,14,15,15,12,12,7,18,15,16,1,19,12,12,15,2,1,15,11,10,0,10,13,4,9,7,5,0,3,12,15,4,6,7,2,9,0,9,13,17,8,10,16,11,1,14,19,7,3,9,10,8,12,1,14,7,6,13,5,3,3,7,12,19,14,0,8,15,11,11,11,16,13,1,4,13,17,15,3,8,12,15,7,1,14,1,16,3,5,1,10,12,19,13,17,10,4,10,19,8,11,15,8,6,18,0,7,5,14,2,4,18,14,17,17,8,11,5,12,15,10,8,19,18,1,2,0,9,18,4,14,6,2,13,0,8,5,16,19,12,10,0,3,1,11,18,5,13,3,19,0,13,2,7,2,7,9,0,9,9,16,9,11,5,2,15,7,15,10,1,15,9,3,8,13,18,10,13,13,18,14,9,14,8,15,18,12,3,4,6,5,17,18,18,5,13,16,17,2,11,12,11,7,8,7,8,11,17,7,18,4,1,14,11,18,6,11,17,19,10,11,17,1,4,10,17,9,8,5,13,13,17,7,16,6,5,17,1,6,16,11,13,18,14,19,1,18,9,1,8,7,2,16,9,15,5,18,6,16,17,7,7,15,12,10,13,14,15,19,5,8,12,19,8,13,8,10,13,19,2,15,11,11,2,5,15,5,14,2,3,7,4,1,5,14,16,18,1,7,13,18,9,1,2,5,0,15,12,10,12,13,5,10,10,13,8,19,2,10,2,4,11,16,13,2,14,9,0,16,9,11,2,4,15,6,8,12,7,13,17,9,4,9,17,0,18,1,7,13,13,19,12,4,17,5,14,17,11,18,14,6,17,1,6,18,6,13,0,2,10,8,18,7,17,19,16,12,3,4,12,18,9,2,1,11,10,19,19,9,9,13,15,16,18,15,17,3,3,4,5,13,17,16,16,12,0,16,6,13,18,11,10,17,2,6,9,9,5,12,15,11,14,11,3,13,9,13,0,7,0,13,10,2,13,2,7,6,15,1,0,5,18,10,5,10,0,8,17,0,16,9,19,0,1,1,16,8,7,17,3,15,8,2,1,9,8,7,0,9,2,11,18,13,13,18,1,7,18,1,16,6,2,0,5,6,3,16,14,10,19,12,5,19,12,3,10,3,4,16,10,16,13,6,1,9,6,17,4,0,9,8,15,3,9,6,10,18,4,1,15,15,12,15,16,12,8,14,15,9,15,15,3,16,19,4,17,11,12,0,17,10,7,7,13,1,13,13,17,8,18,6,18,5,9,19,3,6,11,3,10,17,12,1,3,10,10,16,0,2,10,5,3,6,1,6,18,2,5,2,6,13,7,3,4,10,3,0,9,5,1,6,13,1,12,16,16,5,15,7,18,14,9,0,5,12,5,10,9,16,2,10,15,15,9,10,6,8,11,19,11,0,7,14,7,2,13,16,16,10,11,14,12,6,3,18,18,14,8,1,7,12,0,6,4,13,19,12,1,15,5,13,10,15,15,9,11,0,0,12,4,17,19,8,3,1,3,8,17,6,15,8,14,11,13,11,3,18,5,19,8,16,3,17,14,18,16,5,7,13,2,7,2,3,8,18,6,11,3,4,14,9,9,8,12,14,0,19,16,15,17,8,13,15,5,6,18,18,13,6,17,1,16,18,19,9,9,11,8,4,5,12,9,9,10,17,15,17,10,18,4,15,8,6,17,7,7,2,6,10,5,5,9,9,6,6,0,19,1,12,9,16,18,11,16,13,5,1,5,19,15,13,2,2,6,17,7,3,3,15,19,6,16,13,15,17,8,13,2,2,14,8,4,10,8,16,3,3,0,19,0,10,5,2,18,6,15,18,11,2,12,15,4,5,18,17,11,11,7,6,11,13,12,7,4,0,11,17,18,0,17,14,8,4,12,16,0,6,7,15,8,2,0,11,13,15,18,18,1,2,12,16,6,11,7,17,18,7,19,12,11,5,13,9,5,17,19,0,17,5,19,1,9,7,16,4,17,6,6,19,2,0,19,18,15,14,15,18,13,7,2,10,3,7,16,2,17,8,16,12,19,5,9,19,19,8,4,11,18,17,19,10,8,5,3,1,11,11,13,13,16,8,17,11,8,9,7,1,5,13,5,6,0,5,12,18,18,10,10,6,9,18,0,3,12,2,14,1,3,18,19,14,4,8,7,18,6,14,2,17,15,3,6,4,0,14,18,11,3,17,11,19,3,19,11,4,9,11,13,6,4,9,19,3,6,6,15,18,6,11,16,10,12,6,8,11,19,7,2,15,6,4,6,15,6,3,0,5,15,19,12,5,12,16,16,9,10,10,7,13,4,12,14,19,4,0,10,7,13,17,11,2,6,19,14,8,18,0,8,2,8,11,5,8,16,0,1,0,2,7,17,1,8,3,9,12,16,11,10,0,10,7,3,16,10,16,2,16,17,3,11,12,7,12,8,0,4,15,14,7,7,19,1,9,6,8,18,4,15,5,10,13,12,1,19,9,12,9,10,5,2,18,4,10,4,0,19,1,9,13,7,18,16,6,16,18,4,3,12,17,11,7,19,15,6,15,7,17,3,11,14,5,9,14,5,19,3,4,15,18,5,19,1,15,13,9,16,14,3,13,10,14,1,4,4,15,9,13,4,14,0,16,4,3,8,11,0,2,10,3,7,3,13,12,8,16,4,11,14,17,6,11,17,3,0,19,13,10,4,12,19,13,14,6,12,15,12,7,1,0,12,14,5,2,12,15,12,14,0,0,13,5,2,0,3,3,19,3,14,0,16,10,5,1,1,8,13,10,14,8,1,16,13,6,19,17,10,0,6,6,19,15,18,10,0,12,12,12,7,11,9,13,7,16,8,17,14,11,12,0,1,18,5,14,11,5,5,11,17,3,7,6,4,6,12,9,16,16,16,5,10,8,3,17,0,15,7,4,5,5,16,2,19,16,6,13,4,12,6,15,7,10,19,7,8,19,3,16,12,9,19,8,17,12,11,3,10,2,1,1,0,2,0,14,9,4,16,4,10,12,19,9,5,12,0,6,18,4,1,9,1,17,4,7,10,13,19,6,17,8,12,16,7,8,14,2,10,18,7,16,9,2,9,17,18,18,17,18,9,4,9,13,6,0,1,19,8,8,5,17,13,10,1,10,6,2,12,8,1,3,8,18,5,2,12,5,6,0,19,18,13,7]}
+const $=q=>document.getElementById(q)
+const root=document
+const many=q=>[...root.querySelectorAll(q)]
+const active=(q,key,val)=>many(q).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key])===String(val)))
+const pop=x=>{let n=0;while(x){x&=x-1;n++}return n}
+const pct=(x,d=4)=>Number((100*x).toFixed(d)).toString()+'%'
+const signed=(x,precision=9)=>(x>1e-14?'+':'')+Number(x.toFixed(precision))
+function showtab(id){
+ if(!many('article').some(v=>v.id===id))id='switch'
+ many('article').forEach(s=>s.hidden=s.id!==id)
+ many('nav button').forEach(s=>s.setAttribute('aria-current',s.dataset.target===id))
+ if(id==='chain')redrawGrid()
+ if(id==='tail'&&!scoresTail)updateTail()
+}
+many('nav button').forEach(s=>s.onclick=()=>{showtab(s.dataset.target);location.hash="view-"+s.dataset.target})
+window.addEventListener('hashchange',()=>showtab(location.hash.slice(6)))
+function eigen(A){
+ const n=A.length
+ for(let iter=0;iter<80;iter++){
+  let changed=false
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   let v=A[i][j]
+   if(Math.abs(v)<1e-18)continue
+   changed=true
+   const t=(A[j][j]-A[i][i])/(2*v),w=(t>=0?1:-1)/(Math.abs(t)+Math.hypot(1,t)),c=1/Math.sqrt(1+w*w),s=c*w
+   A[i][i]-=w*v; A[j][j]+=w*v; A[i][j]=A[j][i]=0
+   for(let k=0;k<n;k++)if(k!==i&&k!==j){
+    let x=A[k][i],y=A[k][j]
+    A[i][k]=A[k][i]=c*x-s*y;A[j][k]=A[k][j]=s*x+c*y
+   }
+  }
+  if(!changed)break
+ }
+ return A.map((v,i)=>v[i])
+}
+function terms(num,flat,six){
+ const list=[]
+ let Y=num===0?new Map(Array.from({length:32},(_,y)=>y).filter(y=>pop(y)%2).map(y=>[y,1/16])):new Map([[0,1]])
+ for(let k=0;k<num;k++){
+  let v=new Map()
+  for(let [y,prob] of Y){
+   const j=pop(y),a=[1,2/3,3/4,.5,.25,0][j]
+   for(let m=0;m<5;m++){
+    const p=flat?((y>>m&1)?(1-a)/j:a/(5-j)):.2
+    const r=y^(1<<m)
+    v.set(r,(v.get(r)||0)+p*prob)
+   }
+  }
+  Y=v
+ }
+ for(let x=0;x<8;x++)for(let [y,prob] of Y){
+  let word=0
+  for(let j=0;j<3;j++)word|=(x>>j&1?12:3)<<(4*j)
+  for(let j=0;j<5;j++)if(y>>j&1)word|=3<<(12+2*j)
+  const z=(y&7)^(y&8?7:0)
+  list.push([word,Math.sqrt(prob/8)*(six&&pop(x&z)%2?-1:1)])
+ }
+ return list
+}
+function visible(list,mask,p,tag){
+ const map=new Map(),by=new Map()
+ for(let [x,w] of list){
+  let rem=x&~mask,v=x&mask
+  if(!map.has(v))map.set(v,map.size)
+  if(!by.has(rem))by.set(rem,[])
+  by.get(rem).push([map.get(v),w])
+ }
+ let A=Array.from(map,()=>new Array(map.size).fill(0)),groups=0
+ for(let block of by.values()){
+  if(block.length>1)groups++
+  for(let [i,x] of block) for(let [j,y] of block) if(i!==j)A[i][j]+=x*y
+ }
+ const words=[...map.keys()]
+ let pairs=0,near=99
+ for(let i=0;i<A.length;i++)for(let j=0;j<i;j++){
+    let d=pop(words[i]^words[j])
+    if(tag||p===.5||Math.abs(A[i][j])<1e-12)A[i][j]=0
+    else{pairs++;near=Math.min(near,d);A[i][j]*=(1-2*p)**d}
+    A[j][i]=A[i][j]
+ }
+ return {P:.5+eigen(A).reduce((z,x)=>z+Math.abs(x)/4,0),pairs,near,groups}
+}
+
+
+let lamps=1,side=0,whole=[4095,1023<<12],mask=4095
+function network(){
+ let edge='',nodes='',inks=['#006e63','#b94416']
+ function seg(i,x,y,X,Y){
+  const on=(mask>>i)&1
+  const hue=i<12?inks[0]:inks[1]
+  const head='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'"'
+  const lab=i<12?'甲区第 '+(1+(i>>2))+' 段第 '+(1+((i&3)>>1))+' 支路':'乙区第 '+(1+((i-12)>>1))+' 支路'
+  edge+='<g role="button" aria-label="'+lab+(i%2===0?'左半':'右半')+'" aria-pressed="'+!!on+'" tabindex="0" class="edge" data-wire="'+i+'"><title>'+lab+'，'+(on?'隐藏这根线':'查看这根线')+'</title>'+head+' class="hit" stroke="transparent" stroke-width="15"/>'+head+' class="visible" stroke="'+(on?hue:'#91a5ad')+'" stroke-width="'+(on?4:2.4)+'" stroke-dasharray="'+(on?'none':'6 4')+'"/></g>'
+ }
+ function point(x,y,lit=false){nodes+='<circle cx="'+x+'" cy="'+y+'" r="'+(lit?7.3:4.8)+'" stroke="#253f50" stroke-width="1.6" fill="'+(lit?'#f2ad37':'white')+'"/>'}
+ point(32,111,true)
+ for(let i=0;i<3;i++){
+  let x=32+101*i
+  for(let j=0;j<2;j++){
+   let y=111+(2*j-1)*45
+   seg(4*i+j*2,x,111,x+50.5,y);seg(4*i+j*2+1,x+50.5,y,x+101,111);point(x+50.5,y)
+  }
+  point(x+101,111)
+ }
+ for(let i=1;i<=4;i++){edge+='<path d="M'+(335+43*(i-1))+',111h43" stroke="#83949c" stroke-width="2.7"/>';point(335+43*i,111,lamps===5)}
+ for(let i=0;i<5;i++){
+  let y=111+(i-2)*34
+  seg(12+2*i,507,111,650,y);seg(13+2*i,650,y,793,111);point(650,y)
+ }
+ point(793,111)
+ $('network').innerHTML='<svg viewBox="0 0 858 203" aria-label="二十点接线。二十二根分支线可以逐根选择。"><g font-size="17" text-anchor="middle" font-weight="700"><text x="182" y="26" fill="'+inks[0]+'">甲区 · 三个四边圈</text><text x="650" y="22" fill="'+inks[1]+'">乙区 · 五条支路</text></g><g stroke-linecap="round">'+edge+'</g><path d="M793 111h49m-9 -7l9 7l-9 7" stroke="#415666" stroke-width="3" fill="none"/><text x="784" y="92" font-size="14" fill="#364d60">D</text><g pointer-events="none">'+nodes+'</g></svg>'
+ many('[data-wire]').forEach(el=>{
+    const i=+el.dataset.wire
+    el.onclick=()=>{
+      const s=i<12?0:1
+      if(side!==s){side=s;mask=0}
+      mask^=1<<i
+      compute();$('network').querySelector('[data-wire="'+i+'"]').focus({preventScroll:true})
+    }
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}}
+ })
+}
+function compute(){
+ active('[data-lamps]','lamps',lamps);active('[data-side]','side',side);network()
+ const six=$('phase').value==='1',flat=$('law').value==='1',tag=$('tag').checked,p=+$('noise').value/100
+ const lists={0:terms(0,true,six),1:terms(1,flat,six),5:terms(5,flat,six)}
+ const names={0:'一灯静态',1:'一灯可达',5:'五灯可达'}
+ $('law').disabled=lamps===0
+ $('modeHint').textContent=lamps===0?'一盏灯保持不变。静态对照把全部 128 张停机解等权纳入，其中 88 张沿合法走法到不了。分束规则只用于可达行。':lamps===1?'只点一盏灯。点“一灯静态”可以保持初灯不变，只替换参加叠加的表。':'点亮五盏灯。这时全部 128 张停机解都能沿合法走法到达。'
+ const res=visible(lists[lamps],mask,p,tag)
+ $('pbest').textContent=res.pairs&&res.P<.50000000005?'约 50%':pct(res.P,7)
+ $('wires').textContent='甲乙'[side]+'区可见 '+pop(mask)+' / '+pop(whole[side])+' 根'
+ $('stops').textContent=lists[lamps].length+' 张'
+ $('routes').textContent=lamps===0?'静态对照，88 张不可达':(8*5**lamps).toLocaleString('zh-CN')+' 条完整前史'
+ $('pairs').textContent=res.pairs+' 对'
+ $('pairInfo').textContent=res.pairs?'最短非零差 '+res.near+' 根':'两态在本区完全相同'
+ $('pnoise').textContent=pct(p,1)
+ $('compare').innerHTML=[1,0,5].map(n=>'<tr class="'+(n===lamps?'here':'')+'"><td>'+names[n]+'</td>'+whole.map(m=>'<td>'+pct(visible(lists[n],m,p,tag).P,6)+'</td>').join('')+'</tr>').join('')
+ $('explainA').textContent=tag?'记录被交给外部。任何两张不同表都留有正交记录，所以相干项全消失。':p===.5?'翻相概率达到一半。每根可见线都完全退相干。':!res.groups?'找不到外面完全相同的两张参与终局。任取两张不同的表，至少有一根隐藏线能分开它们。':!res.pairs?'存在隐藏线相同的可达终局。但在同一个可见矩阵元上，不同隐藏结果的贡献正好抵消。':(lamps!==1&&side===1&&six?'前四条支路一起翻转产生同一个相位标签。少给其中任何一根线，所有这类交叉项就会消失。':'还有非对角项幸存。判别率由整块差矩阵的本征值计算，不能只数有多少对交叉项。')
+}
+function preset(l,s,m){lamps=l;side=s;mask=m;compute()}
+many('[data-lamps]').forEach(el=>el.onclick=()=>preset(+el.dataset.lamps,side,mask))
+many('[data-side]').forEach(el=>el.onclick=()=>{let s=+el.dataset.side;preset(lamps,s,whole[s])})
+$('all').onclick=()=>preset(lamps,side,whole[side])
+for(let [id,m] of [['oneCycle',15],['twoCycles',255],['missing',127]])$(id).onclick=()=>preset(lamps,1,m<<12)
+$('resetA').onclick=()=>{$('law').value='1';$('phase').value='1';$('tag').checked=false;$('noise').value=0;preset(1,0,whole[0])}
+for(let id of ['noise','law','tag','phase'])$(id).oninput=compute
+
+
+function mus(a,p,kase){
+ const q=2*p*(1-p),z=(1-2*q)**2,log=Math.log2
+ const ent=x=>x>0?-x*log(x):0
+ let total=0
+ for(let k=1;k<=5;k++){
+  const B=x=>[1,5,10,10,5,1][k]*x**k*(1-x)**(5-k)
+  let f=B(a*a),h=B((1-a)**2)
+  if(kase===0){
+    const H=ent((1+(k-1)*z)/k)+(k-1)*ent((1-z)/k)
+    total+=k/5*(f*(log(k)-H)-h*log(k))
+  }else{
+    let H=0
+    for(let i=0;i<1<<(k-1);i++){const l=pop(i);H+=ent(q**l*(1-q)**(k-l)+q**(k-l)*(1-q)**l)}
+    total+=f*(k-1-H)-h*(k-1)
+  }
+ }
+ return total
+}
+function rootOf(p,kase){
+ let a=0,b=1
+ if(!p)return .5
+ for(let i=0;i<54;i++){
+  let m=(a+b)/2;if(mus(m,p,kase)>0)b=m;else a=m
+ }
+ return (a+b)/2
+}
+function thresholds(){
+ let p=+$('flip').value/100,a=+$('vis').value/100
+ $('vVal').textContent=pct(a,2);$('fVal').textContent=pct(p,2)
+ const cuts=[rootOf(p,0),rootOf(p,1)],diff=Math.max(.0015,.9*Math.abs(cuts[0]-cuts[1]))
+ const left=Math.min(...cuts)-diff,right=Math.max(...cuts)+diff
+ const pos=x=>(x-left)/(right-left)*100
+ let tracks='',titles=['一灯真实可达 · 5 张','静态全部奇表 · 16 张']
+ const vals=[0,1].map(i=>mus(a,p,i))
+ for(let i=0;i<2;i++){
+  const d=vals[i],cls=Math.abs(d)<1e-13?'恰在门槛附近':d>0?'任意相位趋于 100%':'可以趋于 50%'
+  $('thData').children[i].innerHTML='<div class="metric"><h3>'+titles[i]+'</h3>临界可见率<output>'+pct(cuts[i],7)+'</output>μ = '+signed(d)+' 比特<br><b class="'+(d>1e-13?'gold':'lit')+'">'+cls+'</b></div>'
+  tracks+='<div style="margin-top:14px" class="small">'+titles[i]+'</div><div class="track" style="overflow:hidden;--cut:'+pos(cuts[i])+'%;--val:'+pos(a)+'%"></div>'
+ }
+ $('tracks').innerHTML=tracks+'<div class="scale"><span>'+pct(left,4)+'</span><span>'+pct(right,4)+'</span></div>'
+ $('thNote').textContent=vals.some(d=>Math.abs(d)<1e-13)?'当前点在数值精度内命中临界值。若精确处在临界值，制备记忆充分大时，最小平均最优率趋于 75%。':vals[0]>0&&vals[1]<0?'预测分开了。真实单灯集合下，任意公开相位都无法隐藏。换成全部静态表，就存在一列程序把长期判别率压到一半。':vals.every(x=>x>0)?'可见率高于两种模型的门槛。对任何公开相位，最优判别率都趋于 100%。':vals.every(x=>x<0)?'可见率低于两种门槛。两种集合都有足够好的公开设计，可将平均最优判别率压到趋近一半。':'一个模型可以隐藏，另一个模型必然留下可辨差异。'
+}
+for(let i of ['flip','vis'])$(i).oninput=thresholds
+for(let [id,a,p] of [['set63',63,10],['set50',50,0],['low',62.8,10],['high',63.2,10]])$(id).onclick=()=>{$('vis').value=a;$('flip').value=p;thresholds()}
+
+const bit=Array.from({length:1000},(_,i)=>1n<<BigInt(i)), Auv=data.uv
+let mat=null,selected=0,cells=[],first=true,modified=false,idxSample=0
+function build(){
+ let rows=Array(1000).fill(0n)
+ for(let i=0;i<1000;i++)for(let j=i+1;j<1000;j++)if(pop(Auv[i][0]&Auv[j][1])%2){rows[i]^=bit[j];rows[j]^=bit[i]}
+ return rows
+}
+function kernel(cells){
+ if(!mat)mat=build()
+ let H=0n,F=[]
+ for(let i=0;i<1000;i++){if(cells[i]===0)H|=bit[i];if(cells[i]===15)F.push(i)}
+ const pivots=new Map(),zero=[]
+ for(let j of F){
+  let x=mat[j]&H,y=bit[j]
+  while(x){
+    let id=x&-x
+    if(!pivots.has(id)){pivots.set(id,[x,y]);break}
+    let [u,v]=pivots.get(id);x^=u;y^=v
+  }
+  if(!x)zero.push(y)
+ }
+ return {rank:pivots.size,basis:zero}
+}
+function fixed(){
+ let s=77
+ return data.seed.map(i=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return (i+s/4294967296)/20})
+}
+let draws=fixed()
+function redrawGrid(){
+ if(!cells.length)return
+ let cvs=$('raster'),ctx=cvs.getContext('2d')
+ let cols=window.innerWidth<630?40:100,rows=1000/cols,w=cols===40?28:16,h=cols===40?25:29
+ cvs.width=w*cols;cvs.height=h*rows
+ for(let i=0;i<1000;i++){
+  let x=(i%cols)*w,y=Math.floor(i/cols)*h
+  ctx.fillStyle=cells[i]===15?'#007368':cells[i]===0?'#bd4b1d':'#c3d4da'
+  ctx.fillRect(x+1,y+1,w-2,h-2)
+  if(selected===i){ctx.strokeStyle='#112942';ctx.lineWidth=3.6;ctx.strokeRect(x+2,y+2,w-4,h-4)}
+ }
+}
+function showCell(){
+ $('cellNo').value=selected+1
+ $('cellUV').textContent='u = '+Auv[selected][0]+',  v = '+Auv[selected][1]
+ $('cellBtns').innerHTML=['左支上边','左支下边','右支上边','右支下边'].map((s,j)=>'<button data-idx="'+j+'" aria-pressed="'+!!(cells[selected]>>j&1)+'">'+s+'</button>').join('')
+ many('[data-idx]').forEach(el=>el.onclick=()=>{cells[selected]^=1<<+el.dataset.idx;modified=true;updateChain()})
+ redrawGrid()
+}
+$('cellNo').onchange=()=>{selected=Math.max(0,Math.min(999,Math.trunc(+$('cellNo').value)-1));showCell()}
+$('raster').onclick=e=>{
+ let rect=e.currentTarget.getBoundingClientRect(),cols=innerWidth<630?40:100
+ selected=Math.floor((e.clientY-rect.top)/rect.height*(1000/cols))*cols+Math.floor((e.clientX-rect.left)/rect.width*cols)
+ selected=Math.max(0,Math.min(999,selected));showCell()
+}
+$('raster').onkeydown=e=>{
+ let n=innerWidth<630?40:100,add={ArrowRight:1,ArrowLeft:-1,ArrowDown:n,ArrowUp:-n}[e.key]
+ if(add){e.preventDefault();selected=Math.max(0,Math.min(999,selected+add));showCell()}
+}
+window.addEventListener('resize',()=>{if(!$('chain').hidden)redrawGrid()})
+
+function updateChain(){
+ let {rank,basis}=kernel(cells),k=basis.length,nF=cells.filter(x=>x===15).length,nH=cells.filter(x=>!x).length
+ for(let i of [45,55])$('c'+i).setAttribute('aria-pressed',!modified&&+$('rate').value===i)
+ $('chainP').textContent=k>29?'>99.9999999%':pct(1-2**(-k-1),8)
+ $('err').innerHTML='精确误判率 2<sup>−'+(k+1)+'</sup>'
+ $('checks').textContent=k;$('seen').textContent=cells.reduce((s,z)=>s+pop(z),0)+' / 4,000'
+ $('eq').textContent='完整 '+nF+' − 秩 '+rank
+ $('source').textContent=modified?'手动掩码':first?'论文示例的抽数':'另抽的第 '+idxSample+' 组'
+ $('cF').textContent=nF;$('cH').textContent=nH;$('cC').textContent=1000-nH-nF
+ $('chainText').textContent=!k?'本次可见的两种状态完全相等。看同一组线，即使有任意多份同态输出也无法判别。':'这次有 '+k+' 个独立的校验符号。相干来源一定全通过，完全去掉相干项后全通过的概率是 2 的负 '+k+' 次方。'
+ $('parity').textContent=k?'第一条校验要把以下完整菱形的 X 乘积再相乘，检查结果是否为正。段号从 1 开始。 '+bit.map((u,i)=>basis[0]&u?i+1:0).filter(Boolean).join('、'):'这次没有非零的校验关系。'
+ $('rateVal').textContent=modified?'手动模式':$('rate').value+'%'
+ showCell()
+}
+function adjust(){
+ let a=+$('rate').value/100
+ cells=Array.from({length:1000},(_,i)=>[0,1,2,3].reduce((x,j)=>x|((draws[4*i+j]<a?1:0)<<j),0))
+ modified=false;$('maskInfo').textContent='';updateChain()
+}
+$('rate').oninput=adjust
+for(let n of [45,55])$('c'+n).onclick=()=>{$('rate').value=n;adjust()}
+$('origSample').onclick=()=>{draws=fixed();first=true;selected=0;$('rate').value=45;adjust()}
+$('newSample').onclick=()=>{draws=Array.from({length:4000},()=>Math.random());first=false;idxSample++;adjust()}
+$('readMask').onclick=()=>{$('encoded').value=cells.map(z=>z.toString(16).toUpperCase()).join('').match(/.{1,100}/g).join('\n');$('maskInfo').textContent='已载入'}
+$('applyMask').onclick=()=>{
+ let a=$('encoded').value.replace(/\s/g,'')
+ if(!/^[a-fA-F0-9]{1000}$/.test(a)){$('maskInfo').textContent='需要恰好 1,000 个十六进制数码';return}
+ cells=[...a].map(x=>parseInt(x,16));modified=true;updateChain();$('maskInfo').textContent='已使用'
+}
+function copies(){
+ let k=+$('howmany').value,r=$('redraw').checked
+ const vals=[[1,2],[9,16],[19,32],[327,512],[353,512]]
+ $('qu').textContent=k+' 份'
+ $('steps').innerHTML=vals.map(([a,b],i)=>'<div class="bar '+(i===k-1?'live':'')+'" style="--height:'+pct(r ? .5 : a/b,8)+'"><span>'+pct(r ? .5 : a/b,2)+'</span></div>').join('')
+ $('stepNums').innerHTML=vals.map((x,i)=>'<div>'+(i+1)+' 份</div>').join('')
+ let [x,y]=vals[k-1]
+ $('complexText').textContent=r?'每次都独立重抽时，任何份数的平均态都等于对角混合。最优率为 1/2。':'给 '+k+' 份时，保证的最优率恰为 '+x+'/'+y+'，即 '+pct(x/y,10)+'。'+(x/y>=2/3?'这已跨过 2/3。':'仍达不到 2/3。')
+}
+$('howmany').oninput=copies;$('redraw').oninput=copies
+$('phi').oninput=()=>{$('phival').textContent=$('phi').value+'°';$('pPhi').textContent=pct(.5+.5*Math.sin(+$('phi').value*Math.PI/180),4)}
+$('phi').oninput()
+
+const spinDeg=a=>((a%360)+360)%360
+const matrixOf=fn=>Array.from({length:6},(_,i)=>Array.from({length:8},(_,j)=>spinDeg(fn(i,j))))
+function param(theta){
+ const c=[[theta,-theta,0,0],[-theta,theta,0,0],[0,0,180+theta,180-theta]]
+ return matrixOf((i,j)=>c[i>>1][j>>1]+180*(i&j&1))
+}
+function readPanel(angles,n){
+ const G=Array.from({length:12},()=>Array(12).fill(0))
+ for(let i=0;i<6;i++)for(let j=i;j<6;j++){
+   let r=0,m=0
+   for(let k=0;k<n;k++){
+    let a=(angles[i][k]-angles[j][k])*Math.PI/180
+    r+=Math.cos(a);m+=Math.sin(a)
+   }
+   r/=6*n;m/=6*n
+   G[i][j]=G[j][i]=G[i+6][j+6]=G[j+6][i+6]=r
+   G[i][j+6]=G[j+6][i]=-m;G[j][i+6]=G[i+6][j]=m
+ }
+ // Hermitian 6×6 -> real symmetric 12×12; each eigenvalue occurs twice.
+ const spec=eigen(G)
+ return [6,n].map(d=>.5+spec.reduce((s,x)=>s+Math.max(x-1/d,0),0)/4)
+}
+const lowerP=19/36
+let phasePanel=param(Math.acos(Math.sqrt(1/6))*180/Math.PI),mode5='balance'
+function dotChart(p,q,apart){
+ const start=55, spanX=350, y0=237,spanY=208
+ const maxX=.5+Math.ceil(Math.max(.095,p-.5+.008)*20-1e-10)/20
+ const maxY=.5+Math.ceil(Math.max(.048,q-.5+.005)*20-1e-10)/20
+ const fx=x=>start+(x-.5)*spanX/(maxX-.5),fy=y=>y0-(y-.5)*spanY/(maxY-.5)
+ const yof=x=>.5+(.5+1/12-x)/2
+ const label=(x,y,t,f=13,c='#4b6875',just='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+f+'" text-anchor="'+just+'">'+t+'</text>'
+ const line=(a,b,c,d,color,w=1,dash="")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ const dot=(a,b,r,fill,stroke)=>'<circle cx="'+fx(a)+'" cy="'+fy(b)+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.3"/>'
+ let svg='<svg viewBox="0 0 428 298" role="img" aria-label="共用相位受限的区域与当前胜率"><polygon points="'+start+','+y0+' '+fx(.5+1/12)+','+y0+' '+start+','+fy(.5+1/24)+'" fill="#fae5d8"/>'
+ for(let i=0;i<=4;i++){
+   const u=.5+(maxX-.5)*i/4,v=.5+(maxY-.5)*i/4
+   svg+=line(fx(u),fy(.5),fx(u),fy(maxY),'#cadbdc')+line(fx(.5),fy(v),fx(maxX),fy(v),'#cadbdc')+label(fx(u),y0+20,pct(u,2),13)+label(47,fy(v)+4,pct(v,2),13,'#4b6875','end')
+ }
+ svg+=label(55,17,'第二轮  q',14,'#2b5a70','start')+label(230,286,'第一轮  p',14,'#2b5a70')
+ svg+=line(start,y0,405,y0,'#406071',1.3)+line(start,y0,start,29,'#406071',1.3)
+ svg+=line(start,fy(yof(.5)),fx(.5+1/12),y0,'#007669',3.2)
+ if(maxX<=.61&&maxY<=.61)svg+=label(fx(.516),fy(.508),'共用时不可达',12,'#a64319')
+ svg+=dot(lowerP,lowerP,5,'#f6fafa','#00766b')
+ svg+=line(fx(p),fy(q),fx(p),y0,'#d15a23',1.4,'4 4')+line(start,fy(q),fx(p),fy(q),'#d15a23',1.4,'4 4')+dot(p,q,7,'#c94911','white')
+ if(Math.abs(p-lowerP)<1e-9&&Math.abs(q-lowerP)<1e-9)svg+=label(fx(p)+12,fy(q)-10,'19/36',15,'#9e3b18','start')
+ if(apart)svg+=label(start+13,y0-21,'分开调',14,'#9e3b18','start')
+ $('frontier').innerHTML=svg+'</svg>'
+}
+
+function renderTable(focus=-1){
+ let old=phasePanel
+ const free=mode5==='apart'
+ const before=readPanel(free?param(60):old,4),after=readPanel(free?param(90):old,8)
+ const p=before[1],q=after[0],A=(p+2*q)/3,worst=Math.max(p,q)
+ const style=['balance','hideOld','hideFull','realBoth','apart','threeBoth','fourBoth']
+ for(const id of style)$(id).setAttribute('aria-pressed',String(id===mode5))
+ $('pOld').textContent=pct(p,6);$('qFull').textContent=pct(q,6)
+ $('maxPQ').textContent=pct(worst,6)
+ $('avgPQ').textContent=pct(A,6)
+ $('slotInfo').textContent=free?'两套程序可以各藏好一轮':'同一张表的最低值为 19/36'
+ let t=+$('tDial').value/1200,th=Math.acos(Math.sqrt(t))*180/Math.PI
+ let plotted=['balance','hideOld','hideFull','dial'].includes(mode5)
+ $('tInfo').textContent=plotted?((t===1/6?'1/6':t===.25?'1/4':String(+t.toFixed(5)))+'　θ ≈ '+(+th.toFixed(3))+'°'):'拖动回到边界'
+ $('sharedNote').textContent=free?'两轮的共同列采用了不同相位，因此这个点可以落在橙色区域里。选择上方其他方案或拖动滑块，可以回到共用表。':Math.abs(worst-lowerP)<1e-10?'两次都为 19/36。这时再把其中一个胜率压低，另一个一定会上升。':mode5==='threeBoth'?'角度只许 0°、120°、240° 时，较高的胜率最低为 9/16。即使不要求第一轮完全看不出，第二轮也不能低于 53/96。':mode5==='fourBoth'?'圆周四等分时，较高的胜率最低为 13/24。这里第一轮只有一对旧列不正交，第二轮的差矩阵只有两个非零本征值。':mode5==='realBoth'?'若所有相位都只能是正负号，第一轮至少为 7/12。此处刚好达到，并让第二轮只剩下一半。':Math.abs(A-lowerP)<1e-10?'现在位于最优边界。第一轮的胜率每下降 1 个百分点，第二轮就必须提高至少 0.5 个百分点。':'当前在边界上方。两个胜率按 1 比 2 加权，仍比 19/36 高 '+Number(((A-lowerP)*100).toFixed(6))+' 个百分点。'
+ dotChart(p,q,free)
+ $('allPQ').innerHTML=[before,after].map((x,i)=>'<tr><td>'+(i?'三盏':'一盏')+'</td><td class="'+(i?'lit':'')+'">'+pct(x[0],6)+'</td><td class="'+(!i?'gold':'')+'">'+pct(x[1],6)+'</td></tr>').join('')
+ $('sharedBoard').hidden=free
+ $('mStatus').textContent=free?'两轮单独设计，已隐藏共用矩阵。点击任一共用方案可继续操作。':mode5==='edit'?'正在手动调整。修改旧列会同时影响两轮。':'每一格的箭头以向右为 0°，按逆时针读数。'
+ $('editTip').textContent=free?'当前分开调节。点击任一随机模板可以换回共用表。':'每行对应一种甲区读数。前四列在两轮中共用，后四列只在第二轮出现。点击任一格改变角度，观察能否同时压低两个胜率。'
+ if(free)return
+ $('phaseGrid').innerHTML=old.map((row,i)=>row.map((angle,j)=>{
+   let col=j<4?'#006e63':'#2b5e87',deg=(+angle.toFixed(1))%360
+   return '<button type="button" data-angle="'+(8*i+j)+'" aria-label="第 '+(i+1)+' 行第 '+(j+1)+' 列，当前 '+deg+' 度"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="white" stroke="#b4cccd"/><g transform="rotate('+(-angle)+' 15 15)" stroke="'+col+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none"><path d="M13 15H25M21 11L25 15L21 19"/></g><circle cx="15" cy="15" r="2.1" fill="'+col+'"/></svg>'+deg+'°</button>'
+ }).join('')).join('')
+ if(focus>=0)$('phaseGrid').children[focus].focus({preventScroll:true})
+}
+function applyDial(){
+ const u=+$('tDial').value
+ mode5=u===200?'balance':u===300?'hideOld':u===0?'hideFull':'dial'
+ phasePanel=param(Math.acos(Math.sqrt(u/1200))*180/Math.PI)
+ renderTable()
+}
+$('tDial').oninput=applyDial
+$('phaseGrid').onclick=event=>{
+ let el=event.target.closest('button');if(!el)return
+ let n=+el.dataset.angle,i=n>>3,j=n&7
+ phasePanel[i][j]=spinDeg(phasePanel[i][j]+ +$('turn').value)
+ mode5='edit';renderTable(n)
+}
+for(let [s,v] of [['balance',200],['hideOld',300],['hideFull',0]])$(s).onclick=()=>{$('tDial').value=v;applyDial()}
+$('apart').onclick=()=>{mode5='apart';renderTable()}
+$('realBoth').onclick=()=>{mode5='realBoth';phasePanel=matrixOf((i,j)=>180*(pop(i&j)%2));$('turn').value='180';renderTable()}
+for(let [id,q,dirs] of [['threeBoth',3,[0,0,0,0,0,0,0,0,0,2,1,2,2,1,0,0,0,1,1,0,2,0,1,2,0,0,0,1,2,1,2,1,0,2,0,1,0,2,1,2,0,1,2,2,0,0,2,1]],['fourBoth',4,[0,0,0,0,0,0,0,0,0,3,0,1,2,2,3,1,0,1,0,2,0,2,2,3,0,1,2,0,2,3,2,3,0,3,2,2,1,1,0,3,0,2,0,3,2,0,1,2]]]){
+ $(id).onclick=()=>{phasePanel=matrixOf((i,j)=>dirs[8*i+j]*360/q);mode5=id;$('turn').value=String(360/q);renderTable()}
+}
+for(const [s,n] of [['shuffleSign',2],['shuffleAngle',6],['allSame',1]])$(s).onclick=()=>{
+ phasePanel=matrixOf(()=>Math.floor(Math.random()*n)*360/n)
+ if(n>1)$('turn').value=String(360/n)
+ mode5=s;renderTable()
+}
+applyDial()
+const tailData=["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"]
+
+const unpack=s=>[...atob(s)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('')
+const diagSeed=BigInt('0b'+unpack(tailData[0]).slice(-20479))
+const maskText=unpack(tailData[1])
+let inSample=true,manual80=false,scoresTail=null,valuesTail=null,tailCached=null,drawId=0
+function setupTail(){
+ let r=4118
+ valuesTail=Float64Array.from(maskText,v=>{
+    r=(Math.imul(1664525,r)+1013904223)>>>0
+    return v==='1' ? .45*r/4294967296:.45+.55*r/4294967296
+ })
+ inSample=true;manual80=false;drawId=0
+ $('tailA').value=45;$('tailP').value=10
+}
+function projectionRank(indices,mask,n){
+ if(!mask||!indices.length||n<=1)return 0
+ const basis=new Map()
+ basis.set(mask&-mask,mask)
+ for(let i of indices){
+    let x=(diagSeed >> BigInt(16383-i)) & mask
+    while(x){
+       const bit=x&-x,w=basis.get(bit)
+       if(!w){basis.set(bit,x);break}
+       x^=w
+    }
+    if(basis.size===n)return n-1
+ }
+ return basis.size-1
+}
+function tailStats(a){
+ let f=[],h=[],F=0n,H=0n,nf=0,nh=0,given=0
+ for(let i=0;i<16384;i++){
+   let t=0
+   for(let j=0;j<4;j++)if(manual80?i<20:valuesTail[4*i+j]<a)t++
+   if(t===0)h.push(i)
+   if(t===4)f.push(i)
+   given+=t
+ }
+ for(let j=0;j<4096;j++){
+   let off=65536+2*j
+   let v=manual80?0:Number(valuesTail[off]<a)+Number(valuesTail[off+1]<a)
+   if(!v){H|=1n<<BigInt(j);nh++}
+   if(v===2){F|=1n<<BigInt(j);nf++}
+   given+=v
+ }
+ let rx=projectionRank(f,H,nh),ry=projectionRank(h,F,nf)
+ return {fa:f.length,ha:h.length,fb:nf,hb:nh,rx,ry,given}
+}
+function bands(label,f,h,n){
+ let codes=['#007267','#9babba','#c5511f'],counts=[f,n-f-h,h],names=['完整','部分','隐藏']
+ return '<p>'+label+'</p><div class="band">'+counts.map((k,i)=>'<span style="width:'+100*k/n+'%;background:'+codes[i]+'"></span>').join('')+'</div><div class="meta">'+counts.map((k,i)=>'<span><i class="key" style="background:'+codes[i]+'"></i>'+names[i]+' '+k.toLocaleString('zh-CN')+'</span>').join('')+'</div>'
+}
+function updateTail(remask=true){
+ const a=+$('tailA').value/100, p=+$('tailP').value/100
+ $('tailAv').textContent=manual80?'固定 20 个菱形':pct(a,2)
+ $('tailPv').textContent=pct(p,2)
+ if(remask||!scoresTail) scoresTail=tailStats(a)
+ const {fa,ha,fb,hb,rx,ry,given}=scoresTail
+ const d2=Math.max(0,fb-1),k=fa-rx+d2-ry
+ const z=(1-2*p)**4,b=(Math.sqrt(1+z)+Math.sqrt(1-z))/2
+ let logE=Math.min(Math.log(.5),Math.log(32)+fa*Math.log(b))
+ if(p===0)logE=Math.min(logE,(11-fa)*Math.LN2)
+ const err=Math.exp(logE)
+ const exact00=p===.5||given===0
+ const dyn=exact00 ? .5:Math.max(.5,1-err)
+ $('dynP').textContent=exact00?'50%':dyn>1-1e-8?'>99.999999%':'≥ '+pct(Math.max(.5,Math.floor((dyn-2e-13)*1e8)/1e8),6)
+ $('dynWhy').textContent=(exact00?'两态相同':dyn===.5?'当前下界未超过一半':'只用 '+fa.toLocaleString('zh-CN')+' 个完整菱形')
+ $('statP').innerHTML=(!k||p===.5)?'50%':p===0?(k>22?'1 − 2<sup>−'+(k+1)+'</sup>':pct(1-2**(-k-1),8)):'> 50%'
+ $('statWhy').textContent=!k?'两个方向都满秩':p===.5?'完全翻相平均':'总共缺 '+k.toLocaleString('zh-CN')+' 个方向'
+ $('nWires').textContent=given.toLocaleString('zh-CN')+' 根'
+ $('nType').textContent=manual80?'取前 20 个完整菱形':inSample?(a===.45?'随稿样例':'从样例增减'):'另抽的第 '+drawId+' 组'
+ $('tailRank').innerHTML=[['甲',fa,rx],['乙',d2,ry]].map(([name,n,z])=>'<tr><td>'+name+'区</td><td>'+n+'</td><td>'+z+'</td><td class="'+(n===z?'lit':'gold')+'">'+(n-z)+'</td></tr>').join('')
+ $('tailGroups').innerHTML=bands('甲区  ·  16,384 个菱形',fa,ha,16384)+bands('乙区  ·  4,096 条支路',fb,hb,4096)
+
+ $('endSummary').textContent=exact00?'选择的条件使两套算法都看不出局部相干。':k===0?(dyn>.5?'全静态模型的两种局部态严格相同。在同一组线上，真实可达模型可以通过辨认末段标签的相位模式来区分。':'全静态模型的两种局部态严格相同。实际可达模型的这条下界还不足以说明能否看出。'):'当前静态模型仍有非零的局部交叉项。严格不相同与一份就能可靠分开之间还有距离。'
+ const q=2*p*(1-p),c=q===0?1:Math.max(0,1+q*Math.log2(q)+(1-q)*Math.log2(1-q)),b0=Math.sqrt(c)
+ const u=4/(4+b0+Math.sqrt(b0*(8+b0)))
+ $('tailCrit').textContent=p===.5?'完全退相干':pct(u,6)
+ $('tailTrack').style.cssText='--cut:'+u*100+'%;--val:'+(manual80?-1:a)*100+'%'
+ $('tailLimit').textContent=p===.5?'每根线都完全去相干，两种计算都只能猜对一半。':manual80?'目前是固定区域。黑线仍标出随机区域的临界值。':('黑实线标出极限分界，绿虚线为可见率。典型静态程序的极限为 '+(Math.abs(a-u)<1e-9?(p===0?'约 86.02%':'75%'):a<u?'50%':'100%')+'。一灯可达的极限为 '+(a>0?'100%':'50%')+'。')
+}
+$('tailSample').onclick=()=>{setupTail();updateTail()}
+$('tailZero').onclick=()=>{$('tailP').value=0;updateTail(false)}
+$('tailA').oninput=()=>{manual80=false;updateTail()}
+$('tailP').oninput=()=>updateTail(false)
+$('tailChange').onclick=()=>{manual80=false;drawId++;inSample=false;valuesTail=Float64Array.from({length:73728},()=>Math.random());updateTail()}
+$('tailEighty').onclick=()=>{manual80=true;$('tailP').value=0;updateTail()}
+
+// 同宽两区。从支路列和偶核的字符直接构造两个有理分布。
+function exactWalsh(v){
+ const d=v[0],n=v.length
+ for(let w=1;w<n;w*=2)for(let j=0;j<n;j+=2*w)for(let i=j;i<j+w;i++){
+    const a=v[i],b=v[i+w];v[i]=a+b;v[i+w]=a-b
+ }
+ let loss=0n
+ for(const x of v)loss+=x>d?x-d:d-x
+ const den=d*BigInt(n)*4n,up=den/2n+loss,places=(up*100000000n+den/2n)/den
+ return (loss>0n&&places===50000000n)?'> 50%':Number(places)/1000000+'%'
+}
+function equalRates(r,p){
+ const pw=Array.from({length:2*r+1},(_,i)=>BigInt(50-p)**BigInt(2*i)*50n**BigInt(4*r-2*i))
+ const A=Array.from({length:1<<r},(_,i)=>{
+    const k=pop(i)+pop((i^(i>>1))&((1<<(r-1))-1))
+    return BigInt(2*r-2*k)*pw[2*pop(i)]
+ })
+ const B=Array.from({length:1<<(r-1)},(_,i)=>pw[pop(i)+pop(i^(i<<1))+(pop(i)&1)])
+ return [exactWalsh(A),exactWalsh(B)]
+}
+function equalPage(){
+ const r=+$('eqR').value,p=+$('eqP').value
+ const [x,y]=equalRates(r,p)
+ $('eqActual').textContent=x;$('eqStatic').textContent=y
+ $('eqRout').textContent=r+' 个';$('eqPout').textContent=p+'%'
+ $('eqCost').textContent=(3*r-2)+' 个';$('eqWires').textContent='甲、乙各给 '+4*r+' 根线'
+ $('eqMessage').textContent=p===50?'每根线都完全去相干。两种模型各自都只能猜对一半。':r===2?'两个菱形是边界例子。实际单灯时，四条末支路刚好填满甲区的四个方向，两区都只能猜一半。静态模型的乙区仍看得出。':'只改允许参加叠加的终局集合，较好的观测区域就从甲换到了乙。相位表和每侧给出的线数保持相同。'
+ $('eqHint').textContent='每行表示一个菱形，每列表示一条末段支路。深色点就是跨区受控翻相门。第一列没有门，绿色 '+r+' 列各连一个，橙色 '+(r-1)+' 列各连两个。'
+ $('eqBasis').textContent='甲动态求 '+(1<<r).toLocaleString('zh-CN')+' 项，乙静态求 '+(1<<(r-1)).toLocaleString('zh-CN')+' 项。静态乙的 '+(r-1)+' 个独立校验已包括在内。'
+ let dx=25,dy=13,h=r*dy+40,w=dx*2*r+18,s=''
+ let svg=$('eqGrid')
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ svg.style.maxHeight='254px'
+ for(let j=0;j<2*r;j++){
+   const c=j===0?'#e0eaeb':j<=r?'#e1f1e8':'#ffe9dc',x=9+j*dx
+   s+='<rect x="'+x+'" width="'+(dx-1)+'" y="24" height="'+(r*dy+2)+'" rx="2" fill="'+c+'"/>'
+   s+='<text x="'+(x+12)+'" y="16" text-anchor="middle" font-size="12" fill="#455e70">'+(j+1)+'</text>'
+   for(let i=0;i<r;i++){
+     const bit=j===i+1||j>r&&(j-r-1===i||j-r===i)
+     s+='<circle cx="'+(x+12)+'" cy="'+(31+i*dy)+'" r="'+(bit?4.8:1.4)+'" fill="'+(bit?(j<=r?'#007365':'#bd4e1b'):'#bdcfcf')+'"/>'
+   }
+ }
+ svg.innerHTML=s
+}
+$('eqR').oninput=$('eqP').oninput=equalPage
+$('eq14').onclick=()=>{$('eqR').value=14;$('eqP').value=0;equalPage()}
+$('eqEdge').onclick=()=>{$('eqR').value=2;$('eqP').value=0;equalPage()}
+for(const [id,p] of [['eqQuiet',0],['eqNoisy',10],['eqHalf',50]])$(id).onclick=()=>{$('eqP').value=p;equalPage()}
+
+let sqrtTail=false
+function jointPage(){
+ const k=+$('jointPower').value,c=sqrtTail?0:2**k,angle=sqrtTail?Math.PI/2:Math.atan(2/Math.sqrt(c)),d=angle/Math.PI
+ $('jointRatio').textContent=sqrtTail?'趋于 0':(Number.isInteger(k)?(k<0?'1 / '+2**(-k):c):Number(c.toFixed(4)))+' 倍'
+ $('jointDiff').textContent=pct(d,5);$('jointAngle').textContent=Number((180*d).toFixed(3))+'°'
+ $('j00').textContent=$('j11').textContent=pct((1-d)/2,5)
+ $('j01').textContent=$('j10').textContent=pct(d/2,5)
+ const h=Math.PI/2,mid=200,top=127,rad=105
+ const ray=(a,r=rad)=>[mid+r*Math.cos(a),top-r*Math.sin(a)]
+ const pt=(a,r)=>ray(a,r).join(' ')
+ const area=(a,b,t)=>'<path d="M200 127 L'+pt(a)+' A105 105 0 0 0 '+pt(b)+'Z" fill="'+t+'"/>'
+ const txt=(x,y,v,c,size=14,align='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+align+'" font-weight="600">'+v+'</text>'
+ let s=area(angle-h,h,'#dce9f0')+area(h,h+angle,'#fbd5be')+area(h+angle,3*h,'#e0e9ee')+area(3*h,3*h+angle,'#a8e6d9')
+ s+='<path d="M200 13 v228 M'+pt(h+angle,116)+' L'+pt(angle-h,116)+'" fill="none" stroke="#163852" stroke-width="1.8"/><path d="M75 127 H325" stroke="#516674" stroke-dasharray="4 5" fill="none"/>'
+ s+=txt(212,15,'乙','#2b4d63',13)+txt(336,132,'甲','#2b4d63',13)
+ for(let i=0;i<2;i++){
+  const theta=h+angle/2+i*Math.PI,link=pt(theta,82),edge=i?302:98,line=i?210:44
+  const col=i?'#006e63':'#b3481f'
+  s+='<path d="M'+link+' L'+edge+' '+line+' H'+(i?386:14)+'" fill="none" stroke="'+col+'" stroke-width="1.4"/>'
+  s+=txt(i?347:53,line-6,i?'仅实际高':'仅静态高',col,14)
+ }
+ $('jointWheel').innerHTML=s
+}
+$('jointPower').oninput=()=>{sqrtTail=false;jointPage()}
+for(let [id,k] of [['jointFour',2],['jointHalf',-1],['jointFew',-6],['jointRoot',-8]])$(id).onclick=()=>{
+ $('jointPower').value=k;sqrtTail=id==='jointRoot';jointPage()
+}
+function jointRoots(p){
+ if(!p)return [.5,.5]
+ function cap(bits){
+  let x=(1-2*p)**bits
+  return ((1+x)*Math.log1p(x)+(1-x)*Math.log1p(-x))/(2*Math.LN2)
+ }
+ const c=cap(4),b=cap(2),z=1/(1+c**.25)
+ let l=z,h=1/(1+Math.sqrt(b))
+ for(let i=0;i<55;i++){
+  const m=(l+h)/2
+  if(4*(m**4*c-(1-m)**4)+m*m*b-(1-m)**2>0)h=m
+  else l=m
+ }
+ return [z,(l+h)/2]
+}
+let atMid=false
+function changeNoise(){
+ const p=+$('jointP').value/100,[u,v]=jointRoots(p)
+ const a=atMid?(u+v)/2:+$('jointA').value/100
+ if(atMid)$('jointA').value=a*100
+ $('jointAv').textContent=pct(a,6)+(atMid?' · 中点':'')
+ $('jointPv').textContent=pct(p,2)
+ $('jR').textContent=pct(u,6);$('jS').textContent=pct(v,6)
+ $('jGap').textContent=Number(((v-u)*100).toFixed(6))
+ const result=t=>Math.abs(a-t)<1e-12?'75%':a<t?'50%':'100%'
+ $('jRp').textContent='判别率极限 '+result(u)
+ $('jSp').textContent='判别率极限 '+result(v)
+ $('jNote').textContent=a>u+1e-12&&a<v-1e-12?'现在落在两道门槛之间。实际一侧的任意程序都趋于完全可辨。静态一侧存在趋于不可辨的程序。对典型公共程序，随着规模增大，以趋于一的区域概率，前者用一份就能达到三分之二，后者在同一区域需指数多份。':!p?'没有噪声，两道门槛都在一半。若可见率也取一半，各模型平均都为 75%，上方的区域分歧依然存在。':Math.abs(a-u)<1e-12||Math.abs(a-v)<1e-12?'恰在临界点的一侧，平均最优率趋于四分之三。':a<u?'两种模型都可以通过选择合适的程序把信号藏住。这里讨论大规模极限，单个区域未必严格不可见。':'无论选哪种相位，两种模型的单份最优率都趋于 100%。'
+}
+$('joint63').onclick=()=>{$('jointA').value=63;$('jointP').value=10;atMid=false;changeNoise()}
+$('jointNone').onclick=()=>{$('jointA').value=50;$('jointP').value=0;atMid=false;changeNoise()}
+$('jointMid').onclick=()=>{atMid=true;changeNoise()}
+$('jointA').oninput=()=>{atMid=false;changeNoise()}
+$('jointP').oninput=changeNoise
+equalPage();jointPage();changeNoise()
+
+setupTail()
+compute();thresholds();adjust();copies();showtab(location.hash.slice(6))
+</script></body></html>

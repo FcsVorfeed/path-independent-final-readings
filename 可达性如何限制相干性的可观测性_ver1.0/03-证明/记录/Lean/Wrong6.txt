@@ -1,0 +1,2 @@
+Wrong6.lean:22:131: error: unsolved goals
+⊢ False

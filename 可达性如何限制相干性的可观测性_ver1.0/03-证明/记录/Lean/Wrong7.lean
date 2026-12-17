@@ -1,0 +1,22 @@
+import BothWays
+import Budget
+import Certificate
+import Common
+import Converse
+import GateBounds
+import Histories
+import HistoryTest
+import Incoming
+import Lamp
+import Masks
+import Nearest
+import NetworkBudget
+import Packing
+import RecordDimension
+import Reduced
+import Scores
+import Seed
+import Switch
+import Triangle
+import WireMoves
+example : Observable.Access.mean [1/2] (fun l => if l = [true] then 1 else 0) * Observable.Access.mean [1/2] (fun l => if l = [false] then 1 else 0) ≤ Observable.Access.mean [1/2] (fun l => (if l = [true] then 1 else 0) * (if l = [false] then 1 else 0)) := by norm_num [Observable.Access.mean]

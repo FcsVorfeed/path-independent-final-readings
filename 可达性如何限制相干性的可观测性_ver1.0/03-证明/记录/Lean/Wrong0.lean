@@ -1,0 +1,22 @@
+import BothWays
+import Budget
+import Certificate
+import Common
+import Converse
+import GateBounds
+import Histories
+import HistoryTest
+import Incoming
+import Lamp
+import Masks
+import Nearest
+import NetworkBudget
+import Packing
+import RecordDimension
+import Reduced
+import Scores
+import Seed
+import Switch
+import Triangle
+import WireMoves
+example : (19 : ℝ)/36 ≤ (1/2)/3 + 2*(1/2)/3 := by norm_num

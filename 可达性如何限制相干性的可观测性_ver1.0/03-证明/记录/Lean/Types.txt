@@ -1,0 +1,397 @@
+Observable.Access.tail {ps : List ℝ} {p : ℝ} (h : Observable.Access.legal (p :: ps)) : Observable.Access.legal ps
+Observable.Access.same (l : List Bool) : List.Forall₂ (fun a b => a ≤ b) l l
+Observable.Access.restrict {f : List Bool → ℝ} (h : Observable.Access.rising f) (b : Bool) :
+  Observable.Access.rising fun l => f (b :: l)
+Observable.Access.compare {ps : List ℝ} (hp : Observable.Access.legal ps) {f g : List Bool → ℝ}
+  (h : ∀ (l : List Bool), f l ≤ g l) : Observable.Access.mean ps f ≤ Observable.Access.mean ps g
+Observable.Access.monotone_first {ps : List ℝ} (hp : Observable.Access.legal ps) {f : List Bool → ℝ}
+  (hf : Observable.Access.rising f) :
+  (Observable.Access.mean ps fun l => f (false :: l)) ≤ Observable.Access.mean ps fun l => f (true :: l)
+Observable.Access.harris {ps : List ℝ} (hp : Observable.Access.legal ps) {f g : List Bool → ℝ}
+  (hf : Observable.Access.rising f) (hg : Observable.Access.rising g) :
+  Observable.Access.mean ps f * Observable.Access.mean ps g ≤ Observable.Access.mean ps fun l => f l * g l
+Observable.Access.opposite {x y a b : ℝ} (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1) (hx : x ≤ a * (1 - b))
+  (hy : y ≤ b * (1 - a)) : √x + √y ≤ 1 ∧ min x y ≤ 1 / 4
+Observable.Access.both_directions {ps : List ℝ} (hp : Observable.Access.legal ps) {f g : List Bool → ℝ}
+  (hf : Observable.Access.rising f) (hg : Observable.Access.rising g)
+  (ha : 0 ≤ Observable.Access.mean ps f ∧ Observable.Access.mean ps f ≤ 1)
+  (hb : 0 ≤ Observable.Access.mean ps g ∧ Observable.Access.mean ps g ≤ 1) {x y : ℝ}
+  (hx : x ≤ Observable.Access.mean ps f - Observable.Access.mean ps fun l => f l * g l)
+  (hy : y ≤ Observable.Access.mean ps g - Observable.Access.mean ps fun l => f l * g l) : √x + √y ≤ 1 ∧ min x y ≤ 1 / 4
+Observable.total_inner {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] (F : Observable.Forward R M) (norm : Observable.Preserves F)
+  (u v : (x : X) → M x) (stop : ∀ (x : X), (¬∃ y, R x y) → u x = 0) :
+  ∑ y, inner ℂ (∑ x, (F.B x y) (u x)) (∑ z, (F.B z y) (v z)) = ∑ x, inner ℂ (u x) (v x)
+Observable.root_count {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} (gr : Observable.Graded R g root L) : Observable.count R root g root = 1
+Observable.counts_room {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} (gr : Observable.Graded R g root L) : Observable.Room R (Observable.count R root g)
+Observable.counts_extend {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} (gr : Observable.Graded R g root L) {x y : X} (e : R x y) :
+  Observable.count R root g x ≤ Observable.count R root g y
+Observable.bound_sinks {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} (gr : Observable.Graded R g root L) {m : ℕ}
+  (sinks : ∀ (y : X), (¬∃ z, R y z) → Observable.count R root g y ≤ m) (x : X) : Observable.count R root g x ≤ m
+Observable.exact_memory {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} (gr : Observable.Graded R g root L) (single : Observable.SparseOverlap R) {p : X → X → ℝ}
+  (prob : Observable.Stochastic R p) (m : ℕ) :
+  Observable.Budget R root p m ↔ ∀ (y : X), (¬∃ z, R y z) → Observable.count R root g y ≤ m
+Observable.wire_exact {X : Type} [Fintype X] {R : X → X → Prop} [DecidableRel R] [DecidableEq X] {g : X → ℕ} {L : ℕ}
+  {root : X} {E V : Type} [DecidableEq E] [DecidableEq V] (G : Observable.Wiring R E V) (simple : Observable.Simple G)
+  (gr : Observable.Graded R g root L) {p : X → X → ℝ} (prob : Observable.Stochastic R p) (m : ℕ) :
+  Observable.Budget R root p m ↔ ∀ (y : X), (¬∃ z, R y z) → Observable.count R root g y ≤ m
+Observable.Certificate.arithmetic (x y s : ℕ) (hx : x ≤ 2 ^ 49) (hy : y ≤ 2 ^ 49) (bit : s = 0 ∨ s = 1) :
+  have num := y * 6561 + 14641 * (600000000000000 - s * x) + 159999;
+  have value := (160000 - 14641 * s) * x + 6561 * y;
+  s * x ≤ 600000000000000 ∧
+    num < 2 ^ 64 ∧
+      x + num / 160000 < 2 ^ 64 ∧
+        14641 * (600000000000000 / 160000) ≤ x + num / 160000 ∧
+          value ≤ 160000 * Observable.Certificate.rounded x y s ∧
+            160000 * Observable.Certificate.rounded x y s < value + 160000
+Observable.Certificate.cost (d k : ℕ) (le : d ≤ k) :
+  Observable.Certificate.mark d - (2 ^ k - 2 ^ d) ≤ Observable.Certificate.mark k ∧
+    Observable.Certificate.P k ≤ Observable.Certificate.P d + (2 ^ k - 2 ^ d) / 4
+Observable.Certificate.union (d k major : ℕ) (le : d ≤ k) :
+  Observable.Certificate.mark d - (2 ^ k - 2 ^ d) - Observable.Certificate.bad major ≤
+    Observable.Certificate.good k major
+Observable.Certificate.nested {I : Type} [Fintype I] (w : I → ℝ) (pos : ∀ (i : I), 0 ≤ w i) (d k major : I → ℕ)
+  (le : ∀ (i : I), d i ≤ k i) (e : ∑ i, w i * 2 ^ d i ≥ 10090686881028 / 10000000000000)
+  (z : ∑ i, w i * Observable.Certificate.mark (d i) ≥ 9999390532278 / 10000000000000)
+  (first : ∑ i, w i * 2 ^ k i ≤ 284809388020818 / 281474976710656)
+  (second : ∑ i, w i * Observable.Certificate.bad (major i) ≤ 9731850855 / 10000000000000) :
+  996188347572 / 1000000000000 < ∑ i, w i * Observable.Certificate.good (k i) (major i)
+Observable.Certificate.mean_upper {I : Type} [Fintype I] (w : I → ℝ) (pos : ∀ (i : I), 0 ≤ w i) (d k : I → ℕ)
+  (le : ∀ (i : I), d i ≤ k i) (e : ∑ i, w i * 2 ^ d i ≥ 10090686881028 / 10000000000000)
+  (first : ∑ i, w i * 2 ^ k i ≤ 284809388020818 / 281474976710656)
+  (base : ∑ i, w i * Observable.Certificate.P (d i) ≤ 5000197590506 / 10000000000000) :
+  ∑ i, w i * Observable.Certificate.P (k i) < 500714139193 / 1000000000000
+Observable.Certificate.high_score (major : ℕ) (ok : 16 ≤ major) : 1 - 1 / 131072 ≤ Observable.Certificate.P major
+Observable.Common.joint_tests {A B C : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] [NormedAddCommGroup C] [InnerProductSpace ℂ C] [FiniteDimensional ℂ A] [FiniteDimensional ℂ C]
+  (X : B →ₗ[ℂ] A) (Xs : A →ₗ[ℂ] B) (Ys : A →ₗ[ℂ] C) (hX : Observable.Common.adjointPair X Xs) (c : ℝ) (hc : 1 ≤ c) :
+  ∃ n t a b,
+    Orthonormal ℂ a ∧
+      Orthonormal ℂ b ∧
+        t ≤ n ∧
+          ↑(Module.finrank ℂ A - Module.finrank ℂ C) * (c - 1) ≤
+            Observable.Common.oldGain X b + Observable.Common.fullGain Xs Ys c a
+Observable.Common.weighted {A B C : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] [NormedAddCommGroup C] [InnerProductSpace ℂ C] [FiniteDimensional ℂ A] [FiniteDimensional ℂ C]
+  (X : B →ₗ[ℂ] A) (Xs : A →ₗ[ℂ] B) (Ys : A →ₗ[ℂ] C) (hX : Observable.Common.adjointPair X Xs) (k : ℕ) (pos : 0 < k)
+  (hd : Module.finrank ℂ A = 3 * k) (hm : Module.finrank ℂ B = 2 * k) (hr : Module.finrank ℂ C = 2 * k) :
+  ∃ n t a b,
+    Orthonormal ℂ a ∧
+      Orthonormal ℂ b ∧ 19 / 36 ≤ Observable.Common.oldRate X b / 3 + 2 * Observable.Common.newRate Xs Ys a / 3
+Observable.Common.worst_of_two {p q : ℝ} (bound : 19 / 36 ≤ p / 3 + 2 * q / 3) :
+  19 / 36 ≤ max p q ∧ (max p q = 19 / 36 ↔ p = 19 / 36 ∧ q = 19 / 36)
+Observable.Common.unavoidable {A B C : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] [NormedAddCommGroup C] [InnerProductSpace ℂ C] [FiniteDimensional ℂ A] [FiniteDimensional ℂ C]
+  (X : B →ₗ[ℂ] A) (Xs : A →ₗ[ℂ] B) (Ys : A →ₗ[ℂ] C) (hX : Observable.Common.adjointPair X Xs) (k : ℕ) (pos : 0 < k)
+  (hd : Module.finrank ℂ A = 3 * k) (hm : Module.finrank ℂ B = 2 * k) (hr : Module.finrank ℂ C = 2 * k) {p q : ℝ}
+  (old : ∀ (n : ℕ) (b : Fin n → B), Orthonormal ℂ b → Observable.Common.oldRate X b ≤ p)
+  (new : ∀ (n : ℕ) (a : Fin n → A), Orthonormal ℂ a → Observable.Common.newRate Xs Ys a ≤ q) :
+  1 / 12 ≤ p - 1 / 2 + 2 * (q - 1 / 2) ∧ 19 / 36 ≤ max p q ∧ (max p q = 19 / 36 ↔ p = 19 / 36 ∧ q = 19 / 36)
+Observable.branch_unique {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {root : X} {u0 : M root} {x : X} {r : List X}
+  {u v : M x} (a : Observable.Branch F u0 x r u) (b : Observable.Branch F u0 x r v) : u = v
+Observable.branch_clock {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {root : X} {u0 : M root} {g : X → ℕ} {L : ℕ}
+  (gr : Observable.Graded R g root L) {x : X} {r : List X} {u : M x} (a : Observable.Branch F u0 x r u) : r.length = g x
+Observable.prefix_backwards {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type}
+  [(x : X) → NormedAddCommGroup (M x)] [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {root : X}
+  {u0 : M root} {g : X → ℕ} {L : ℕ} (gr : Observable.Graded R g root L) (iso : Observable.Preserves F)
+  (orth : Observable.TerminalOrth F u0) (k : ℕ) (x : X) (cap : L ≤ g x + k) {r s : List X} {u v : M x}
+  (a : Observable.Branch F u0 x r u) (b : Observable.Branch F u0 x s v) (ne : r ≠ s) : inner ℂ u v = 0
+Observable.prefix_inner {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {p : X → X → ℝ} {root : X} {u0 : M root}
+  {g : X → ℕ} {L : ℕ} (gr : Observable.Graded R g root L) (iso : Observable.Preserves F)
+  (orth : Observable.TerminalOrth F u0) (tests : Observable.Tested F u0 p) {x y : X} (e : R x y) {u v : M x}
+  (a : u ∈ Observable.PrefixSet F u0 x) (b : v ∈ Observable.PrefixSet F u0 x) :
+  inner ℂ ((F.B x y) u) ((F.B x y) v) = ↑(p x y) * inner ℂ u v
+Observable.recover_chances {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {p : X → X → ℝ} {root : X} {u0 : M root}
+  {g : X → ℕ} {L : ℕ} (gr : Observable.Graded R g root L) (iso : Observable.Preserves F)
+  (orth : Observable.TerminalOrth F u0) (tests : Observable.Tested F u0 p) (full : Observable.Saturated F u0) :
+  Observable.FixedChances F p
+Observable.strong_iff {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {p : X → X → ℝ} {root : X} {u0 : M root}
+  {g : X → ℕ} {L : ℕ} (gr : Observable.Graded R g root L) (single : Observable.SparseOverlap R)
+  (iso : Observable.Preserves F) (full : Observable.Saturated F u0) :
+  Observable.FixedChances F p ↔ Observable.Tested F u0 p ∧ Observable.TerminalOrth F u0
+Observable.Cost.few {J E : Type} [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E] (x : J → E) (c : J → ℕ)
+  (ox : Orthonormal ℂ x) (k : ℕ) (W : Submodule ℂ E) [FiniteDimensional ℂ ↥W] (contain : ∀ (i : J), c i ≤ k → x i ∈ W) :
+  {i | c i ≤ k}.card ≤ Module.finrank ℂ ↥W
+Observable.Cost.budget {J E : Type} [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E] (r : ℕ) (x : J → E)
+  (c : J → ℕ) (ox : Orthonormal ℂ x) (W : ℕ → Submodule ℂ E) [∀ (k : ℕ), FiniteDimensional ℂ ↥(W k)]
+  (contain : ∀ k < r, ∀ (i : J), c i ≤ k → x i ∈ W k)
+  (cap : ∀ k < r, Module.finrank ℂ ↥(W k) ≤ Observable.Cost.layer r k) :
+  Observable.Cost.price r (Fintype.card J) ≤ ∑ i, c i
+Observable.Cost.fourteen : Observable.Cost.price 14 28 = 40
+Observable.Cost.equal_width {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (x : Fin 28 → E) (c : Fin 28 → ℕ)
+  (ox : Orthonormal ℂ x) (W : ℕ → Submodule ℂ E) [∀ (k : ℕ), FiniteDimensional ℂ ↥(W k)]
+  (contain : ∀ k < 14, ∀ (i : Fin 28), c i ≤ k → x i ∈ W k)
+  (cap : ∀ k < 14, Module.finrank ℂ ↥(W k) ≤ Observable.Cost.layer 14 k) : 40 ≤ ∑ i, c i
+Observable.same_parent {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {p : X → X → ℝ} {x y : X}
+  (law : Observable.FixedChances F p) (e : R x y) {u v : M x} (orth : inner ℂ u v = 0) :
+  inner ℂ ((F.B x y) u) ((F.B x y) v) = 0
+Observable.branch_nonzero {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {root : X} {u0 : M root}
+  (loss : Observable.NoKernel F) (start : u0 ≠ 0) {x : X} {r : List X} {u : M x} (hu : Observable.Branch F u0 x r u) :
+  u ≠ 0
+Observable.distinct_histories {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type}
+  [(x : X) → NormedAddCommGroup (M x)] [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M}
+  {p : X → X → ℝ} {root : X} {u0 : M root} (single : Observable.SparseOverlap R) (law : Observable.FixedChances F p)
+  {x : X} {r : List X} {u : M x} (hu : Observable.Branch F u0 x r u) {s : List X} {v : M x}
+  (hv : Observable.Branch F u0 x s v) (len : r.length = s.length) (different : r ≠ s) : inner ℂ u v = 0
+Observable.branch_zero_gap {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M} {p : X → X → ℝ} {root : X} {u0 : M root}
+  (single : Observable.SparseOverlap R) (law : Observable.FixedChances F p) {I : Type} [Fintype I] {x : X}
+  {r : I → List X} {v : I → M x} (all : ∀ (i : I), Observable.Branch F u0 x (r i) (v i))
+  (lengths : ∀ (i j : I), (r i).length = (r j).length) (unique : Function.Injective r) :
+  Observable.energy v = Observable.collision v
+Observable.diag_fourth {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (u : H) : ‖inner ℂ u u‖ ^ 2 = ‖u‖ ^ 4
+Observable.gap {I H : Type} [Fintype I] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (v : I → H) [DecidableEq I] :
+  Observable.energy v = Observable.collision v + ∑ i, ∑ j ∈ Finset.univ.erase i, ‖inner ℂ (v i) (v j)‖ ^ 2
+Observable.collision_le {I H : Type} [Fintype I] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (v : I → H) :
+  Observable.collision v ≤ Observable.energy v
+Observable.zero_gap_iff {I H : Type} [Fintype I] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (v : I → H) :
+  Observable.energy v = Observable.collision v ↔ Pairwise fun i j => inner ℂ (v i) (v j) = 0
+Observable.transform_norm {I A : Type} [Fintype I] [Fintype A] [DecidableEq I] {z : A → I → ℂ}
+  (balanced : Observable.Balanced z) (u : I → ℂ) : ∑ a, ‖∑ i, z a i * u i‖ ^ 2 = ↑(Fintype.card A) * ∑ i, ‖u i‖ ^ 2
+Observable.probe_sum {I A H : Type} [Fintype I] [Fintype A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [DecidableEq I] {z : A → I → ℂ} (balanced : Observable.Balanced z) (v : I → H) (w : H) :
+  ∑ a, ‖inner ℂ w (Observable.marked z v a)‖ ^ 2 = ↑(Fintype.card A) * ∑ i, ‖inner ℂ w (v i)‖ ^ 2
+Observable.two_probe {I A H : Type} [Fintype I] [Fintype A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [DecidableEq I] {z : A → I → ℂ} (balanced : Observable.Balanced z) (v : I → H) :
+  Observable.energy (Observable.marked z v) = ↑(Fintype.card A) ^ 2 * Observable.energy v
+Observable.chances_noKernel {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type}
+  [(x : X) → NormedAddCommGroup (M x)] [(x : X) → InnerProductSpace ℂ (M x)] {F : Observable.Forward R M}
+  {p : X → X → ℝ} (law : Observable.FixedChances F p) : Observable.NoKernel F
+Observable.one_output_orthogonal {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type}
+  [(x : X) → NormedAddCommGroup (M x)] [(x : X) → InnerProductSpace ℂ (M x)] (F : Observable.Forward R M) {x z y : X}
+  (ne : x ≠ z) (only : ∀ (w : X), R x w → R z w → w = y) (u : M x) (v : M z) : inner ℂ ((F.B x y) u) ((F.B z y) v) = 0
+Observable.incoming_injective {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type}
+  [(x : X) → NormedAddCommGroup (M x)] [(x : X) → InnerProductSpace ℂ (M x)] [DecidableRel R]
+  (F : Observable.Forward R M) (single : Observable.SparseOverlap R) (loss : Observable.NoKernel F) (y : X) :
+  Function.Injective ⇑(Observable.collect F y)
+Observable.incoming_bound {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] [DecidableRel R] [∀ (x : X), FiniteDimensional ℂ (M x)]
+  (F : Observable.Forward R M) (single : Observable.SparseOverlap R) (loss : Observable.NoKernel F) (y : X) :
+  ∑ x, Module.finrank ℂ (M ↑x) ≤ Module.finrank ℂ (M y)
+Observable.history_lower {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] [DecidableRel R] [∀ (x : X), FiniteDimensional ℂ (M x)] [DecidableEq X]
+  (F : Observable.Forward R M) (single : Observable.SparseOverlap R) (loss : Observable.NoKernel F) (root : X)
+  (initial : 1 ≤ Module.finrank ℂ (M root)) (n : ℕ) (y : X) : Observable.paths R root n y ≤ Module.finrank ℂ (M y)
+Observable.memory_lower {X : Type} [Fintype X] {R : X → X → Prop} {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] [DecidableRel R] [∀ (x : X), FiniteDimensional ℂ (M x)] [DecidableEq X]
+  (F : Observable.Forward R M) (single : Observable.SparseOverlap R) {p : X → X → ℝ} (law : Observable.FixedChances F p)
+  (root : X) (initial : 1 ≤ Module.finrank ℂ (M root)) {m : ℕ} (capacity : ∀ (x : X), Module.finrank ℂ (M x) ≤ m)
+  (n : ℕ) (y : X) : Observable.paths R root n y ≤ m
+Observable.Lamp.normalize :
+  Observable.Lamp.outgoingUp Observable.Lamp.plus = { a := 1, b := 2 / 3, c := 3 / 4, d := 1 / 2, e := 1 / 4, f := 0 } ∧
+    Observable.Lamp.outgoingDown Observable.Lamp.minus =
+      { a := 0, b := 1 / 3, c := 1 / 4, d := 1 / 2, e := 3 / 4, f := 1 }
+Observable.Lamp.one :
+  Observable.Lamp.after Observable.Lamp.plus Observable.Lamp.minus 1 =
+    { a := 0, b := 1 / 5, c := 0, d := 0, e := 0, f := 0 }
+Observable.Lamp.five :
+  Observable.Lamp.after Observable.Lamp.plus Observable.Lamp.minus 5 =
+    { a := 0, b := 1 / 16, c := 0, d := 1 / 16, e := 0, f := 1 / 16 }
+Observable.Lamp.counts :
+  Observable.Lamp.after Observable.Lamp.allOne Observable.Lamp.allOne 5 =
+    { a := 0, b := 241, c := 0, d := 180, e := 0, f := 120 }
+Observable.Lamp.total : 5 * 241 + 10 * 180 + 120 = 5 ^ 5 ∧ 2 ^ 7 < 241 ∧ 241 ≤ 2 ^ 8
+Observable.sign_one {I K : Type} [Fintype K] (label : I → K → Bool) (a : K → Bool) (i : I) :
+  (starRingEnd ℂ) (Observable.signs label a i) * Observable.signs label a i = 1
+Observable.sign_toggle {I K : Type} [Fintype K] [DecidableEq K] (label : I → K → Bool) (a : K → Bool) (k : K) (i : I) :
+  Observable.signs label (Observable.toggle k a) i = (if label i k = true then -1 else 1) * Observable.signs label a i
+Observable.distinct_cancel {I K : Type} [Fintype K] [DecidableEq K] {label : I → K → Bool}
+  (separate : Function.Injective label) (i j : I) (ne : i ≠ j) :
+  ∑ a, (starRingEnd ℂ) (Observable.signs label a i) * Observable.signs label a j = 0
+Observable.signs_balanced {I K : Type} [DecidableEq I] [Fintype K] [DecidableEq K] {label : I → K → Bool}
+  (separate : Function.Injective label) : Observable.Balanced (Observable.signs label)
+Observable.sign_probe {I K H : Type} [Fintype K] [DecidableEq K] [Fintype I] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {label : I → K → Bool} (separate : Function.Injective label) (v : I → H) :
+  Observable.energy (Observable.marked (Observable.signs label) v) =
+    ↑(Fintype.card (K → Bool)) ^ 2 * Observable.energy v
+Observable.Net.first_unique {E V : Type} [Fintype E] (g : Observable.Net E V) {s : E → Bool} {v w : V} (a : g.first s v)
+  (b : g.first s w) : v = w
+Observable.Net.below_off {E V : Type} [Fintype E] (g : Observable.Net E V) {s : E → Bool} {v w : V} (a : g.first s v)
+  (lt : g.height w < g.height v) : ¬g.lit s w
+Observable.Net.change_charge {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) (s : E → Bool) (w : V)
+  (e : E) : g.charge (Observable.toggle e s) w + g.mark s w e = g.charge s w + g.mark (Observable.toggle e s) w e
+Observable.Net.hit_switch {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) {s : E → Bool} {w : V}
+  {e : E} (inc : g.hit e w) (pos : 0 < g.height w) : g.lit (Observable.toggle e s) w ↔ ¬g.lit s w
+Observable.Net.miss_same {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) {s : E → Bool} {w : V}
+  {e : E} (miss : ¬g.hit e w) : g.lit (Observable.toggle e s) w ↔ g.lit s w
+Observable.Net.falls {E V : Type} [DecidableEq E] [DecidableEq V] [Fintype E] [Fintype V] (g : Observable.Net E V)
+  {s t : E → Bool} (step : g.move s t) : g.potential s = g.potential t + 1
+Observable.Net.halt {E V : Type} [DecidableEq E] [Fintype E] [Fintype V] (g : Observable.Net E V) (s : E → Bool) :
+  (¬∃ t, g.move s t) ↔ ∀ (v : V), ¬g.lit s v
+Observable.Net.flip_injective {E : Type} [DecidableEq E] (s : E → Bool) {a b : E}
+  (eq : Observable.toggle a s = Observable.toggle b s) : a = b
+Observable.Net.arrived {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) {s : E → Bool} {a : E}
+  (fa : g.first s (g.src a)) (pos : 0 < g.height (g.dst a)) : g.lit (Observable.toggle a s) (g.dst a)
+Observable.Net.different_targets {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) {s z : E → Bool}
+  {a b : E} (fa : g.first s (g.src a)) (fb : g.first z (g.src b)) (src : g.src a = g.src b)
+  (pos : 0 < g.height (g.dst a)) (eq : Observable.toggle a s = Observable.toggle b z) : g.dst a = g.dst b
+Observable.Net.two_common {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) (simple : g.distinct) :
+  Observable.SparseOverlap g.move
+Observable.Net.complete {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) (r : E → Bool) (s : g.Live r)
+  (e : E) (ready : g.first (↑s) (g.src e)) : ∃! y, g.arrow r s y ∧ ↑y = Observable.toggle e ↑s
+Observable.Net.sparse_live {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) (simple : g.distinct)
+  (r : E → Bool) : Observable.SparseOverlap (g.arrow r)
+Observable.Net.sink_off {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) [Fintype V] (r : E → Bool)
+  (s : g.Live r) : (¬∃ y, g.arrow r s y) ↔ ∀ (w : V), ¬g.lit (↑s) w
+Observable.Net.all_graded {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) [Fintype V] [DecidableEq V]
+  (r : E → Bool) : Observable.Graded (g.arrow r) (g.clock r) (g.initial r) (g.potential r)
+Observable.Net.final_clock {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) [Fintype V] (r : E → Bool)
+  (y : g.Live r) (off_ : ∀ (v : V), ¬g.lit (↑y) v) : g.clock r y = g.potential r
+Observable.Net.nearest_exact {E V : Type} [DecidableEq E] [Fintype E] (g : Observable.Net E V) [Fintype V]
+  [DecidableEq V] (simple : g.distinct) (r : E → Bool) {p : g.Live r → g.Live r → ℝ}
+  (positive : Observable.Stochastic (g.arrow r) p) (m : ℕ) :
+  Observable.Budget (g.arrow r) (g.initial r) p m ↔
+    ∀ (y : g.Live r), (∀ (v : V), ¬g.lit (↑y) v) → Observable.paths (g.arrow r) (g.initial r) (g.potential r) y ≤ m
+Observable.writeAt_inner {r t : ℕ} (f : Fin r → Fin t) (hf : Function.Injective f) (u v : Observable.Bank r) :
+  inner ℂ ((Observable.writeAt f) u) ((Observable.writeAt f) v) = inner ℂ u v
+Observable.writeAt_orthogonal {r s t : ℕ} (f : Fin r → Fin t) (g : Fin s → Fin t)
+  (apart : ∀ (i : Fin r) (j : Fin s), f i ≠ g j) (u : Observable.Bank r) (v : Observable.Bank s) :
+  inner ℂ ((Observable.writeAt f) u) ((Observable.writeAt g) v) = 0
+Observable.slot_injective {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {d : X → ℕ}
+  (room : Observable.Room R d) {x y : X} (e : R x y) : Function.Injective (Observable.slot room e)
+Observable.slots_separate {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {d : X → ℕ}
+  (room : Observable.Room R d) {x z y : X} (ne : x ≠ z) (e : R x y) (g : R z y) (i : Fin (d x)) (j : Fin (d z)) :
+  Observable.slot room e i ≠ Observable.slot room g j
+Observable.block_inner {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {d : X → ℕ} {p : X → X → ℝ}
+  (room : Observable.Room R d) (prob : Observable.Stochastic R p) (x y : X) (u v : Observable.Bank (d x)) :
+  inner ℂ (((Observable.routing room p).B x y) u) (((Observable.routing room p).B x y) v) =
+    ↑(if R x y then p x y else 0) * inner ℂ u v
+Observable.routing_chances {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {d : X → ℕ} {p : X → X → ℝ}
+  (room : Observable.Room R d) (prob : Observable.Stochastic R p) :
+  Observable.FixedChances (Observable.routing room p) p
+Observable.routing_preserves {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {d : X → ℕ} {p : X → X → ℝ}
+  (room : Observable.Room R d) (prob : Observable.Stochastic R p) : Observable.Preserves (Observable.routing room p)
+Observable.exact_capacity {X : Type} {R : X → X → Prop} [Fintype X] [DecidableRel R] {p : X → X → ℝ}
+  (single : Observable.SparseOverlap R) (d : X → ℕ) (prob : Observable.Stochastic R p) :
+  Observable.Room R d ↔ ∃ F, Observable.Preserves F ∧ Observable.FixedChances F p
+Observable.energy_expand {I J : Type} [Fintype I] [Fintype J] (a : I → J → ℂ) :
+  ↑(Observable.energy (Observable.rows a)) =
+    ∑ i, ∑ j, ∑ k, ∑ l, (starRingEnd ℂ) (a j k) * a i k * (a j l * (starRingEnd ℂ) (a i l))
+Observable.swap_groups {I J : Type} [Fintype I] [Fintype J] {G : Type} [AddCommMonoid G] (f : I → I → J → J → G) :
+  ∑ i, ∑ j, ∑ k, ∑ l, f i j k l = ∑ k, ∑ l, ∑ i, ∑ j, f i j k l
+Observable.energy_transpose {I J : Type} [Fintype I] [Fintype J] (a : I → J → ℂ) :
+  Observable.energy (Observable.rows a) = Observable.energy (Observable.rows fun j i => a i j)
+Observable.mass_transpose {I J : Type} [Fintype I] [Fintype J] (a : I → J → ℂ) :
+  ∑ i, ‖Observable.rows a i‖ ^ 2 = ∑ j, ‖Observable.rows (fun j i => a i j) j‖ ^ 2
+Observable.frame_bound {I J : Type} [Fintype I] [Fintype J] (v : I → EuclideanSpace ℂ J) :
+  (∑ i, ‖v i‖ ^ 2) ^ 2 ≤ ↑(Fintype.card J) * Observable.energy v
+Observable.grouped_bound {I J K : Type} [Fintype I] [Fintype J] [Fintype K] (v : K → I → EuclideanSpace ℂ J) :
+  ∑ t, (∑ i, ‖v t i‖ ^ 2) ^ 2 ≤ ↑(Fintype.card J) * ∑ t, Observable.energy (v t)
+Observable.Readout.gram {I H : Type} [Fintype H] [DecidableEq H] (tag : I → H → Bool) (x y : I) :
+  ∑ h, (starRingEnd ℂ) (Observable.Readout.wave tag x h) * Observable.Readout.wave tag y h =
+    if tag x = tag y then ↑(Fintype.card (H → Bool)) else 0
+Observable.Readout.invisible_iff {I H : Type} [Fintype H] [DecidableEq H] (tag : I → H → Bool) :
+  Observable.Readout.invisible tag ↔ Function.Injective tag
+Observable.Readout.both_iff {I J A B : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] [Nonempty A]
+  [Nonempty B] (f : A → I → Bool) (g : B → J → Bool) :
+  Observable.Readout.invisible (Observable.Readout.both f g) ↔ Function.Injective f ∧ Function.Injective g
+Observable.Readout.diagonalize {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] (col : J → I → Bool)
+  (x w : I → Bool) :
+  ∑ y, Observable.Readout.reduced col x y * Observable.signs id y w =
+    (∑ j, if col j = w then ↑(Fintype.card (I → Bool)) else 0) * Observable.signs id x w
+Observable.Readout.column_bound {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [Nonempty J] (col : J → I → Bool) :
+  1 - ↑(Fintype.card J) / (2 * 2 ^ Fintype.card I) ≤ Observable.Readout.columnTest col
+Observable.Readout.eighty_wires (col : Fin 4096 → Fin 20 → Bool) : 511 / 512 ≤ Observable.Readout.columnTest col
+Observable.Switch.one_size : Observable.Switch.oneSet.card = 5
+Observable.Switch.gram_A_one (x a : Observable.Switch.Bits) :
+  ∑ y,
+      (∑ j,
+          Observable.Switch.amp x (Observable.Switch.unit j) *
+            (starRingEnd ℂ) (Observable.Switch.amp y (Observable.Switch.unit j))) *
+        Observable.signs id y a =
+    if a ∈ Observable.Switch.oneSet then 8 * Observable.signs id x a else 0
+Observable.Switch.gram_B_pair (y : Observable.Switch.Odd) (f : Observable.Switch.Odd → ℂ) :
+  ∑ w, (∑ x, (starRingEnd ℂ) (Observable.Switch.amp x y) * Observable.Switch.amp x w) * f w =
+    8 * (f y + f (Observable.Switch.partner y))
+Observable.Switch.diagonal_opt {I : Type} [Fintype I] [DecidableEq I] (s : Finset I) (hs : 0 < s.card) :
+  (∀ (q : I → ℝ), Observable.Switch.test q → Observable.Switch.pay s q ≤ 1 - ↑s.card / (2 * ↑(Fintype.card I))) ∧
+    ∃ q, Observable.Switch.test q ∧ Observable.Switch.pay s q = 1 - ↑s.card / (2 * ↑(Fintype.card I))
+Observable.Switch.plus_size : Observable.Switch.plusSet.card = 8
+Observable.Switch.four_numbers :
+  Observable.Switch.best Observable.Switch.oneSet (11 / 16) ∧
+    Observable.Switch.best Finset.univ (1 / 2) ∧
+      Observable.Switch.best Finset.univ (1 / 2) ∧ Observable.Switch.best Observable.Switch.plusSet (3 / 4)
+Observable.Seed.square {A H : Type} [Fintype A] [Fintype H] [DecidableEq H] {p : A → ℝ} {z : A → H → ℂ}
+  (bal : Observable.Seed.ratios p z) (u : H → ℂ) : ∑ a, p a * ‖∑ i, z a i * u i‖ ^ 2 = ∑ i, ‖u i‖ ^ 2
+Observable.Seed.mass {A H : Type} [Fintype A] [Fintype H] [DecidableEq H] [Nonempty H] {p : A → ℝ} {z : A → H → ℂ}
+  (bal : Observable.Seed.ratios p z) (pos : ∀ (a : A), 0 ≤ p a) (modulus : ∀ (a : A) (i : H), ‖z a i‖ = 1) (a : A) :
+  ↑(Fintype.card H) * p a ≤ 1
+Observable.Seed.first_bit {A : Type} [Fintype A] (m : ℕ) {p : A → ℝ} (χ : A → Bool → (Fin m → Bool) → ℂ)
+  (pos : ∀ (a : A), 0 ≤ p a) (modulus : ∀ (a : A) (b : Bool) (i : Fin m → Bool), ‖χ a b i‖ = 1)
+  (bal : Observable.Seed.ratios p fun a i => χ a false i * (starRingEnd ℂ) (χ a true i)) (a : A) : 2 ^ m * p a ≤ 1
+Observable.Switch.true_units (k : Fin 5) : Observable.Switch.fifth (Observable.Switch.unit k) = decide (↑k = 4)
+Observable.Switch.separate_units : Function.Injective fun k => Observable.Switch.z (Observable.Switch.unit k)
+Observable.Switch.fifth_same (y : Observable.Switch.Odd) :
+  Observable.Switch.fifth (Observable.Switch.partner y) = Observable.Switch.fifth y
+Observable.Switch.partner_differs (y : Observable.Switch.Odd) :
+  (∀ (i : Fin 3), (Observable.Switch.partner y).1 i ≠ y.1 i) ∧ (Observable.Switch.partner y).2 ≠ y.2
+Observable.Switch.flip_code (y : Observable.Switch.Odd) : Observable.Switch.code (Observable.Switch.code y) = y
+Observable.Switch.z_partner (y : Observable.Switch.Odd) :
+  Observable.Switch.z (Observable.Switch.partner y) = Observable.Switch.z y
+Observable.Switch.same_label (y w : Observable.Switch.Odd) :
+  Observable.Switch.z y = Observable.Switch.z w ↔ w = y ∨ w = Observable.Switch.partner y
+Observable.Switch.twice {R : Type} [AddCommMonoid R] (f : Observable.Switch.Bits → R) :
+  ∑ y, f (Observable.Switch.z y) = ∑ x, (f x + f x)
+Observable.Switch.bit_count : Fintype.card Observable.Switch.Bits = 8
+Observable.Switch.odd_count : Fintype.card Observable.Switch.Odd = 16
+Observable.Switch.gram_B (y w : Observable.Switch.Odd) :
+  ∑ x, (starRingEnd ℂ) (Observable.Switch.amp x y) * Observable.Switch.amp x w =
+    if w = y ∨ w = Observable.Switch.partner y then 8 else 0
+Observable.Switch.gram_B_one (j k : Fin 5) :
+  ∑ x,
+      (starRingEnd ℂ) (Observable.Switch.amp x (Observable.Switch.unit j)) *
+        Observable.Switch.amp x (Observable.Switch.unit k) =
+    if j = k then 8 else 0
+Observable.Switch.swap (x w : Observable.Switch.Bits) : Observable.signs id x w = Observable.signs id w x
+Observable.Switch.gram_A_five (x x' : Observable.Switch.Bits) :
+  ∑ y, (starRingEnd ℂ) (Observable.Switch.amp x y) * Observable.Switch.amp x' y = if x = x' then 16 else 0
+Observable.Triangle.column_square {V H J : Type} [Fintype V] [Fintype J] [DecidableEq J] {B : V → H → J → ℂ}
+  {R : H → J → ℝ} (o : Observable.Triangle.OrthCols B R) (h : H) (z : J → ℂ) :
+  ∑ v, ‖∑ j, B v h j * z j‖ ^ 2 = ∑ j, R h j * ‖z j‖ ^ 2
+Observable.Triangle.split {V H J A : Type} [Fintype H] [Fintype J] {P : V → ℝ} {δ : ℝ} (hδ : 0 ≤ δ) (B : V → H → J → ℂ)
+  (R : H → J → ℝ) (v w : V) (ord : P v ≤ P w) (z : A → H → ℂ) (a : A) :
+  have G := Observable.Triangle.keep B R P δ;
+  Observable.Triangle.sumSigned z B B v w a =
+    Observable.Triangle.sumSigned z (B - G) (B - G) v w a + Observable.Triangle.sumSigned z B G v w a
+Observable.Triangle.one_hidden {V H J : Type} [Fintype V] [Fintype J] [DecidableEq J] {B : V → H → J → ℂ}
+  {R : H → J → ℝ} (o : Observable.Triangle.OrthCols B R) (P : V → ℝ) (δ : ℝ) (w : V) (h : H) (hp : 0 ≤ δ * P w) :
+  ∑ v, ‖Observable.Triangle.partialGram B (Observable.Triangle.keep B R P δ) v w h‖ ^ 2 ≤ δ * P w * ∑ j, ‖B w h j‖ ^ 2
+Observable.Triangle.price_of_column {V H J A : Type} [Fintype V] [Fintype H] [Fintype J] [Fintype A] [DecidableEq H]
+  [DecidableEq J] [LinearOrder V] {B : V → H → J → ℂ} {R : H → J → ℝ} {P : V → ℝ} {δ : ℝ} {χ : A → V → H → ℂ}
+  (o : Observable.Triangle.OrthCols B R) (hχ : Observable.Triangle.rectangle χ) (hδ : 0 ≤ δ) (w : V) (hp : 0 < P w)
+  (mass : ∑ h, ∑ j, ‖B w h j‖ ^ 2 = P w) : ∑ a, Observable.Triangle.cost χ B R P δ a w ≤ ↑(Fintype.card A) * δ * P w
+Observable.Triangle.total_weight {V H J A : Type} [Fintype V] [Fintype H] [Fintype J] [Fintype A] [DecidableEq H]
+  [DecidableEq J] [LinearOrder V] {B : V → H → J → ℂ} {R : H → J → ℝ} {P : V → ℝ} {δ : ℝ} {χ : A → V → H → ℂ}
+  (o : Observable.Triangle.OrthCols B R) (hχ : Observable.Triangle.rectangle χ) (hδ : 0 ≤ δ) (hp : ∀ (w : V), 0 < P w)
+  (mass : ∀ (w : V), ∑ h, ∑ j, ‖B w h j‖ ^ 2 = P w) (total : ∑ w, P w = 1) :
+  ∑ a, ∑ w, Observable.Triangle.cost χ B R P δ a w ≤ ↑(Fintype.card A) * δ
+Observable.toggle_twice {A : Type} [DecidableEq A] (a : A) (s : A → Bool) :
+  Observable.toggle a (Observable.toggle a s) = s
+Observable.key_unique {A : Type} [DecidableEq A] {a b : A} {s : A → Bool}
+  (h : Observable.toggle a s = Observable.toggle b s) : a = b
+Observable.two_successors_parallel {E V X : Type} [DecidableEq E] [DecidableEq V] {R : X → X → Prop}
+  (g : Observable.Wiring R E V) {x z y w : X} (ne : x ≠ z) (xy : R x y) (zy : R z y) (xw : R x w) (zw : R z w)
+  (two : y ≠ w) : g.current x = g.current z ∧ ∃ e f, e ≠ f ∧ g.source e = g.source f ∧ g.target e = g.target f
+Observable.different_source {E V X : Type} [DecidableEq E] [DecidableEq V] {R : X → X → Prop}
+  (g : Observable.Wiring R E V) {x z y w : X} (ne : g.current x ≠ g.current z) (xy : R x y) (zy : R z y) (xw : R x w)
+  (zw : R z w) : y = w
+Observable.simple_overlap {E V X : Type} [DecidableEq E] [DecidableEq V] {R : X → X → Prop}
+  (g : Observable.Wiring R E V) (simple : Observable.Simple g) : Observable.SparseOverlap R
+Observable.wire_memory_lower {E V X : Type} [DecidableEq E] [DecidableEq V] {R : X → X → Prop} [Fintype X]
+  [DecidableRel R] [DecidableEq X] {M : X → Type} [(x : X) → NormedAddCommGroup (M x)]
+  [(x : X) → InnerProductSpace ℂ (M x)] [∀ (x : X), FiniteDimensional ℂ (M x)] (g : Observable.Wiring R E V)
+  (simple : Observable.Simple g) (F : Observable.Forward R M) {p : X → X → ℝ} (law : Observable.FixedChances F p)
+  (root : X) (initial : 1 ≤ Module.finrank ℂ (M root)) {m : ℕ} (capacity : ∀ (x : X), Module.finrank ℂ (M x) ≤ m)
+  (n : ℕ) (y : X) : Observable.paths R root n y ≤ m

@@ -2,6 +2,13 @@
 /README.md text eol=lf
 
 # 版本目录使用原始字节，以便在不同平台核对 SHA256SUMS.txt。
+可达性如何限制相干性的可观测性_ver*/** -text whitespace=cr-at-eol
+# 保留已校验的脚本及类型导出末尾的空行。
+可达性如何限制相干性的可观测性_ver1.0/02-正文/图/制图.py whitespace=cr-at-eol,-blank-at-eof
+可达性如何限制相干性的可观测性_ver1.0/02-正文/排版/reader.css whitespace=cr-at-eol,-blank-at-eof
+可达性如何限制相干性的可观测性_ver1.0/02-正文/排版/*.cjs whitespace=cr-at-eol,-blank-at-eof
+可达性如何限制相干性的可观测性_ver1.0/03-证明/*.py whitespace=cr-at-eol,-blank-at-eof
+可达性如何限制相干性的可观测性_ver1.0/03-证明/记录/Lean/Results.types.txt whitespace=cr-at-eol,-blank-at-eof
 可达比例与判别率的误差_ver*/** -text
 可达比例与判别率的误差_ver*/记录/*.txt whitespace=cr-at-eol
 可达比例与判别率的误差_ver*/证明与检验/** whitespace=cr-at-eol

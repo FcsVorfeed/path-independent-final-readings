@@ -1,0 +1,2 @@
+Wrong3.lean:22:105: error: unsolved goals
+⊢ False

@@ -1,0 +1,1340 @@
+theorem Observable.Access.tail :
+  forall {ps : List Real} {p : Real}, Observable.Access.legal (List.cons p ps) → Observable.Access.legal ps :=
+  _
+
+theorem Observable.Access.same (l : List Bool) : List.Forall₂ (fun (a b : Bool) => LE.le a b) l l := _
+
+theorem Observable.Access.restrict :
+  forall {f : List Bool → Real},
+  Observable.Access.rising f → (forall (b : Bool),
+  Observable.Access.rising (fun (l : List Bool) => f (List.cons b l))) :=
+  _
+
+theorem Observable.Access.compare :
+  forall {ps : List Real},
+  Observable.Access.legal ps → (forall {f g : List Bool → Real},
+  (forall (l : List Bool), LE.le (f l) (g l)) → LE.le (Observable.Access.mean ps f)
+    (Observable.Access.mean ps g)) :=
+  _
+
+theorem Observable.Access.monotone_first :
+  forall {ps : List Real},
+  Observable.Access.legal ps → (forall {f : List Bool → Real},
+  Observable.Access.rising f → LE.le
+    (Observable.Access.mean ps (fun (l : List Bool) => f (List.cons Bool.false l)))
+    (Observable.Access.mean ps (fun (l : List Bool) => f (List.cons Bool.true l)))) :=
+  _
+
+theorem Observable.Access.harris :
+  forall {ps : List Real},
+  Observable.Access.legal ps → (forall {f g : List Bool → Real},
+  Observable.Access.rising f → Observable.Access.rising g → LE.le
+    (HMul.hMul (Observable.Access.mean ps f) (Observable.Access.mean ps g))
+    (Observable.Access.mean ps (fun (l : List Bool) => HMul.hMul (f l) (g l)))) :=
+  _
+
+theorem Observable.Access.opposite :
+  forall {x y a b : Real},
+  And (LE.le (OfNat.ofNat 0) a) (LE.le a (OfNat.ofNat 1)) → And (LE.le (OfNat.ofNat 0) b)
+      (LE.le b (OfNat.ofNat 1)) →
+  LE.le x (HMul.hMul a (HSub.hSub (OfNat.ofNat 1) b)) → LE.le y
+      (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) a)) →
+  And (LE.le (HAdd.hAdd (Real.sqrt x) (Real.sqrt y)) (OfNat.ofNat 1))
+    (LE.le (Min.min x y) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))) :=
+  _
+
+theorem Observable.Access.both_directions :
+  forall {ps : List Real},
+  Observable.Access.legal ps → (forall {f g : List Bool → Real},
+  Observable.Access.rising f → Observable.Access.rising g → And
+      (LE.le (OfNat.ofNat 0) (Observable.Access.mean ps f))
+      (LE.le (Observable.Access.mean ps f) (OfNat.ofNat 1)) →
+  And (LE.le (OfNat.ofNat 0) (Observable.Access.mean ps g))
+      (LE.le (Observable.Access.mean ps g) (OfNat.ofNat 1)) →
+  (forall {x y : Real},
+  LE.le x
+      (HSub.hSub (Observable.Access.mean ps f)
+        (Observable.Access.mean ps (fun (l : List Bool) => HMul.hMul (f l) (g l)))) →
+  LE.le y
+      (HSub.hSub (Observable.Access.mean ps g)
+        (Observable.Access.mean ps (fun (l : List Bool) => HMul.hMul (f l) (g l)))) →
+  And (LE.le (HAdd.hAdd (Real.sqrt x) (Real.sqrt y)) (OfNat.ofNat 1))
+    (LE.le (Min.min x y) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))) :=
+  _
+
+theorem Observable.total_inner :
+  forall {X : Type 0} [inst._@.Budget.1506508976._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0} [inst._@.Budget.1506508976._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Budget.1506508976._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    (F : Observable.Forward R M),
+  Observable.Preserves F → (forall (u : (forall (i : X), M i)) (v : (forall (x : X), M x)),
+  (forall (x : X), Not (Exists (fun (y : X) => R x y)) → Eq (u x) (OfNat.ofNat 0)) → Eq
+    (Finset.sum Finset.univ
+      (fun (y : X) =>
+      Inner.inner Complex
+        (Finset.sum Finset.univ (fun (x : X) => DFunLike.coe (Observable.Forward.B F x y) (u x)))
+        (Finset.sum Finset.univ (fun (z : X) => DFunLike.coe (Observable.Forward.B F z y) (v z)))))
+    (Finset.sum Finset.univ (fun (x : X) => Inner.inner Complex (u x) (v x)))) :=
+  _
+
+theorem Observable.root_count :
+  forall {X : Type 0} [inst._@.Budget.1380805255._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.1380805255._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.1380805255._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X},
+  Observable.Graded R g root L → Eq (Observable.count R root g root) (OfNat.ofNat 1) :=
+  _
+
+theorem Observable.counts_room :
+  forall {X : Type 0} [inst._@.Budget.3281021441._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.3281021441._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.3281021441._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X},
+  Observable.Graded R g root L → Observable.Room R (Observable.count R root g) :=
+  _
+
+theorem Observable.counts_extend :
+  forall {X : Type 0} [inst._@.Budget.3904850464._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.3904850464._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.3904850464._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X},
+  Observable.Graded R g root L → (forall {x y : X},
+  R x y → LE.le (Observable.count R root g x) (Observable.count R root g y)) :=
+  _
+
+theorem Observable.bound_sinks :
+  forall {X : Type 0} [inst._@.Budget.1736483041._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.1736483041._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.1736483041._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X},
+  Observable.Graded R g root L → (forall {m : Nat},
+  (forall (y : X), Not (Exists (fun (y : X) => R y y)) → LE.le (Observable.count R root g y) m) →
+  (forall (x : X),
+  LE.le (Observable.count R root g x) m)) :=
+  _
+
+theorem Observable.exact_memory :
+  forall {X : Type 0} [inst._@.Budget.3552239744._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.3552239744._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.3552239744._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X},
+  Observable.Graded R g root L → Observable.SparseOverlap R → (forall {p : X → X → Real},
+  Observable.Stochastic R p → (forall (m : Nat),
+  Iff (Observable.Budget R root p m)
+    (forall (y : X), Not (Exists (fun (z : X) => R y z)) → LE.le (Observable.count R root g y) m))) :=
+  _
+
+theorem Observable.wire_exact :
+  forall {X : Type 0} [inst._@.Budget.3369725154._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    [inst._@.Budget.3369725154._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Budget.3369725154._hygCtx._hyg.38 : DecidableEq X] {g : X → Nat} {L : Nat} {root : X}
+    {E V : Type 0} [inst._@.Budget.3369725154._hygCtx._hyg.52 : DecidableEq E]
+    [inst._@.Budget.3369725154._hygCtx._hyg.55 : DecidableEq V] (G : Observable.Wiring R E V),
+  Observable.Simple G → Observable.Graded R g root L → (forall {p : X → X → Real},
+  Observable.Stochastic R p → (forall (m : Nat),
+  Iff (Observable.Budget R root p m)
+    (forall (y : X), Not (Exists (fun (z : X) => R y z)) → LE.le (Observable.count R root g y) m))) :=
+  _
+
+theorem Observable.Certificate.arithmetic (x y s : Nat)
+  (hx : LE.le x (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 49)))
+  (hy : LE.le y (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 49)))
+  (bit : Or (Eq s (OfNat.ofNat 0)) (Eq s (OfNat.ofNat 1))) :
+  let num : Nat :=
+    HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul y (OfNat.ofNat 6561))
+        (HMul.hMul (OfNat.ofNat 14641) (HSub.hSub (OfNat.ofNat 600000000000000) (HMul.hMul s x))))
+      (OfNat.ofNat 159999);
+  let value : Nat :=
+    HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 160000) (HMul.hMul (OfNat.ofNat 14641) s)) x)
+      (HMul.hMul (OfNat.ofNat 6561) y);
+  And (LE.le (HMul.hMul s x) (OfNat.ofNat 600000000000000))
+    (And (LT.lt num (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 64)))
+      (And
+        (LT.lt (HAdd.hAdd x (HDiv.hDiv num (OfNat.ofNat 160000))) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 64)))
+        (And
+          (LE.le (HMul.hMul (OfNat.ofNat 14641) (HDiv.hDiv (OfNat.ofNat 600000000000000) (OfNat.ofNat 160000)))
+            (HAdd.hAdd x (HDiv.hDiv num (OfNat.ofNat 160000))))
+          (And (LE.le value (HMul.hMul (OfNat.ofNat 160000) (Observable.Certificate.rounded x y s)))
+            (LT.lt (HMul.hMul (OfNat.ofNat 160000) (Observable.Certificate.rounded x y s))
+              (HAdd.hAdd value (OfNat.ofNat 160000))))))) :=
+  _
+
+theorem Observable.Certificate.cost (d k : Nat) (le : LE.le d k) :
+  And
+    (LE.le
+      (HSub.hSub (Observable.Certificate.mark d)
+        (HSub.hSub (HPow.hPow (OfNat.ofNat 2) k) (HPow.hPow (OfNat.ofNat 2) d)))
+      (Observable.Certificate.mark k))
+    (LE.le (Observable.Certificate.P k)
+      (HAdd.hAdd (Observable.Certificate.P d)
+        (HDiv.hDiv (HSub.hSub (HPow.hPow (OfNat.ofNat 2) k) (HPow.hPow (OfNat.ofNat 2) d)) (OfNat.ofNat 4)))) :=
+  _
+
+theorem Observable.Certificate.union (d k major : Nat) (le : LE.le d k) :
+  LE.le
+    (HSub.hSub
+      (HSub.hSub (Observable.Certificate.mark d)
+        (HSub.hSub (HPow.hPow (OfNat.ofNat 2) k) (HPow.hPow (OfNat.ofNat 2) d)))
+      (Observable.Certificate.bad major)) (Observable.Certificate.good k major) :=
+  _
+
+theorem Observable.Certificate.nested :
+  forall {I : Type 0} [inst._@.Certificate.3296506865._hygCtx._hyg.3 : Fintype I] (w : I → Real),
+  (forall (i : I), LE.le (OfNat.ofNat 0) (w i)) → (forall (d k major : I → Nat),
+  (forall (i : I), LE.le (d i) (k i)) → GE.ge
+      (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (HPow.hPow (OfNat.ofNat 2) (d i))))
+      (HDiv.hDiv (OfNat.ofNat 10090686881028) (OfNat.ofNat 10000000000000)) →
+  GE.ge (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (Observable.Certificate.mark (d i))))
+      (HDiv.hDiv (OfNat.ofNat 9999390532278) (OfNat.ofNat 10000000000000)) →
+  LE.le (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (HPow.hPow (OfNat.ofNat 2) (k i))))
+      (HDiv.hDiv (OfNat.ofNat 284809388020818) (OfNat.ofNat 281474976710656)) →
+  LE.le (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (Observable.Certificate.bad (major i))))
+      (HDiv.hDiv (OfNat.ofNat 9731850855) (OfNat.ofNat 10000000000000)) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 996188347572) (OfNat.ofNat 1000000000000))
+    (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (Observable.Certificate.good (k i) (major i))))) :=
+  _
+
+theorem Observable.Certificate.mean_upper :
+  forall {I : Type 0} [inst._@.Certificate.1778439062._hygCtx._hyg.3 : Fintype I] (w : I → Real),
+  (forall (i : I), LE.le (OfNat.ofNat 0) (w i)) → (forall (d k : I → Nat),
+  (forall (i : I), LE.le (d i) (k i)) → GE.ge
+      (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (HPow.hPow (OfNat.ofNat 2) (d i))))
+      (HDiv.hDiv (OfNat.ofNat 10090686881028) (OfNat.ofNat 10000000000000)) →
+  LE.le (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (HPow.hPow (OfNat.ofNat 2) (k i))))
+      (HDiv.hDiv (OfNat.ofNat 284809388020818) (OfNat.ofNat 281474976710656)) →
+  LE.le (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (Observable.Certificate.P (d i))))
+      (HDiv.hDiv (OfNat.ofNat 5000197590506) (OfNat.ofNat 10000000000000)) →
+  LT.lt (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (w i) (Observable.Certificate.P (k i))))
+    (HDiv.hDiv (OfNat.ofNat 500714139193) (OfNat.ofNat 1000000000000))) :=
+  _
+
+theorem Observable.Certificate.high_score (major : Nat) (ok : LE.le (OfNat.ofNat 16) major) :
+  LE.le (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 131072)))
+    (Observable.Certificate.P major) :=
+  _
+
+theorem Observable.Common.joint_tests :
+  forall {A B C : Type 0} [inst._@.Common.2294015836._hygCtx._hyg.5 : NormedAddCommGroup A]
+    [inst._@.Common.2294015836._hygCtx._hyg.8 : InnerProductSpace Complex A]
+    [inst._@.Common.2294015836._hygCtx._hyg.14 : NormedAddCommGroup B]
+    [inst._@.Common.2294015836._hygCtx._hyg.17 : InnerProductSpace Complex B]
+    [inst._@.Common.2294015836._hygCtx._hyg.23 : NormedAddCommGroup C]
+    [inst._@.Common.2294015836._hygCtx._hyg.26 : InnerProductSpace Complex C]
+    [inst._@.Common.2294015836._hygCtx._hyg.32 : FiniteDimensional Complex A]
+    [inst._@.Common.2294015836._hygCtx._hyg.38 : FiniteDimensional Complex C]
+    (X : LinearMap (RingHom.id Complex) B A) (Xs : LinearMap (RingHom.id Complex) A B)
+    (Ys : LinearMap (RingHom.id Complex) A C),
+  Observable.Common.adjointPair X Xs → (forall (c : Real),
+  LE.le (OfNat.ofNat 1) c → Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (t : Nat) =>
+      Exists
+        (fun (a : Fin n → A) =>
+        Exists
+          (fun (b : Fin t → B) =>
+          And (Orthonormal Complex a)
+            (And (Orthonormal Complex b)
+              (And (LE.le t n)
+                (LE.le
+                  (HMul.hMul (Nat.cast (HSub.hSub (Module.finrank Complex A) (Module.finrank Complex C)))
+                    (HSub.hSub c (OfNat.ofNat 1)))
+                  (HAdd.hAdd (Observable.Common.oldGain X b) (Observable.Common.fullGain Xs Ys c a)))))))))) :=
+  _
+
+theorem Observable.Common.weighted :
+  forall {A B C : Type 0} [inst._@.Common.2692856416._hygCtx._hyg.5 : NormedAddCommGroup A]
+    [inst._@.Common.2692856416._hygCtx._hyg.8 : InnerProductSpace Complex A]
+    [inst._@.Common.2692856416._hygCtx._hyg.14 : NormedAddCommGroup B]
+    [inst._@.Common.2692856416._hygCtx._hyg.17 : InnerProductSpace Complex B]
+    [inst._@.Common.2692856416._hygCtx._hyg.23 : NormedAddCommGroup C]
+    [inst._@.Common.2692856416._hygCtx._hyg.26 : InnerProductSpace Complex C]
+    [inst._@.Common.2692856416._hygCtx._hyg.32 : FiniteDimensional Complex A]
+    [inst._@.Common.2692856416._hygCtx._hyg.38 : FiniteDimensional Complex C]
+    (X : LinearMap (RingHom.id Complex) B A) (Xs : LinearMap (RingHom.id Complex) A B)
+    (Ys : LinearMap (RingHom.id Complex) A C),
+  Observable.Common.adjointPair X Xs → (forall (k : Nat),
+  LT.lt (OfNat.ofNat 0) k → Eq (Module.finrank Complex A) (HMul.hMul (OfNat.ofNat 3) k) → Eq
+      (Module.finrank Complex B) (HMul.hMul (OfNat.ofNat 2) k) →
+  Eq (Module.finrank Complex C) (HMul.hMul (OfNat.ofNat 2) k) → Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (t : Nat) =>
+      Exists
+        (fun (a : Fin n → A) =>
+        Exists
+          (fun (b : Fin t → B) =>
+          And (Orthonormal Complex a)
+            (And (Orthonormal Complex b)
+              (LE.le (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36))
+                (HAdd.hAdd (HDiv.hDiv (Observable.Common.oldRate X b) (OfNat.ofNat 3))
+                  (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) (Observable.Common.newRate Xs Ys a))
+                    (OfNat.ofNat 3)))))))))) :=
+  _
+
+theorem Observable.Common.worst_of_two :
+  forall {p q : Real},
+  LE.le (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36))
+      (HAdd.hAdd (HDiv.hDiv p (OfNat.ofNat 3)) (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) q) (OfNat.ofNat 3))) →
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)) (Max.max p q))
+    (Iff (Eq (Max.max p q) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)))
+      (And (Eq p (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)))
+        (Eq q (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36))))) :=
+  _
+
+theorem Observable.Common.unavoidable :
+  forall {A B C : Type 0} [inst._@.Common.4263306485._hygCtx._hyg.5 : NormedAddCommGroup A]
+    [inst._@.Common.4263306485._hygCtx._hyg.8 : InnerProductSpace Complex A]
+    [inst._@.Common.4263306485._hygCtx._hyg.14 : NormedAddCommGroup B]
+    [inst._@.Common.4263306485._hygCtx._hyg.17 : InnerProductSpace Complex B]
+    [inst._@.Common.4263306485._hygCtx._hyg.23 : NormedAddCommGroup C]
+    [inst._@.Common.4263306485._hygCtx._hyg.26 : InnerProductSpace Complex C]
+    [inst._@.Common.4263306485._hygCtx._hyg.32 : FiniteDimensional Complex A]
+    [inst._@.Common.4263306485._hygCtx._hyg.38 : FiniteDimensional Complex C]
+    (X : LinearMap (RingHom.id Complex) B A) (Xs : LinearMap (RingHom.id Complex) A B)
+    (Ys : LinearMap (RingHom.id Complex) A C),
+  Observable.Common.adjointPair X Xs → (forall (k : Nat),
+  LT.lt (OfNat.ofNat 0) k → Eq (Module.finrank Complex A) (HMul.hMul (OfNat.ofNat 3) k) → Eq
+      (Module.finrank Complex B) (HMul.hMul (OfNat.ofNat 2) k) →
+  Eq (Module.finrank Complex C) (HMul.hMul (OfNat.ofNat 2) k) → (forall {p q : Real},
+  (forall (n : Nat) (b : Fin n → B), Orthonormal Complex b → LE.le (Observable.Common.oldRate X b) p) →
+  (forall (n : Nat) (a : Fin n → A),
+    Orthonormal Complex a → LE.le (Observable.Common.newRate Xs Ys a) q) →
+  And
+    (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 12))
+      (HAdd.hAdd (HSub.hSub p (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+        (HMul.hMul (OfNat.ofNat 2) (HSub.hSub q (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))))
+    (And (LE.le (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)) (Max.max p q))
+      (Iff (Eq (Max.max p q) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)))
+        (And (Eq p (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)))
+          (Eq q (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 36)))))))) :=
+  _
+
+theorem Observable.branch_unique :
+  forall {X : Type 0} [inst._@.Converse.3213906533._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Converse.3213906533._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.3213906533._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {root : X} {u0 : M root} {x : X} {r : List X} {u v : M x},
+  Observable.Branch F u0 x r u → Observable.Branch F u0 x r v → Eq u v :=
+  _
+
+theorem Observable.branch_clock :
+  forall {X : Type 0} [inst._@.Converse.543517289._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0} [inst._@.Converse.543517289._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.543517289._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {root : X} {u0 : M root} {g : X → Nat} {L : Nat},
+  Observable.Graded R g root L → (forall {x : X} {r : List X} {u : M x},
+  Observable.Branch F u0 x r u → Eq (List.length r) (g x)) :=
+  _
+
+theorem Observable.prefix_backwards :
+  forall {X : Type 0} [inst._@.Converse.3720549320._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Converse.3720549320._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.3720549320._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {root : X} {u0 : M root} {g : X → Nat} {L : Nat},
+  Observable.Graded R g root L → Observable.Preserves F → Observable.TerminalOrth F u0 → (forall (k : Nat)
+    (x : X),
+  LE.le L (HAdd.hAdd (g x) k) → (forall {r s : List X} {u v : M x},
+  Observable.Branch F u0 x r u → Observable.Branch F u0 x s v → Ne r s → Eq (Inner.inner Complex u v)
+    (OfNat.ofNat 0))) :=
+  _
+
+theorem Observable.prefix_inner :
+  forall {X : Type 0} [inst._@.Converse.748507541._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0} [inst._@.Converse.748507541._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.748507541._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {root : X} {u0 : M root} {g : X → Nat} {L : Nat},
+  Observable.Graded R g root L → Observable.Preserves F → Observable.TerminalOrth F u0 → Observable.Tested
+      F u0 p →
+  (forall {x y : X},
+  R x y → (forall {u v : M x},
+  Membership.mem (Observable.PrefixSet F u0 x) u → Membership.mem (Observable.PrefixSet F u0 x) v → Eq
+    (Inner.inner Complex (DFunLike.coe (Observable.Forward.B F x y) u)
+      (DFunLike.coe (Observable.Forward.B F x y) v))
+    (HMul.hMul (Complex.ofReal (p x y)) (Inner.inner Complex u v)))) :=
+  _
+
+theorem Observable.recover_chances :
+  forall {X : Type 0} [inst._@.Converse.2838550625._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Converse.2838550625._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.2838550625._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {root : X} {u0 : M root} {g : X → Nat} {L : Nat},
+  Observable.Graded R g root L → Observable.Preserves F → Observable.TerminalOrth F u0 → Observable.Tested
+      F u0 p →
+  Observable.Saturated F u0 → Observable.FixedChances F p :=
+  _
+
+theorem Observable.strong_iff :
+  forall {X : Type 0} [inst._@.Converse.435785499._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0} [inst._@.Converse.435785499._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Converse.435785499._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {root : X} {u0 : M root} {g : X → Nat} {L : Nat},
+  Observable.Graded R g root L → Observable.SparseOverlap R → Observable.Preserves F →
+  Observable.Saturated F u0 → Iff (Observable.FixedChances F p)
+    (And (Observable.Tested F u0 p) (Observable.TerminalOrth F u0)) :=
+  _
+
+theorem Observable.Cost.few :
+  forall {J E : Type 0} [inst._@.GateBounds.150328832._hygCtx._hyg.4 : Fintype J]
+    [inst._@.GateBounds.150328832._hygCtx._hyg.7 : NormedAddCommGroup E]
+    [inst._@.GateBounds.150328832._hygCtx._hyg.10 : InnerProductSpace Complex E] (x : J → E) (c : J → Nat),
+  Orthonormal Complex x → (forall (k : Nat) (W : Submodule Complex E)
+    [inst._@.GateBounds.150328832._hygCtx._hyg.37 :
+      FiniteDimensional Complex (Subtype (fun (x : E) => Membership.mem W x))],
+  (forall (i : J), LE.le (c i) k → Membership.mem W (x i)) → LE.le
+    (Finset.card (Finset.filter (fun (i : J) => LE.le (c i) k) Finset.univ))
+    (Module.finrank Complex (Subtype (fun (x : E) => Membership.mem W x)))) :=
+  _
+
+theorem Observable.Cost.budget :
+  forall {J E : Type 0} [inst._@.GateBounds.3142992405._hygCtx._hyg.4 : Fintype J]
+    [inst._@.GateBounds.3142992405._hygCtx._hyg.7 : NormedAddCommGroup E]
+    [inst._@.GateBounds.3142992405._hygCtx._hyg.10 : InnerProductSpace Complex E] (r : Nat) (x : J → E)
+    (c : J → Nat),
+  Orthonormal Complex x → (forall (W : Nat → Submodule Complex E)
+    [inst._@.GateBounds.3142992405._hygCtx._hyg.41 :
+      (forall (k : Nat), FiniteDimensional Complex (Subtype (fun (x : E) => Membership.mem (W k) x)))],
+  (forall (k : Nat), LT.lt k r → (forall (i : J), LE.le (c i) k → Membership.mem (W k) (x i))) →
+  (forall (k : Nat),
+    LT.lt k r → LE.le (Module.finrank Complex (Subtype (fun (x : E) => Membership.mem (W k) x)))
+      (Observable.Cost.layer r k)) →
+  LE.le (Observable.Cost.price r (Fintype.card J)) (Finset.sum Finset.univ (fun (a : J) => c a))) :=
+  _
+
+theorem Observable.Cost.fourteen :
+  Eq (Observable.Cost.price (OfNat.ofNat 14) (OfNat.ofNat 28)) (OfNat.ofNat 40) :=
+  _
+
+theorem Observable.Cost.equal_width :
+  forall {E : Type 0} [inst._@.GateBounds.853931114._hygCtx._hyg.7 : NormedAddCommGroup E]
+    [inst._@.GateBounds.853931114._hygCtx._hyg.10 : InnerProductSpace Complex E]
+    (x : Fin (OfNat.ofNat 28) → E) (c : Fin (OfNat.ofNat 28) → Nat),
+  Orthonormal Complex x → (forall (W : Nat → Submodule Complex E)
+    [inst._@.GateBounds.853931114._hygCtx._hyg.40 :
+      (forall (k : Nat), FiniteDimensional Complex (Subtype (fun (x : E) => Membership.mem (W k) x)))],
+  (forall (k : Nat),
+    LT.lt k (OfNat.ofNat 14) → (forall (i : Fin (OfNat.ofNat 28)),
+    LE.le (c i) k → Membership.mem (W k) (x i))) →
+  (forall (k : Nat),
+    LT.lt k (OfNat.ofNat 14) → LE.le
+      (Module.finrank Complex (Subtype (fun (x : E) => Membership.mem (W k) x)))
+      (Observable.Cost.layer (OfNat.ofNat 14) k)) →
+  LE.le (OfNat.ofNat 40) (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 28)) => c i))) :=
+  _
+
+theorem Observable.same_parent :
+  forall {X : Type 0} [inst._@.Histories.1167954551._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Histories.1167954551._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Histories.1167954551._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {x y : X},
+  Observable.FixedChances F p → R x y → (forall {u v : M x},
+  Eq (Inner.inner Complex u v) (OfNat.ofNat 0) → Eq
+    (Inner.inner Complex (DFunLike.coe (Observable.Forward.B F x y) u)
+      (DFunLike.coe (Observable.Forward.B F x y) v)) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.branch_nonzero :
+  forall {X : Type 0} [inst._@.Histories.3258219199._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Histories.3258219199._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Histories.3258219199._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {root : X} {u0 : M root},
+  Observable.NoKernel F → Ne u0 (OfNat.ofNat 0) → (forall {x : X} {r : List X} {u : M x},
+  Observable.Branch F u0 x r u → Ne u (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.distinct_histories :
+  forall {X : Type 0} [inst._@.Histories.2694301539._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Histories.2694301539._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Histories.2694301539._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {root : X} {u0 : M root},
+  Observable.SparseOverlap R → Observable.FixedChances F p → (forall {x : X} {r : List X} {u : M x},
+  Observable.Branch F u0 x r u → (forall {s : List X} {v : M x},
+  Observable.Branch F u0 x s v → Eq (List.length r) (List.length s) → Ne r s → Eq
+    (Inner.inner Complex u v) (OfNat.ofNat 0))) :=
+  _
+
+theorem Observable.branch_zero_gap :
+  forall {X : Type 0} [inst._@.Histories.3619795056._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Histories.3619795056._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Histories.3619795056._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real} {root : X} {u0 : M root},
+  Observable.SparseOverlap R → Observable.FixedChances F p → (forall {I : Type 0}
+    [inst._@.Histories.3619795056._hygCtx._hyg.54 : Fintype I] {x : X} {r : I → List X} {v : I → M x},
+  (forall (i : I), Observable.Branch F u0 x (r i) (v i)) → (forall (i j : I),
+    Eq (List.length (r i)) (List.length (r j))) →
+  Function.Injective r → Eq (Observable.energy v) (Observable.collision v)) :=
+  _
+
+theorem Observable.diag_fourth :
+  forall {H : Type 0} [inst._@.HistoryTest.1183909173._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.1183909173._hygCtx._hyg.14 : InnerProductSpace Complex H] (u : H),
+  Eq (HPow.hPow (Norm.norm (Inner.inner Complex u u)) (OfNat.ofNat 2))
+    (HPow.hPow (Norm.norm u) (OfNat.ofNat 4)) :=
+  _
+
+theorem Observable.gap :
+  forall {I H : Type 0} [inst._@.HistoryTest.3165353028._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.3165353028._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.3165353028._hygCtx._hyg.14 : InnerProductSpace Complex H] (v : I → H)
+    [inst._@.HistoryTest.3165353028._hygCtx._hyg.23 : DecidableEq I],
+  Eq (Observable.energy v)
+    (HAdd.hAdd (Observable.collision v)
+      (Finset.sum Finset.univ
+        (fun (i : I) =>
+        Finset.sum (Finset.erase Finset.univ i)
+          (fun (j : I) => HPow.hPow (Norm.norm (Inner.inner Complex (v i) (v j))) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Observable.collision_le :
+  forall {I H : Type 0} [inst._@.HistoryTest.4277018109._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.4277018109._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.4277018109._hygCtx._hyg.14 : InnerProductSpace Complex H] (v : I → H),
+  LE.le (Observable.collision v) (Observable.energy v) :=
+  _
+
+theorem Observable.zero_gap_iff :
+  forall {I H : Type 0} [inst._@.HistoryTest.3216065855._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.3216065855._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.3216065855._hygCtx._hyg.14 : InnerProductSpace Complex H] (v : I → H),
+  Iff (Eq (Observable.energy v) (Observable.collision v))
+    (Pairwise (fun (i j : I) => Eq (Inner.inner Complex (v i) (v j)) (OfNat.ofNat 0))) :=
+  _
+
+theorem Observable.transform_norm :
+  forall {I A : Type 0} [inst._@.HistoryTest.2501601055._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.2501601055._hygCtx._hyg.8 : Fintype A]
+    [inst._@.HistoryTest.2501601055._hygCtx._hyg.20 : DecidableEq I] {z : A → I → Complex},
+  Observable.Balanced z → (forall (u : I → Complex),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (a : A) =>
+      HPow.hPow (Norm.norm (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (z a i) (u i)))) (OfNat.ofNat 2)))
+    (HMul.hMul (Nat.cast (Fintype.card A))
+      (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (Norm.norm (u i)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Observable.probe_sum :
+  forall {I A H : Type 0} [inst._@.HistoryTest.3357106753._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.3357106753._hygCtx._hyg.8 : Fintype A]
+    [inst._@.HistoryTest.3357106753._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.3357106753._hygCtx._hyg.14 : InnerProductSpace Complex H]
+    [inst._@.HistoryTest.3357106753._hygCtx._hyg.20 : DecidableEq I] {z : A → I → Complex},
+  Observable.Balanced z → (forall (v : I → H) (w : H),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (a : A) => HPow.hPow (Norm.norm (Inner.inner Complex w (Observable.marked z v a))) (OfNat.ofNat 2)))
+    (HMul.hMul (Nat.cast (Fintype.card A))
+      (Finset.sum Finset.univ
+        (fun (i : I) => HPow.hPow (Norm.norm (Inner.inner Complex w (v i))) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Observable.two_probe :
+  forall {I A H : Type 0} [inst._@.HistoryTest.2353536132._hygCtx._hyg.5 : Fintype I]
+    [inst._@.HistoryTest.2353536132._hygCtx._hyg.8 : Fintype A]
+    [inst._@.HistoryTest.2353536132._hygCtx._hyg.11 : NormedAddCommGroup H]
+    [inst._@.HistoryTest.2353536132._hygCtx._hyg.14 : InnerProductSpace Complex H]
+    [inst._@.HistoryTest.2353536132._hygCtx._hyg.20 : DecidableEq I] {z : A → I → Complex},
+  Observable.Balanced z → (forall (v : I → H),
+  Eq (Observable.energy (Observable.marked z v))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card A)) (OfNat.ofNat 2)) (Observable.energy v))) :=
+  _
+
+theorem Observable.chances_noKernel :
+  forall {X : Type 0} [inst._@.Incoming.456823838._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0} [inst._@.Incoming.456823838._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.456823838._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    {F : Observable.Forward R M} {p : X → X → Real},
+  Observable.FixedChances F p → Observable.NoKernel F :=
+  _
+
+theorem Observable.one_output_orthogonal :
+  forall {X : Type 0} [inst._@.Incoming.3569904017._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Incoming.3569904017._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.3569904017._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    (F : Observable.Forward R M) {x z y : X},
+  Ne x z → (forall (w : X), R x w → R z w → Eq w y) → (forall (u : M x) (v : M z),
+  Eq
+    (Inner.inner Complex (DFunLike.coe (Observable.Forward.B F x y) u)
+      (DFunLike.coe (Observable.Forward.B F z y) v)) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.incoming_injective :
+  forall {X : Type 0} [inst._@.Incoming.2014513960._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Incoming.2014513960._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.2014513960._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    [inst._@.Incoming.2014513960._hygCtx._hyg.35 : DecidableRel R] (F : Observable.Forward R M),
+  Observable.SparseOverlap R → Observable.NoKernel F → (forall (y : X),
+  Function.Injective (DFunLike.coe (Observable.collect F y))) :=
+  _
+
+theorem Observable.incoming_bound :
+  forall {X : Type 0} [inst._@.Incoming.3229494581._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Incoming.3229494581._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.3229494581._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    [inst._@.Incoming.3229494581._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Incoming.3229494581._hygCtx._hyg.38 : (forall (x : X), FiniteDimensional Complex (M x))]
+    (F : Observable.Forward R M),
+  Observable.SparseOverlap R → Observable.NoKernel F → (forall (y : X),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (x : Subtype (fun (x : X) => R x y)) => Module.finrank Complex (M (Subtype.val x))))
+    (Module.finrank Complex (M y))) :=
+  _
+
+theorem Observable.history_lower :
+  forall {X : Type 0} [inst._@.Incoming.2085459662._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Incoming.2085459662._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.2085459662._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    [inst._@.Incoming.2085459662._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Incoming.2085459662._hygCtx._hyg.38 : (forall (x : X), FiniteDimensional Complex (M x))]
+    [inst._@.Incoming.2085459662._hygCtx._hyg.50 : DecidableEq X] (F : Observable.Forward R M),
+  Observable.SparseOverlap R → Observable.NoKernel F → (forall (root : X),
+  LE.le (OfNat.ofNat 1) (Module.finrank Complex (M root)) → (forall (n : Nat) (y : X),
+  LE.le (Observable.paths R root n y) (Module.finrank Complex (M y)))) :=
+  _
+
+theorem Observable.memory_lower :
+  forall {X : Type 0} [inst._@.Incoming.2536433917._hygCtx._hyg.3 : Fintype X] {R : X → X → Sort 0}
+    {M : X → Type 0}
+    [inst._@.Incoming.2536433917._hygCtx._hyg.14 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.Incoming.2536433917._hygCtx._hyg.23 : (forall (x : X), InnerProductSpace Complex (M x))]
+    [inst._@.Incoming.2536433917._hygCtx._hyg.35 : DecidableRel R]
+    [inst._@.Incoming.2536433917._hygCtx._hyg.38 : (forall (x : X), FiniteDimensional Complex (M x))]
+    [inst._@.Incoming.2536433917._hygCtx._hyg.50 : DecidableEq X] (F : Observable.Forward R M),
+  Observable.SparseOverlap R → (forall {p : X → X → Real},
+  Observable.FixedChances F p → (forall (root : X),
+  LE.le (OfNat.ofNat 1) (Module.finrank Complex (M root)) → (forall {m : Nat},
+  (forall (x : X), LE.le (Module.finrank Complex (M x)) m) → (forall (n : Nat) (y : X),
+  LE.le (Observable.paths R root n y) m)))) :=
+  _
+
+theorem Observable.Lamp.normalize :
+  And
+    (Eq (Observable.Lamp.outgoingUp Observable.Lamp.plus)
+      (Observable.Lamp.ByWeight.mk (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))
+        (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (OfNat.ofNat 0)))
+    (Eq (Observable.Lamp.outgoingDown Observable.Lamp.minus)
+      (Observable.Lamp.ByWeight.mk (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4)) (OfNat.ofNat 1))) :=
+  _
+
+theorem Observable.Lamp.one :
+  Eq (Observable.Lamp.after Observable.Lamp.plus Observable.Lamp.minus (OfNat.ofNat 1))
+    (Observable.Lamp.ByWeight.mk (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5)) (OfNat.ofNat 0)
+      (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Lamp.five :
+  Eq (Observable.Lamp.after Observable.Lamp.plus Observable.Lamp.minus (OfNat.ofNat 5))
+    (Observable.Lamp.ByWeight.mk (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)) (OfNat.ofNat 0)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)) (OfNat.ofNat 0)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16))) :=
+  _
+
+theorem Observable.Lamp.counts :
+  Eq (Observable.Lamp.after Observable.Lamp.allOne Observable.Lamp.allOne (OfNat.ofNat 5))
+    (Observable.Lamp.ByWeight.mk (OfNat.ofNat 0) (OfNat.ofNat 241) (OfNat.ofNat 0) (OfNat.ofNat 180)
+      (OfNat.ofNat 0) (OfNat.ofNat 120)) :=
+  _
+
+theorem Observable.Lamp.total :
+  And
+    (Eq
+      (HAdd.hAdd
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 5) (OfNat.ofNat 241)) (HMul.hMul (OfNat.ofNat 10) (OfNat.ofNat 180)))
+        (OfNat.ofNat 120)) (HPow.hPow (OfNat.ofNat 5) (OfNat.ofNat 5)))
+    (And (LT.lt (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 7)) (OfNat.ofNat 241))
+      (LE.le (OfNat.ofNat 241) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 8)))) :=
+  _
+
+theorem Observable.sign_one :
+  forall {I K : Type 0} [inst._@.Masks.1476211809._hygCtx._hyg.8 : Fintype K] (label : I → K → Bool)
+    (a : K → Bool) (i : I),
+  Eq (HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.signs label a i)) (Observable.signs label a i))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem Observable.sign_toggle :
+  forall {I K : Type 0} [inst._@.Masks.3627250557._hygCtx._hyg.8 : Fintype K]
+    [inst._@.Masks.3627250557._hygCtx._hyg.11 : DecidableEq K] (label : I → K → Bool) (a : K → Bool)
+    (k : K) (i : I),
+  Eq (Observable.signs label (Observable.toggle k a) i)
+    (HMul.hMul (ite (Eq (label i k) Bool.true) (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1))
+      (Observable.signs label a i)) :=
+  _
+
+theorem Observable.distinct_cancel :
+  forall {I K : Type 0} [inst._@.Masks.3196304165._hygCtx._hyg.8 : Fintype K]
+    [inst._@.Masks.3196304165._hygCtx._hyg.11 : DecidableEq K] {label : I → K → Bool},
+  Function.Injective label → (forall (i j : I),
+  Ne i j → Eq
+    (Finset.sum Finset.univ
+      (fun (a : K → Bool) =>
+      HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.signs label a i)) (Observable.signs label a j)))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.signs_balanced :
+  forall {I K : Type 0} [inst._@.Masks.2214404798._hygCtx._hyg.5 : DecidableEq I]
+    [inst._@.Masks.2214404798._hygCtx._hyg.8 : Fintype K]
+    [inst._@.Masks.2214404798._hygCtx._hyg.11 : DecidableEq K] {label : I → K → Bool},
+  Function.Injective label → Observable.Balanced (Observable.signs label) :=
+  _
+
+theorem Observable.sign_probe :
+  forall {I K H : Type 0} [inst._@.Masks.376573210._hygCtx._hyg.8 : Fintype K]
+    [inst._@.Masks.376573210._hygCtx._hyg.11 : DecidableEq K]
+    [inst._@.Masks.376573210._hygCtx._hyg.14 : Fintype I]
+    [inst._@.Masks.376573210._hygCtx._hyg.17 : NormedAddCommGroup H]
+    [inst._@.Masks.376573210._hygCtx._hyg.20 : InnerProductSpace Complex H] {label : I → K → Bool},
+  Function.Injective label → (forall (v : I → H),
+  Eq (Observable.energy (Observable.marked (Observable.signs label) v))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card (K → Bool))) (OfNat.ofNat 2)) (Observable.energy v))) :=
+  _
+
+theorem Observable.Net.first_unique :
+  forall {E V : Type 0} [inst._@.Nearest.270768173._hygCtx._hyg.10 : Fintype E] (g : Observable.Net E V)
+    {s : E → Bool} {v w : V},
+  Observable.Net.first g s v → Observable.Net.first g s w → Eq v w :=
+  _
+
+theorem Observable.Net.below_off :
+  forall {E V : Type 0} [inst._@.Nearest.3967218979._hygCtx._hyg.10 : Fintype E] (g : Observable.Net E V)
+    {s : E → Bool} {v w : V},
+  Observable.Net.first g s v → LT.lt (Observable.Net.height g w) (Observable.Net.height g v) → Not
+    (Observable.Net.lit g s w) :=
+  _
+
+theorem Observable.Net.change_charge :
+  forall {E V : Type 0} [inst._@.Nearest.2411188268._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.Nearest.2411188268._hygCtx._hyg.10 : Fintype E] (g : Observable.Net E V) (s : E → Bool) (w : V)
+    (e : E),
+  Eq (HAdd.hAdd (Observable.Net.charge g (Observable.toggle e s) w) (Observable.Net.mark g s w e))
+    (HAdd.hAdd (Observable.Net.charge g s w) (Observable.Net.mark g (Observable.toggle e s) w e)) :=
+  _
+
+theorem Observable.Net.hit_switch :
+  forall {E V : Type 0} [inst._@.Nearest.4027434564._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.Nearest.4027434564._hygCtx._hyg.10 : Fintype E] (g : Observable.Net E V) {s : E → Bool} {w : V}
+    {e : E},
+  Observable.Net.hit g e w → LT.lt (OfNat.ofNat 0) (Observable.Net.height g w) → Iff
+    (Observable.Net.lit g (Observable.toggle e s) w) (Not (Observable.Net.lit g s w)) :=
+  _
+
+theorem Observable.Net.miss_same :
+  forall {E V : Type 0} [inst._@.Nearest.1577858522._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.Nearest.1577858522._hygCtx._hyg.10 : Fintype E] (g : Observable.Net E V) {s : E → Bool} {w : V}
+    {e : E},
+  Not (Observable.Net.hit g e w) → Iff (Observable.Net.lit g (Observable.toggle e s) w)
+    (Observable.Net.lit g s w) :=
+  _
+
+theorem Observable.Net.falls :
+  forall {E V : Type 0} [inst._@.Nearest.2195078239._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.Nearest.2195078239._hygCtx._hyg.7 : DecidableEq V]
+    [inst._@.Nearest.2195078239._hygCtx._hyg.10 : Fintype E]
+    [inst._@.Nearest.2195078239._hygCtx._hyg.13 : Fintype V] (g : Observable.Net E V) {s t : E → Bool},
+  Observable.Net.move g s t → Eq (Observable.Net.potential g s)
+    (HAdd.hAdd (Observable.Net.potential g t) (OfNat.ofNat 1)) :=
+  _
+
+theorem Observable.Net.halt :
+  forall {E V : Type 0} [inst._@.Nearest.3379720074._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.Nearest.3379720074._hygCtx._hyg.10 : Fintype E]
+    [inst._@.Nearest.3379720074._hygCtx._hyg.13 : Fintype V] (g : Observable.Net E V) (s : E → Bool),
+  Iff (Not (Exists (fun (t : E → Bool) => Observable.Net.move g s t)))
+    (forall (v : V), Not (Observable.Net.lit g s v)) :=
+  _
+
+theorem Observable.Net.flip_injective :
+  forall {E : Type 0} [inst._@.NetworkBudget.716050154._hygCtx._hyg.4 : DecidableEq E] (s : E → Bool)
+    {a b : E},
+  Eq (Observable.toggle a s) (Observable.toggle b s) → Eq a b :=
+  _
+
+theorem Observable.Net.arrived :
+  forall {E V : Type 0} [inst._@.NetworkBudget.2216889975._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.2216889975._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V) {s : E → Bool}
+    {a : E},
+  Observable.Net.first g s (Observable.Net.src g a) → LT.lt (OfNat.ofNat 0)
+      (Observable.Net.height g (Observable.Net.dst g a)) →
+  Observable.Net.lit g (Observable.toggle a s) (Observable.Net.dst g a) :=
+  _
+
+theorem Observable.Net.different_targets :
+  forall {E V : Type 0} [inst._@.NetworkBudget.1036077151._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.1036077151._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V) {s z : E → Bool}
+    {a b : E},
+  Observable.Net.first g s (Observable.Net.src g a) → Observable.Net.first g z (Observable.Net.src g b) → Eq
+      (Observable.Net.src g a) (Observable.Net.src g b) →
+  LT.lt (OfNat.ofNat 0) (Observable.Net.height g (Observable.Net.dst g a)) → Eq (Observable.toggle a s)
+      (Observable.toggle b z) →
+  Eq (Observable.Net.dst g a) (Observable.Net.dst g b) :=
+  _
+
+theorem Observable.Net.two_common :
+  forall {E V : Type 0} [inst._@.NetworkBudget.801670157._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.801670157._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V),
+  Observable.Net.distinct g → Observable.SparseOverlap (Observable.Net.move g) :=
+  _
+
+theorem Observable.Net.complete :
+  forall {E V : Type 0} [inst._@.NetworkBudget.2554959330._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.2554959330._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V) (r : E → Bool)
+    (s : Observable.Net.Live g r) (e : E),
+  Observable.Net.first g (Subtype.val s) (Observable.Net.src g e) → ExistsUnique
+    (fun (y : Observable.Net.Live g r) =>
+    And (Observable.Net.arrow g r s y) (Eq (Subtype.val y) (Observable.toggle e (Subtype.val s)))) :=
+  _
+
+theorem Observable.Net.sparse_live :
+  forall {E V : Type 0} [inst._@.NetworkBudget.203444072._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.203444072._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V),
+  Observable.Net.distinct g → (forall (r : E → Bool),
+  Observable.SparseOverlap (Observable.Net.arrow g r)) :=
+  _
+
+theorem Observable.Net.sink_off :
+  forall {E V : Type 0} [inst._@.NetworkBudget.2869317952._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.2869317952._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V)
+    [inst._@.NetworkBudget.2869317952._hygCtx._hyg.13 : Fintype V] (r : E → Bool)
+    (s : Observable.Net.Live g r),
+  Iff (Not (Exists (fun (y : Observable.Net.Live g r) => Observable.Net.arrow g r s y)))
+    (forall (w : V), Not (Observable.Net.lit g (Subtype.val s) w)) :=
+  _
+
+theorem Observable.Net.all_graded :
+  forall {E V : Type 0} [inst._@.NetworkBudget.2544749610._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.2544749610._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V)
+    [inst._@.NetworkBudget.2544749610._hygCtx._hyg.13 : Fintype V]
+    [inst._@.NetworkBudget.2544749610._hygCtx._hyg.16 : DecidableEq V] (r : E → Bool),
+  Observable.Graded (Observable.Net.arrow g r) (Observable.Net.clock g r) (Observable.Net.initial g r)
+    (Observable.Net.potential g r) :=
+  _
+
+theorem Observable.Net.final_clock :
+  forall {E V : Type 0} [inst._@.NetworkBudget.182919909._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.182919909._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V)
+    [inst._@.NetworkBudget.182919909._hygCtx._hyg.13 : Fintype V] (r : E → Bool)
+    (y : Observable.Net.Live g r),
+  (forall (w : V), Not (Observable.Net.lit g (Subtype.val y) w)) → Eq (Observable.Net.clock g r y)
+    (Observable.Net.potential g r) :=
+  _
+
+theorem Observable.Net.nearest_exact :
+  forall {E V : Type 0} [inst._@.NetworkBudget.1886387865._hygCtx._hyg.4 : DecidableEq E]
+    [inst._@.NetworkBudget.1886387865._hygCtx._hyg.7 : Fintype E] (g : Observable.Net E V)
+    [inst._@.NetworkBudget.1886387865._hygCtx._hyg.13 : Fintype V]
+    [inst._@.NetworkBudget.1886387865._hygCtx._hyg.16 : DecidableEq V],
+  Observable.Net.distinct g → (forall (r : E → Bool)
+    {p : Observable.Net.Live g r → Observable.Net.Live g r → Real},
+  Observable.Stochastic (Observable.Net.arrow g r) p → (forall (m : Nat),
+  Iff (Observable.Budget (Observable.Net.arrow g r) (Observable.Net.initial g r) p m)
+    (forall (y : Observable.Net.Live g r),
+    (forall (v : V), Not (Observable.Net.lit g (Subtype.val y) v)) → LE.le
+      (Observable.paths (Observable.Net.arrow g r) (Observable.Net.initial g r) (Observable.Net.potential g r)
+        y) m))) :=
+  _
+
+theorem Observable.writeAt_inner :
+  forall {r t : Nat} (f : Fin r → Fin t),
+  Function.Injective f → (forall (u v : Observable.Bank r),
+  Eq (Inner.inner Complex (DFunLike.coe (Observable.writeAt f) u) (DFunLike.coe (Observable.writeAt f) v))
+    (Inner.inner Complex u v)) :=
+  _
+
+theorem Observable.writeAt_orthogonal :
+  forall {r s t : Nat} (f : Fin r → Fin t) (g : Fin s → Fin t),
+  (forall (i : Fin r) (j : Fin s), Ne (f i) (g j)) → (forall (u : Observable.Bank r) (v : Observable.Bank s),
+  Eq (Inner.inner Complex (DFunLike.coe (Observable.writeAt f) u) (DFunLike.coe (Observable.writeAt g) v))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.slot_injective :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.3888417069._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.3888417069._hygCtx._hyg.20 : DecidableRel R] {d : X → Nat} (room : Observable.Room R d)
+    {x y : X} (e : R x y),
+  Function.Injective (Observable.slot _ _) :=
+  _
+
+theorem Observable.slots_separate :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.4064563141._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.4064563141._hygCtx._hyg.20 : DecidableRel R] {d : X → Nat} (room : Observable.Room R d)
+    {x z y : X},
+  Ne x z → (forall (e : R x y) (g : R z y) (i : Fin (d x)) (j : Fin (d z)),
+  Ne (Observable.slot _ _ i) (Observable.slot _ _ j)) :=
+  _
+
+theorem Observable.block_inner :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.630087959._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.630087959._hygCtx._hyg.20 : DecidableRel R] {d : X → Nat} {p : X → X → Real}
+    (room : Observable.Room R d),
+  Observable.Stochastic R p → (forall (x y : X) (u v : Observable.Bank (d x)),
+  Eq
+    (Inner.inner Complex (DFunLike.coe (Observable.Forward.B (Observable.routing _ p) x y) u)
+      (DFunLike.coe (Observable.Forward.B (Observable.routing _ p) x y) v))
+    (HMul.hMul (Complex.ofReal (ite (R x y) (p x y) (OfNat.ofNat 0))) (Inner.inner Complex u v))) :=
+  _
+
+theorem Observable.routing_chances :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.2944146027._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.2944146027._hygCtx._hyg.20 : DecidableRel R] {d : X → Nat} {p : X → X → Real}
+    (room : Observable.Room R d),
+  Observable.Stochastic R p → Observable.FixedChances (Observable.routing _ p) p :=
+  _
+
+theorem Observable.routing_preserves :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.318332505._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.318332505._hygCtx._hyg.20 : DecidableRel R] {d : X → Nat} {p : X → X → Real}
+    (room : Observable.Room R d),
+  Observable.Stochastic R p → Observable.Preserves (Observable.routing _ p) :=
+  _
+
+theorem Observable.exact_capacity :
+  forall {X : Type 0} {R : X → X → Sort 0} [inst._@.Packing.3823786538._hygCtx._hyg.17 : Fintype X]
+    [inst._@.Packing.3823786538._hygCtx._hyg.20 : DecidableRel R] {p : X → X → Real},
+  Observable.SparseOverlap R → (forall (d : X → Nat),
+  Observable.Stochastic R p → Iff (Observable.Room R d)
+    (Exists
+      (fun (F : Observable.Forward R (fun (x : X) => Observable.Bank (d x))) =>
+      And (Observable.Preserves F) (Observable.FixedChances F p)))) :=
+  _
+
+theorem Observable.energy_expand :
+  forall {I J : Type 0} [inst._@.RecordDimension.301868592._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.301868592._hygCtx._hyg.8 : Fintype J] (a : I → J → Complex),
+  Eq (Complex.ofReal (Observable.energy (Observable.rows a)))
+    (Finset.sum Finset.univ
+      (fun (i : I) =>
+      Finset.sum Finset.univ
+        (fun (j : I) =>
+        Finset.sum Finset.univ
+          (fun (k : J) =>
+          Finset.sum Finset.univ
+            (fun (l : J) =>
+            HMul.hMul (HMul.hMul (DFunLike.coe (starRingEnd Complex) (a j k)) (a i k))
+              (HMul.hMul (a j l) (DFunLike.coe (starRingEnd Complex) (a i l)))))))) :=
+  _
+
+theorem Observable.swap_groups :
+  forall {I J : Type 0} [inst._@.RecordDimension.1511443996._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.1511443996._hygCtx._hyg.8 : Fintype J] {G : Type 0}
+    [inst._@.RecordDimension.1511443996._hygCtx._hyg.15 : AddCommMonoid G] (f : I → I → J → J → G),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : I) =>
+      Finset.sum Finset.univ
+        (fun (j : I) =>
+        Finset.sum Finset.univ (fun (k : J) => Finset.sum Finset.univ (fun (l : J) => f i j k l)))))
+    (Finset.sum Finset.univ
+      (fun (k : J) =>
+      Finset.sum Finset.univ
+        (fun (l : J) =>
+        Finset.sum Finset.univ (fun (i : I) => Finset.sum Finset.univ (fun (j : I) => f i j k l))))) :=
+  _
+
+theorem Observable.energy_transpose :
+  forall {I J : Type 0} [inst._@.RecordDimension.1410861766._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.1410861766._hygCtx._hyg.8 : Fintype J] (a : I → J → Complex),
+  Eq (Observable.energy (Observable.rows a))
+    (Observable.energy (Observable.rows (fun (j : J) (x : I) => a x j))) :=
+  _
+
+theorem Observable.mass_transpose :
+  forall {I J : Type 0} [inst._@.RecordDimension.2814377091._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.2814377091._hygCtx._hyg.8 : Fintype J] (a : I → J → Complex),
+  Eq (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (Norm.norm (Observable.rows a i)) (OfNat.ofNat 2)))
+    (Finset.sum Finset.univ
+      (fun (j : J) =>
+      HPow.hPow (Norm.norm (Observable.rows (fun (j : J) (i : I) => a i j) j)) (OfNat.ofNat 2))) :=
+  _
+
+theorem Observable.frame_bound :
+  forall {I J : Type 0} [inst._@.RecordDimension.2666369853._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.2666369853._hygCtx._hyg.8 : Fintype J] (v : I → EuclideanSpace Complex J),
+  LE.le
+    (HPow.hPow (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (Norm.norm (v i)) (OfNat.ofNat 2)))
+      (OfNat.ofNat 2)) (HMul.hMul (Nat.cast (Fintype.card J)) (Observable.energy v)) :=
+  _
+
+theorem Observable.grouped_bound :
+  forall {I J K : Type 0} [inst._@.RecordDimension.3126009292._hygCtx._hyg.5 : Fintype I]
+    [inst._@.RecordDimension.3126009292._hygCtx._hyg.8 : Fintype J]
+    [inst._@.RecordDimension.3126009292._hygCtx._hyg.11 : Fintype K] (v : K → I → EuclideanSpace Complex J),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (t : K) =>
+      HPow.hPow (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (Norm.norm (v t i)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 2)))
+    (HMul.hMul (Nat.cast (Fintype.card J)) (Finset.sum Finset.univ (fun (t : K) => Observable.energy (v t)))) :=
+  _
+
+theorem Observable.Readout.gram :
+  forall {I H : Type 0} [inst._@.Reduced.3746647384._hygCtx._hyg.7 : Fintype H]
+    [inst._@.Reduced.3746647384._hygCtx._hyg.10 : DecidableEq H] (tag : I → H → Bool) (x y : I),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (h : H → Bool) =>
+      HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.Readout.wave tag x h))
+        (Observable.Readout.wave tag y h)))
+    (ite (Eq (tag x) (tag y)) (Nat.cast (Fintype.card (H → Bool))) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Readout.invisible_iff :
+  forall {I H : Type 0} [inst._@.Reduced.1031450239._hygCtx._hyg.7 : Fintype H]
+    [inst._@.Reduced.1031450239._hygCtx._hyg.10 : DecidableEq H] (tag : I → H → Bool),
+  Iff (Observable.Readout.invisible tag) (Function.Injective tag) :=
+  _
+
+theorem Observable.Readout.both_iff :
+  forall {I J A B : Type 0} [inst._@.Reduced.986443062._hygCtx._hyg.7 : Fintype I]
+    [inst._@.Reduced.986443062._hygCtx._hyg.10 : Fintype J]
+    [inst._@.Reduced.986443062._hygCtx._hyg.13 : DecidableEq I]
+    [inst._@.Reduced.986443062._hygCtx._hyg.16 : DecidableEq J]
+    [inst._@.Reduced.986443062._hygCtx._hyg.19 : Nonempty A]
+    [inst._@.Reduced.986443062._hygCtx._hyg.22 : Nonempty B] (f : A → I → Bool) (g : B → J → Bool),
+  Iff (Observable.Readout.invisible (Observable.Readout.both f g))
+    (And (Function.Injective f) (Function.Injective g)) :=
+  _
+
+theorem Observable.Readout.diagonalize :
+  forall {I J : Type 0} [inst._@.Reduced.1765702639._hygCtx._hyg.7 : Fintype I]
+    [inst._@.Reduced.1765702639._hygCtx._hyg.10 : DecidableEq I]
+    [inst._@.Reduced.1765702639._hygCtx._hyg.13 : Fintype J] (col : J → I → Bool) (x w : I → Bool),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (y : I → Bool) => HMul.hMul (Observable.Readout.reduced col x y) (Observable.signs id y w)))
+    (HMul.hMul
+      (Finset.sum Finset.univ
+        (fun (j : J) => ite (Eq (col j) w) (Nat.cast (Fintype.card (I → Bool))) (OfNat.ofNat 0)))
+      (Observable.signs id x w)) :=
+  _
+
+theorem Observable.Readout.column_bound :
+  forall {I J : Type 0} [inst._@.Reduced.2747864712._hygCtx._hyg.7 : Fintype I]
+    [inst._@.Reduced.2747864712._hygCtx._hyg.10 : DecidableEq I]
+    [inst._@.Reduced.2747864712._hygCtx._hyg.13 : Fintype J]
+    [inst._@.Reduced.2747864712._hygCtx._hyg.16 : Nonempty J] (col : J → I → Bool),
+  LE.le
+    (HSub.hSub (OfNat.ofNat 1)
+      (HDiv.hDiv (Nat.cast (Fintype.card J))
+        (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 2) (Fintype.card I)))))
+    (Observable.Readout.columnTest col) :=
+  _
+
+theorem Observable.Readout.eighty_wires (col : Fin (OfNat.ofNat 4096) → Fin (OfNat.ofNat 20) → Bool) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 511) (OfNat.ofNat 512)) (Observable.Readout.columnTest col) :=
+  _
+
+theorem Observable.Switch.one_size : Eq (Finset.card Observable.Switch.oneSet) (OfNat.ofNat 5) := _
+
+theorem Observable.Switch.gram_A_one (x a : Observable.Switch.Bits) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (y : Observable.Switch.Bits) =>
+      HMul.hMul
+        (Finset.sum Finset.univ
+          (fun (j : Fin (OfNat.ofNat 5)) =>
+          HMul.hMul (Observable.Switch.amp x (Observable.Switch.unit j))
+            (DFunLike.coe (starRingEnd Complex) (Observable.Switch.amp y (Observable.Switch.unit j)))))
+        (Observable.signs id y a)))
+    (ite (Membership.mem Observable.Switch.oneSet a) (HMul.hMul (OfNat.ofNat 8) (Observable.signs id x a))
+      (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Switch.gram_B_pair (y : Observable.Switch.Odd) (f : Observable.Switch.Odd → Complex) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (w : Observable.Switch.Odd) =>
+      HMul.hMul
+        (Finset.sum Finset.univ
+          (fun (x : Observable.Switch.Bits) =>
+          HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.Switch.amp x y))
+            (Observable.Switch.amp x w))) (f w)))
+    (HMul.hMul (OfNat.ofNat 8) (HAdd.hAdd (f y) (f (Observable.Switch.partner y)))) :=
+  _
+
+theorem Observable.Switch.diagonal_opt :
+  forall {I : Type 0} [inst._@.Scores.4074697280._hygCtx._hyg.3 : Fintype I]
+    [inst._@.Scores.4074697280._hygCtx._hyg.6 : DecidableEq I] (s : Finset I),
+  LT.lt (OfNat.ofNat 0) (Finset.card s) → And
+    (forall (q : I → Real),
+    Observable.Switch.test q → LE.le (Observable.Switch.pay s q)
+      (HSub.hSub (OfNat.ofNat 1)
+        (HDiv.hDiv (Nat.cast (Finset.card s)) (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Fintype.card I))))))
+    (Exists
+      (fun (q : I → Real) =>
+      And (Observable.Switch.test q)
+        (Eq (Observable.Switch.pay s q)
+          (HSub.hSub (OfNat.ofNat 1)
+            (HDiv.hDiv (Nat.cast (Finset.card s))
+              (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Fintype.card I)))))))) :=
+  _
+
+theorem Observable.Switch.plus_size : Eq (Finset.card Observable.Switch.plusSet) (OfNat.ofNat 8) := _
+
+theorem Observable.Switch.four_numbers :
+  And (Observable.Switch.best Observable.Switch.oneSet (HDiv.hDiv (OfNat.ofNat 11) (OfNat.ofNat 16)))
+    (And (Observable.Switch.best Finset.univ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+      (And (Observable.Switch.best Finset.univ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+        (Observable.Switch.best Observable.Switch.plusSet (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))))) :=
+  _
+
+theorem Observable.Seed.square :
+  forall {A H : Type 0} [inst._@.Seed.1011629475._hygCtx._hyg.4 : Fintype A]
+    [inst._@.Seed.1011629475._hygCtx._hyg.7 : Fintype H]
+    [inst._@.Seed.1011629475._hygCtx._hyg.10 : DecidableEq H] {p : A → Real} {z : A → H → Complex},
+  Observable.Seed.ratios p z → (forall (u : H → Complex),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (a : A) =>
+      HMul.hMul (p a)
+        (HPow.hPow (Norm.norm (Finset.sum Finset.univ (fun (i : H) => HMul.hMul (z a i) (u i))))
+          (OfNat.ofNat 2))))
+    (Finset.sum Finset.univ (fun (i : H) => HPow.hPow (Norm.norm (u i)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem Observable.Seed.mass :
+  forall {A H : Type 0} [inst._@.Seed.737886504._hygCtx._hyg.4 : Fintype A]
+    [inst._@.Seed.737886504._hygCtx._hyg.7 : Fintype H] [inst._@.Seed.737886504._hygCtx._hyg.10 : DecidableEq H]
+    [inst._@.Seed.737886504._hygCtx._hyg.13 : Nonempty H] {p : A → Real} {z : A → H → Complex},
+  Observable.Seed.ratios p z → (forall (a : A), LE.le (OfNat.ofNat 0) (p a)) → (forall (a : A) (i : H),
+    Eq (Norm.norm (z a i)) (OfNat.ofNat 1)) →
+  (forall (a : A),
+  LE.le (HMul.hMul (Nat.cast (Fintype.card H)) (p a)) (OfNat.ofNat 1)) :=
+  _
+
+theorem Observable.Seed.first_bit :
+  forall {A : Type 0} [inst._@.Seed.2987827893._hygCtx._hyg.4 : Fintype A] (m : Nat) {p : A → Real}
+    (χ : A → Bool → (Fin m → Bool) → Complex),
+  (forall (a : A), LE.le (OfNat.ofNat 0) (p a)) → (forall (a : A) (b : Bool) (i : Fin m → Bool),
+    Eq (Norm.norm (χ a b i)) (OfNat.ofNat 1)) →
+  Observable.Seed.ratios p
+      (fun (a : A) (i : Fin m → Bool) =>
+      HMul.hMul (χ a Bool.false i) (DFunLike.coe (starRingEnd Complex) (χ a Bool.true i))) →
+  (forall (a : A),
+  LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) m) (p a)) (OfNat.ofNat 1)) :=
+  _
+
+theorem Observable.Switch.true_units (k : Fin (OfNat.ofNat 5)) :
+  Eq (Observable.Switch.fifth (Observable.Switch.unit k)) (Decidable.decide (Eq (Fin.val k) (OfNat.ofNat 4))) :=
+  _
+
+theorem Observable.Switch.separate_units :
+  Function.Injective (fun (j : Fin (OfNat.ofNat 5)) => Observable.Switch.z (Observable.Switch.unit j)) :=
+  _
+
+theorem Observable.Switch.fifth_same (y : Observable.Switch.Odd) :
+  Eq (Observable.Switch.fifth (Observable.Switch.partner y)) (Observable.Switch.fifth y) :=
+  _
+
+theorem Observable.Switch.partner_differs (y : Observable.Switch.Odd) :
+  And (forall (i : Fin (OfNat.ofNat 3)), Ne (Prod.fst (Observable.Switch.partner y) i) (Prod.fst y i))
+    (Ne (Prod.snd (Observable.Switch.partner y)) (Prod.snd y)) :=
+  _
+
+theorem Observable.Switch.flip_code (y : Observable.Switch.Odd) :
+  Eq (Observable.Switch.code (Observable.Switch.code y)) y :=
+  _
+
+theorem Observable.Switch.z_partner (y : Observable.Switch.Odd) :
+  Eq (Observable.Switch.z (Observable.Switch.partner y)) (Observable.Switch.z y) :=
+  _
+
+theorem Observable.Switch.same_label (y w : Observable.Switch.Odd) :
+  Iff (Eq (Observable.Switch.z y) (Observable.Switch.z w)) (Or (Eq w y) (Eq w (Observable.Switch.partner y))) :=
+  _
+
+theorem Observable.Switch.twice :
+  forall {R : Type 0} [inst._@.Switch.2215747205._hygCtx._hyg.3 : AddCommMonoid R]
+    (f : Observable.Switch.Bits → R),
+  Eq (Finset.sum Finset.univ (fun (y : Observable.Switch.Odd) => f (Observable.Switch.z y)))
+    (Finset.sum Finset.univ (fun (x : Observable.Switch.Bits) => HAdd.hAdd (f x) (f x))) :=
+  _
+
+theorem Observable.Switch.bit_count : Eq (Fintype.card Observable.Switch.Bits) (OfNat.ofNat 8) := _
+
+theorem Observable.Switch.odd_count : Eq (Fintype.card Observable.Switch.Odd) (OfNat.ofNat 16) := _
+
+theorem Observable.Switch.gram_B (y w : Observable.Switch.Odd) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (x : Observable.Switch.Bits) =>
+      HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.Switch.amp x y)) (Observable.Switch.amp x w)))
+    (ite (Or (Eq w y) (Eq w (Observable.Switch.partner y))) (OfNat.ofNat 8) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Switch.gram_B_one (j k : Fin (OfNat.ofNat 5)) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (x : Observable.Switch.Bits) =>
+      HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.Switch.amp x (Observable.Switch.unit j)))
+        (Observable.Switch.amp x (Observable.Switch.unit k)))) (ite (Eq j k) (OfNat.ofNat 8) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Switch.swap (x w : Observable.Switch.Bits) :
+  Eq (Observable.signs id x w) (Observable.signs id w x) :=
+  _
+
+theorem Observable.Switch.gram_A_five (x x' : Observable.Switch.Bits) :
+  Eq
+    (Finset.sum Finset.univ
+      (fun (y : Observable.Switch.Odd) =>
+      HMul.hMul (DFunLike.coe (starRingEnd Complex) (Observable.Switch.amp x y)) (Observable.Switch.amp x' y)))
+    (ite (Eq x x') (OfNat.ofNat 16) (OfNat.ofNat 0)) :=
+  _
+
+theorem Observable.Triangle.column_square :
+  forall {V H J : Type 0} [inst._@.Triangle.1448935180._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Triangle.1448935180._hygCtx._hyg.12 : Fintype J]
+    [inst._@.Triangle.1448935180._hygCtx._hyg.15 : DecidableEq J] {B : V → H → J → Complex}
+    {R : H → J → Real},
+  Observable.Triangle.OrthCols B R → (forall (h : H) (z : J → Complex),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (v : V) =>
+      HPow.hPow (Norm.norm (Finset.sum Finset.univ (fun (j : J) => HMul.hMul (B v h j) (z j))))
+        (OfNat.ofNat 2)))
+    (Finset.sum Finset.univ
+      (fun (j : J) => HMul.hMul (R h j) (HPow.hPow (Norm.norm (z j)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Observable.Triangle.split :
+  forall {V H J A : Type 0} [inst._@.Triangle.2230260967._hygCtx._hyg.9 : Fintype H]
+    [inst._@.Triangle.2230260967._hygCtx._hyg.12 : Fintype J] {P : V → Real} {δ : Real},
+  LE.le (OfNat.ofNat 0) δ → (forall (B : V → H → J → Complex) (R : H → J → Real) (v w : V),
+  LE.le (P v) (P w) → (forall (z : A → H → Complex) (a : A),
+  let G : V → H → J → Complex := Observable.Triangle.keep B R P δ;
+  Eq (Observable.Triangle.sumSigned z B B v w a)
+    (HAdd.hAdd (Observable.Triangle.sumSigned z (HSub.hSub B G) (HSub.hSub B G) v w a)
+      (Observable.Triangle.sumSigned z B G v w a)))) :=
+  _
+
+theorem Observable.Triangle.one_hidden :
+  forall {V H J : Type 0} [inst._@.Triangle.2383543984._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Triangle.2383543984._hygCtx._hyg.12 : Fintype J]
+    [inst._@.Triangle.2383543984._hygCtx._hyg.15 : DecidableEq J] {B : V → H → J → Complex}
+    {R : H → J → Real},
+  Observable.Triangle.OrthCols B R → (forall (P : V → Real) (δ : Real) (w : V) (h : H),
+  LE.le (OfNat.ofNat 0) (HMul.hMul δ (P w)) → LE.le
+    (Finset.sum Finset.univ
+      (fun (v : V) =>
+      HPow.hPow (Norm.norm (Observable.Triangle.partialGram B (Observable.Triangle.keep B R P δ) v w h))
+        (OfNat.ofNat 2)))
+    (HMul.hMul (HMul.hMul δ (P w))
+      (Finset.sum Finset.univ (fun (j : J) => HPow.hPow (Norm.norm (B w h j)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Observable.Triangle.price_of_column :
+  forall {V H J A : Type 0} [inst._@.Triangle.1412700737._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.9 : Fintype H]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.12 : Fintype J]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.15 : Fintype A]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.18 : DecidableEq H]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.21 : DecidableEq J]
+    [inst._@.Triangle.1412700737._hygCtx._hyg.24 : LinearOrder V] {B : V → H → J → Complex}
+    {R : H → J → Real} {P : V → Real} {δ : Real} {χ : A → V → H → Complex},
+  Observable.Triangle.OrthCols B R → Observable.Triangle.rectangle χ → LE.le (OfNat.ofNat 0) δ →
+  (forall (w : V),
+  LT.lt (OfNat.ofNat 0) (P w) → Eq
+      (Finset.sum Finset.univ
+        (fun (h : H) =>
+        Finset.sum Finset.univ (fun (j : J) => HPow.hPow (Norm.norm (B w h j)) (OfNat.ofNat 2)))) (P w) →
+  LE.le (Finset.sum Finset.univ (fun (a : A) => Observable.Triangle.cost χ B R P δ a w))
+    (HMul.hMul (HMul.hMul (Nat.cast (Fintype.card A)) δ) (P w))) :=
+  _
+
+theorem Observable.Triangle.total_weight :
+  forall {V H J A : Type 0} [inst._@.Triangle.1651654464._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.9 : Fintype H]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.12 : Fintype J]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.15 : Fintype A]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.18 : DecidableEq H]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.21 : DecidableEq J]
+    [inst._@.Triangle.1651654464._hygCtx._hyg.24 : LinearOrder V] {B : V → H → J → Complex}
+    {R : H → J → Real} {P : V → Real} {δ : Real} {χ : A → V → H → Complex},
+  Observable.Triangle.OrthCols B R → Observable.Triangle.rectangle χ → LE.le (OfNat.ofNat 0) δ →
+  (forall (w : V), LT.lt (OfNat.ofNat 0) (P w)) → (forall (w : V),
+    Eq
+      (Finset.sum Finset.univ
+        (fun (h : H) =>
+        Finset.sum Finset.univ (fun (j : J) => HPow.hPow (Norm.norm (B w h j)) (OfNat.ofNat 2)))) (P w)) →
+  Eq (Finset.sum Finset.univ (fun (w : V) => P w)) (OfNat.ofNat 1) → LE.le
+    (Finset.sum Finset.univ
+      (fun (a : A) => Finset.sum Finset.univ (fun (w : V) => Observable.Triangle.cost χ B R P δ a w)))
+    (HMul.hMul (Nat.cast (Fintype.card A)) δ) :=
+  _
+
+theorem Observable.toggle_twice :
+  forall {A : Type 0} [inst._@.WireMoves.866313735._hygCtx._hyg.12 : DecidableEq A] (a : A) (s : A → Bool),
+  Eq (Observable.toggle a (Observable.toggle a s)) s :=
+  _
+
+theorem Observable.key_unique :
+  forall {A : Type 0} [inst._@.WireMoves.1895592337._hygCtx._hyg.12 : DecidableEq A] {a b : A} {s : A → Bool},
+  Eq (Observable.toggle a s) (Observable.toggle b s) → Eq a b :=
+  _
+
+theorem Observable.two_successors_parallel :
+  forall {E V X : Type 0} [inst._@.WireMoves.3313162013._hygCtx._hyg.5 : DecidableEq E]
+    [inst._@.WireMoves.3313162013._hygCtx._hyg.8 : DecidableEq V] {R : X → X → Sort 0}
+    (g : Observable.Wiring R E V) {x z y w : X},
+  Ne x z → R x y → R z y → R x w → R z w → Ne y w → And
+    (Eq (Observable.Wiring.current g x) (Observable.Wiring.current g z))
+    (Exists
+      (fun (e : E) =>
+      Exists
+        (fun (f : E) =>
+        And (Ne e f)
+          (And (Eq (Observable.Wiring.source g e) (Observable.Wiring.source g f))
+            (Eq (Observable.Wiring.target g e) (Observable.Wiring.target g f)))))) :=
+  _
+
+theorem Observable.different_source :
+  forall {E V X : Type 0} [inst._@.WireMoves.3556331097._hygCtx._hyg.5 : DecidableEq E]
+    [inst._@.WireMoves.3556331097._hygCtx._hyg.8 : DecidableEq V] {R : X → X → Sort 0}
+    (g : Observable.Wiring R E V) {x z y w : X},
+  Ne (Observable.Wiring.current g x) (Observable.Wiring.current g z) → R x y → R z y → R x w → R z w →
+  Eq y w :=
+  _
+
+theorem Observable.simple_overlap :
+  forall {E V X : Type 0} [inst._@.WireMoves.3404056431._hygCtx._hyg.5 : DecidableEq E]
+    [inst._@.WireMoves.3404056431._hygCtx._hyg.8 : DecidableEq V] {R : X → X → Sort 0}
+    (g : Observable.Wiring R E V),
+  Observable.Simple g → Observable.SparseOverlap R :=
+  _
+
+theorem Observable.wire_memory_lower :
+  forall {E V X : Type 0} [inst._@.WireMoves.2939897221._hygCtx._hyg.5 : DecidableEq E]
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.8 : DecidableEq V] {R : X → X → Sort 0}
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.16 : Fintype X]
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.19 : DecidableRel R]
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.22 : DecidableEq X] {M : X → Type 0}
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.28 : (forall (x : X), NormedAddCommGroup (M x))]
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.37 : (forall (x : X), InnerProductSpace Complex (M x))]
+    [inst._@.WireMoves.2939897221._hygCtx._hyg.49 : (forall (x : X), FiniteDimensional Complex (M x))]
+    (g : Observable.Wiring R E V),
+  Observable.Simple g → (forall (F : Observable.Forward R M) {p : X → X → Real},
+  Observable.FixedChances F p → (forall (root : X),
+  LE.le (OfNat.ofNat 1) (Module.finrank Complex (M root)) → (forall {m : Nat},
+  (forall (x : X), LE.le (Module.finrank Complex (M x)) m) → (forall (n : Nat) (y : X),
+  LE.le (Observable.paths R root n y) m)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

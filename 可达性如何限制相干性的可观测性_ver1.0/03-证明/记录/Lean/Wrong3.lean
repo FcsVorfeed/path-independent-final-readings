@@ -1,0 +1,22 @@
+import BothWays
+import Budget
+import Certificate
+import Common
+import Converse
+import GateBounds
+import Histories
+import HistoryTest
+import Incoming
+import Lamp
+import Masks
+import Nearest
+import NetworkBudget
+import Packing
+import RecordDimension
+import Reduced
+import Scores
+import Seed
+import Switch
+import Triangle
+import WireMoves
+example : Observable.Lamp.after Observable.Lamp.allOne Observable.Lamp.allOne 5 = ⟨0,120,0,180,0,241⟩ := by rw [Observable.Lamp.counts]; norm_num

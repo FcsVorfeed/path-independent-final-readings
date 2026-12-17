@@ -1,0 +1,7 @@
+源码 SHA-256 与上次独立核验日志相符。目标数 133 定义数 97
+展开后导出 SHA-256 bf0cdcd6371366053a3b78ef592f912e71162d70a397340f54ab47aabba1aef8
+逐名检查有命题和证明项。共 19699 条 theorem，公理 ['Classical.choice', 'Quot.sound', 'propext']
+Checked 28153 declarations with no errors
+对照原件 Checked 15 declarations with no errors
+改换证明的阴性对照被独立检查器拒绝。
+OK
