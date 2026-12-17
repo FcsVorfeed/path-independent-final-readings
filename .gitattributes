@@ -4,6 +4,8 @@
 # 版本目录使用原始字节，以便在不同平台核对 SHA256SUMS.txt。
 分支与终局_ver*/** -text
 分支与终局_ver*/03-证明/记录/*.txt whitespace=cr-at-eol
+可达终局的回路公式_ver*/** -text
+可达终局的回路公式_ver*/记录/*.txt whitespace=cr-at-eol
 Branches-and-Final-States_ver*/** -text
 Branches-and-Final-States_ver*/03-Proofs/Original/记录/*.txt whitespace=cr-at-eol
 *.pdf binary

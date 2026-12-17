@@ -1,0 +1,112 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release) --trust=0 -DwarningAsError=true -j2
+Endpoint c8c4e329dfeaaa19739473ad68d2b708c045558446c2312b65c9d7bdf1013282
+EdgeLift a4893d74f6b62b3af8dad2c7b624c84d18df8348af46175f86b036df636101e1
+Counting ffaf3db891454ca6e1223704bc486d823ce16befd6de22a45803fcdaad180e04
+Paths d6cc135a299f377e4d184d21eadd5f8399c1ad37b86550e3ca97ff9f77f7b68b
+Coherence 8803b2ba5037c53adedb17c5bf25de4366659376188bb21eaddb4902bdff9687
+ReachFormula 31c6c85a25833322c9b71bd670bda0dfb56ad0f6739bd6bb00221cb8fcae2b51
+public theorems 12
+def Paths.Terminal : {V E : Type} →
+  [DecidableEq E] →
+    [DecidableEq V] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq E] [DecidableEq V] g hc input s t =>
+  (∃ n, EdgeLift.Repairs g hc input n s t) ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+def Paths.Family : {V E : Type} →
+  [DecidableEq E] → (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → (V → EdgeLift.Wires E) → Prop :=
+fun {V E} [DecidableEq E] g hc lit p => ∀ (v : V), if lit v = true then Paths.Route g hc v (p v) else p v = Paths.zero
+def Counting.translate : {E : Type} → EdgeLift.Wires E → EdgeLift.Wires E → EdgeLift.Wires E :=
+fun {E} a b => { bit := fun e => a.bit e ^^ b.bit e, output := a.output ^^ b.output }
+def Counting.syndrome : {V E : Type} → [DecidableEq V] → EdgeLift.Graph V E → EdgeLift.Wires E → V → Bool :=
+fun {V E} [DecidableEq V] g s v =>
+  Endpoint.parity g.edges (EdgeLift.term g s.bit v) ^^ if v = g.port then s.output else false
+def Coherence.outside : {E : Type} → (E → Bool) → EdgeLift.Wires E → EdgeLift.Wires E :=
+fun {E} seen a => { bit := fun e => if seen e = true then false else a.bit e, output := a.output }
+def Coherence.kernel : {V E : Type} → [DecidableEq V] → EdgeLift.Graph V E → (E → Bool) → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq V] g seen c =>
+  (Counting.syndrome g c = fun x => false) ∧ Coherence.outside seen c = Coherence.zero
+def ReachFormula.Closed : {V E : Type} →
+  [DecidableEq E] →
+    [DecidableEq V] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → (E → Bool) → Prop :=
+fun {V E} [DecidableEq E] [DecidableEq V] g hc b s S =>
+  ∀ (t : EdgeLift.Wires E),
+    Paths.Terminal g hc b s t →
+      ∀ (c : EdgeLift.Wires E), Coherence.kernel g S c → Paths.Terminal g hc b s (Counting.translate t c)
+def ReachFormula.FullFiber : {V E : Type} →
+  [DecidableEq E] →
+    [DecidableEq V] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → (E → Bool) → Prop :=
+fun {V E} [DecidableEq E] [DecidableEq V] g hc b s S =>
+  ∀ (t : EdgeLift.Wires E),
+    Paths.Terminal g hc b s t →
+      ∀ (z : EdgeLift.Wires E),
+        Counting.syndrome g z = b → Coherence.outside S z = Coherence.outside S t → Paths.Terminal g hc b s z
+def ReachFormula.One : {V E : Type} → [DecidableEq V] → EdgeLift.Graph V E → (E → Bool) → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq V] g S c =>
+  c ≠ Coherence.zero ∧
+    Coherence.kernel g S c ∧ ∀ (d : EdgeLift.Wires E), Coherence.kernel g S d → d = Coherence.zero ∨ d = c
+def ReachFormula.HasMate : {V E : Type} →
+  [DecidableEq E] →
+    [DecidableEq V] →
+      (g : EdgeLift.Graph V E) →
+        EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → (E → Bool) → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq E] [DecidableEq V] g hc b s S t =>
+  ∃ z, Paths.Terminal g hc b s z ∧ z ≠ t ∧ Coherence.outside S z = Coherence.outside S t
+def ReachFormula.AllowsAll : Nat → Nat → Prop :=
+fun m b => ∀ (j : Nat), j ≤ m → j % 2 = b % 2 → j ≤ b
+ReachFormula.terminal_syndrome {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s t : EdgeLift.Wires E} (ht : Paths.Terminal g hc b s t) :
+  Counting.syndrome g t = b
+ReachFormula.legal_partner {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s t c : EdgeLift.Wires E} {S : E → Bool} (ht : Paths.Terminal g hc b s t)
+  (kk : Coherence.kernel g S c) :
+  Counting.syndrome g (Counting.translate t c) = b ∧
+    Coherence.outside S (Counting.translate t c) = Coherence.outside S t
+ReachFormula.closed_iff_full {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s : EdgeLift.Wires E} {S : E → Bool} :
+  ReachFormula.Closed g hc b s S ↔ ReachFormula.FullFiber g hc b s S
+ReachFormula.closed_iff_path {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s : EdgeLift.Wires E} {S : E → Bool} :
+  ReachFormula.Closed g hc b s S ↔
+    ∀ (t : EdgeLift.Wires E),
+      Paths.Terminal g hc b s t →
+        ∀ (c : EdgeLift.Wires E),
+          Coherence.kernel g S c →
+            ∃ p,
+              Paths.Family g hc (EdgeLift.view g b s).bad p ∧
+                Paths.total p g.vertices = Paths.add s (Counting.translate t c)
+ReachFormula.only_mate {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {b : V → Bool} {s t z c : EdgeLift.Wires E} {S : E → Bool} (hc1 : ReachFormula.One g S c)
+  (ht : Paths.Terminal g hc b s t) (hz : Paths.Terminal g hc b s z) (ne : z ≠ t)
+  (same : Coherence.outside S z = Coherence.outside S t) : z = Counting.translate t c
+ReachFormula.mate_iff {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {b : V → Bool} {s t c : EdgeLift.Wires E} {S : E → Bool} (hc1 : ReachFormula.One g S c)
+  (ht : Paths.Terminal g hc b s t) :
+  ReachFormula.HasMate g hc b s S t ↔ Paths.Terminal g hc b s (Counting.translate t c)
+ReachFormula.single_full {V E : Type} [DecidableEq E] [DecidableEq V] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s c : EdgeLift.Wires E} {S : E → Bool} (hc1 : ReachFormula.One g S c) :
+  ReachFormula.Closed g hc b s S ↔
+    ∀ (t : EdgeLift.Wires E), Paths.Terminal g hc b s t → ReachFormula.HasMate g hc b s S t
+ReachFormula.cut_iff (m b : Nat) : ReachFormula.AllowsAll m b ↔ m ≤ b + 1
+ReachFormula.pair_identity (N R a f : Nat) (n : N = 2 * a + f) (r : R = a + f) :
+  2 * N = 2 * R + 2 * a ∧ (2 * a = N ↔ f = 0)
+ReachFormula.cover_budget (m K s e : Nat) (bound : e ≤ m) : 2 - ↑m + ↑K - ↑s + ↑e ≥ 2 ↔ s + (m - e) ≤ K
+ReachFormula.forced_gap (m K t : Nat) (a : t ≤ K) (k : K ≤ m) : 3 * m - K + t ≤ 3 * m
+ReachFormula.cut_failure (m b : Nat) (p : m = b + 2) : ¬ReachFormula.AllowsAll m b
+'ReachFormula.terminal_syndrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.legal_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.closed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.closed_iff_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.only_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.mate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.single_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReachFormula.forced_gap' depends on axioms: [propext, Quot.sound]
+'ReachFormula.cut_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+nanoda_bin 0.4.33 312fda40634388abc68aeb162567311406e870be67b0dfd72a96f6bac1dec880
+NDJSON SHA-256 a2d244c9ff67655e16af3ab102ac1692d869a61adeff5277289d03f1fcde4cb3
+axioms, theorems incl. dependencies, lines (['Classical.choice', 'Quot.sound', 'propext'], 972, 133272)
+Checked 1998 declarations with no errors

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="151" viewBox="0 0 680 151" role="img">
+<title>隐藏中继的例子，a 为 2，b 为 3。中间四根线可见。</title>
+<style>
+text{font:14px "Microsoft YaHei","PingFang SC",sans-serif;fill:#18354a;text-anchor:middle}
+.s{font-size:13px;fill:#405971}
+.n{fill:#fff;stroke:#2a4a66;stroke-width:1.6}
+.l{fill:#ffedda;stroke:#b34d20;stroke-width:2}
+.xy{fill:#e3f5f1;stroke:#087568;stroke-width:1.7}
+.b{stroke:#57738b;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.g{stroke:#04786d;stroke-width:3;fill:none}
+.small{font-size:12px}
+.t{font-weight:600;fill:#006156}
+.orange{font-weight:600;fill:#a13e1c}
+</style>
+<rect width="680" height="151" rx="6" fill="#f4f8fb"/>
+<path class="b" d="M35 77 L135 19 L245 36 L135 53 L35 77 L135 81 L245 114 L135 106 L35 77 L135 135 L245 114 M395 36 L490 77 L395 114 M490 77 H531"/>
+<path class="g" d="M245 36 H395 L245 114 H395 Z"/>
+<path d="M304 66.68 L336 83.32" stroke="#f4f8fb" stroke-width="9"/><path class="g" d="M301 65.12 L339 84.88"/>
+<circle cx="35" cy="77" r="16" class="l"/><text x="35" y="82" class="orange">H</text>
+<circle cx="245" cy="36" r="14" class="xy"/><text x="245" y="41" class="t">P</text>
+<circle cx="245" cy="114" r="14" class="xy"/><text x="245" y="119" class="t">Q</text>
+<circle cx="395" cy="36" r="14" class="xy"/><text x="395" y="41" class="t">U</text>
+<circle cx="395" cy="114" r="14" class="xy"/><text x="395" y="119" class="t">V</text>
+<circle cx="490" cy="77" r="14" class="n"/><text x="490" y="82" class="">D</text>
+<circle cx="135" cy="19" r="5" class="n"/>
+<circle cx="135" cy="53" r="5" class="n"/>
+<circle cx="135" cy="81" r="5" class="n"/>
+<circle cx="135" cy="106" r="5" class="n"/>
+<circle cx="135" cy="135" r="5" class="n"/>
+<text x="63" y="21" class="s">a = 2</text><text x="63" y="133" class="s">b = 3</text>
+<text class="t" x="320" y="20">四根可见线</text>
+<path stroke="#c3d2d9" d="M544 15 V136"/>
+<text class="t" x="610" y="28">可见位序</text>
+<text x="610" y="55">PU　PV</text><text x="610" y="77">QU　QV</text>
+<text class="s" x="610" y="108">虚线均隐藏</text><text class="s" x="610" y="132">交叉处不相连</text>
+</svg>

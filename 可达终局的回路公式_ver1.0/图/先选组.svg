@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="158" viewBox="0 0 680 158" role="img">
+<title>m=2、s=3 时，两组可见的三支路仅共用 D。</title>
+<style>
+text{font:14px "Microsoft YaHei","PingFang SC",sans-serif;fill:#18354a;text-anchor:middle}
+.s{font-size:13px;fill:#405971}
+.n{fill:#fff;stroke:#2a4a66;stroke-width:1.6}
+.l{fill:#ffedda;stroke:#b34d20;stroke-width:2}
+.xy{fill:#e3f5f1;stroke:#087568;stroke-width:1.7}
+.b{stroke:#57738b;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.g{stroke:#04786d;stroke-width:3;fill:none}
+.small{font-size:12px}
+.t{font-weight:600;fill:#006156}
+.orange{font-weight:600;fill:#a13e1c}
+</style>
+<rect width="680" height="158" rx="6" fill="#f4f8fb"/>
+<path class="b" d="M46 78 L182 40 M46 78 L182 119 M551 78 H597"/><path class="g" d="M182 40 L352 15 L551 78"/><circle cx="352" cy="15" r="5" class="xy"/><path class="g" d="M182 40 L352 40 L551 78"/><circle cx="352" cy="40" r="5" class="xy"/><path class="g" d="M182 40 L352 65 L551 78"/><circle cx="352" cy="65" r="5" class="xy"/><path class="g" d="M182 119 L352 94 L551 78"/><circle cx="352" cy="94" r="5" class="xy"/><path class="g" d="M182 119 L352 119 L551 78"/><circle cx="352" cy="119" r="5" class="xy"/><path class="g" d="M182 119 L352 144 L551 78"/><circle cx="352" cy="144" r="5" class="xy"/><circle cx="46" cy="78" r="15" class="l"/><text x="46" y="83" class="orange">H</text>
+<circle cx="182" cy="40" r="14" class="xy"/><text x="182" y="45" class="t">1</text>
+<circle cx="182" cy="119" r="14" class="xy"/><text x="182" y="124" class="t">2</text>
+<circle cx="551" cy="78" r="14" class="n"/><text x="551" y="83" class="">D</text>
+<text class="s" x="79" y="23">先选组</text><text class="t" x="454" y="23">每组 3 条可见支路</text>
+<text class="s" x="79" y="142">隐藏组别线</text><text class="s" x="454" y="144">实线属于可见区域</text>
+<text class="s" x="635" y="83">出口</text>
+</svg>
