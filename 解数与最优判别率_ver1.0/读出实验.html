@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么都是最优，样本数却不同？</title>
+<style>
+:root{--ink:#162f43;--faint:#506679;--teal:#006856;--orange:#a34219;--line:#d0dfdf;--bg:#f0f5f5;--page:#fff}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+main{margin:22px auto;padding:30px clamp(16px,4vw,48px);max-width:928px;background:var(--page);box-shadow:0 4px 18px #14354a0d}header{color:var(--teal);border-left:4px solid var(--orange);padding-left:12px;font-weight:600;font-size:14px}
+h1{font-size:clamp(22px,4vw,29px);line-height:1.35;margin:16px 0}
+p{margin:8px 0 15px}label{display:block;color:var(--faint);font-size:14px}select,input,button{font:inherit;color:var(--ink);border:1px solid #a0b9bd;border-radius:6px;background:var(--page);padding:6px 10px;min-width:0}select{width:100%}button{cursor:pointer;min-height:40px}button:hover{background:var(--bg)}.cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:15px}
+.compare{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:13px 18px;gap:12px;border-radius:8px}
+.left{color:var(--teal)}.right{color:var(--orange)}
+b,output{font-variant-numeric:tabular-nums}output{font-size:clamp(19px,4vw,29px);display:block;line-height:1.45;font-weight:600}
+.caption{color:var(--faint);font-size:13px}#why{min-height:48px;font-size:15px}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#count{width:104px}#slide{width:150px;flex:1;accent-color:var(--teal);padding:0}
+#chart{width:100%;height:252px;display:block;overflow:visible}#target{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#target button{font-size:14px}.note{margin:16px 0 0;padding:15px 0;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}a{color:var(--teal);text-underline-offset:4px}
+@media(max-width:590px){main{margin:0 auto;padding:20px 14px}.cols{grid-template-columns:1fr;gap:8px}.compare{padding:10px;gap:6px}#chart{height:218px}.controls{gap:6px}.compare b{font-size:14px}.caption{font-size:12px}}
+</style></head><body>
+<main>
+<header>解数与最优判别率　/　读出实验</header>
+<h1>为什么都是最优，样本数却不同？</h1>
+<div class="cols">
+<div><label for="task">要判断的问题</label>
+<select id="task"><option value="0">同一公式，区分叠加与混合</option><option value="1">同一分母，区分无解与一解</option></select></div>
+<div><label for="bits">变量数与分母</label><select id="bits"></select></div>
+</div>
+<p id="why"></p>
+<div class="controls"><label for="count">样本份数</label><input id="count" type="number" min="1" max="4096" value="26" step="1"><input id="slide" type="range" aria-label="调整样本份数" min="1" max="4096" value="26"></div>
+<p class="caption" id="readout"></p>
+<div class="compare" aria-live="polite">
+<div class="left"><b id="a"></b><output id="pa"></output><div id="limA"></div></div>
+<div class="right"><b id="b"></b><output id="pb"></output><div id="limB"></div></div>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" role="img" aria-label="两种记录的最优平均正确率随样本数变化"></svg>
+<div class="caption">横轴为样本份数，对数刻度。实线和虚线分别对应左、右两列。水平线表示三分之二。</div>
+<div id="target"><button id="one">看单份</button><button id="jumpA"></button><button id="jumpB"></button><button id="prev">少一份</button></div>
+<p id="rule"></p>
+<p class="note">先验各半。条件于来源或解数时，每份独立。曲线用二项分布作浮点计算，表中首次达标的整数由<a href="证明与复算/读出.py">有理数程序</a>核定。此处输入的是理论情形，没有执行硬件测量。<br><a href="解数与最优判别率_ver1.0.html#s9">返回第 9 页的证明</a>　·　<a href="复算说明.md">复算说明</a></p>
+</main>
+<script>
+'use strict'
+const $=x=>document.getElementById(x),cuts=[[[2,3],[1,12]],[[4,12],[2,48]],[[7,48],[4,191]],[[13,191],[7,760]],[[26,760],[13,3039]]]
+let n=5,task=0,m=26,q=1/32,limits=cuts[4][0],memo=new Map()
+for(let k=1;k<=5;k++)$('bits').add(new Option(k+' 位　B = '+2**k,String(k)))
+$('bits').value='5'
+function binom(t,p){
+ const r=Math.floor((t+1)*p),a=new Float64Array(t+1)
+ let sum=1;a[r]=1
+ for(let j=r;j<t;j++){a[j+1]=a[j]*(t-j)/(j+1)*p/(1-p);sum+=a[j+1]}
+ for(let j=r;j>0;j--){a[j-1]=a[j]*j/(t-j+1)*(1-p)/p;sum+=a[j-1]}
+ for(let j=0;j<=t;j++)a[j]/=sum
+ return a
+}
+function calc(t){
+ if(memo.has(t))return memo.get(t)
+ const a=1-.5*(1-(task?q:q/2))**t
+ const p=binom(t,.5+(task?q/4:q/2)),r=binom(t,.5)
+ let b=0
+ for(let i=0;i<=t;i++)b+=Math.max(p[i],r[i])/2
+ memo.set(t,[a,Math.min(1,b)])
+ return memo.get(t)
+}
+function draw(){
+ const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight
+ if(!w)return
+ const end=Math.min(4096,Math.max(m,Math.ceil(limits[1]*1.22),8))
+ const x=t=>48+(w-73)*Math.log(t)/Math.log(end), y=p=>18+(h-52)*(1-p)*2
+ let s=''
+ const line=(a,b,c,d,col,dash='')=>'<path stroke="'+col+'" stroke-dasharray="'+dash+'" fill="none" d="M'+a+' '+b+'L'+c+' '+d+'"/>'
+ const txt=(u,v,str,align='middle')=>'<text x="'+u+'" y="'+v+'" font-size="12" text-anchor="'+align+'" fill="#486375">'+str+'</text>'
+ for(const p of [1,.85,2/3,.5]){
+   s+=line(48,y(p),w-25,y(p),p===2/3?'#536e7d':'#d4e2e1',p===2/3?'3 3':'')
+   s+=txt(41,y(p)+4,p===2/3?'2/3':Math.round(100*p)+'%','end')
+ }
+ let last=-1e3
+ for(const j of [1,2,5,10,20,50,100,200,500,1000,2000,4000]){
+    if(j>end||x(j)-last<(w>550?40:36)||x(end)-x(j)<40)continue
+    s+=txt(x(j),h-10,j);last=x(j)
+ }
+ s+=txt(x(end),h-10,end)
+ const points=new Set([1,m,end,...limits])
+ for(let i=0;i<=245;i++)points.add(Math.round(end**(i/245)))
+ const pts=[...points].sort((a,b)=>a-b)
+ s+=line(x(m),18,x(m),h-34,'#899aa4','3 4')
+ for(let k=0;k<2;k++){
+    const col=k?'#a34219':'#006856'
+    s+='<path fill="none" stroke-width="2.5" stroke="'+col+'" stroke-dasharray="'+(k?'7 4':'')+'" d="'+pts.map((t,i)=>(i?'L':'M')+x(t)+' '+y(calc(t)[k])).join(' ')+'"/>'
+    s+='<circle cx="'+x(m)+'" cy="'+y(calc(m)[k])+'" r="'+(k?3.6:5.7)+'" fill="'+col+'"/>'
+ }
+ svg.innerHTML=s
+}
+function paint(v){
+ m=Math.max(1,Math.min(4096,Math.round(Number(v)||1)))
+ $('count').value=m;$('slide').value=m
+ const val=calc(m)
+ const fmt=p=>(p*100).toFixed(6)+'%'
+ $('readout').textContent='使用 '+m+' 份时的最优平均正确率'
+ $('pa').textContent=fmt(val[0]);$('pb').textContent=fmt(val[1])
+ for(const k of [0,1])$('lim'+(k?'B':'A')).textContent='首次达标 '+limits[k]+' 份'
+ draw()
+}
+function select(){
+ n=+$('bits').value;task=+$('task').value;q=2**(-n);limits=cuts[n-1][task];memo.clear()
+ $('why').textContent=task?'未知解数只可能是 0 或 1。一种记录每次是否有圈，另一种每次重新随机制备并记录单份判别是否猜对。':'给定一个只有一个解的公式，有圈概率为 1/'+(2**n)+'。只抽一次未知来源，然后连续取样。两台仪器都保留真实的圈符号，区别只在无圈时。'
+ $('a').textContent=task?'记有无回路':'无圈恒记正号'
+ $('b').textContent=task?'只记输赢':'无圈补公平符号'
+ $('rule').textContent=task?'只记输赢时，两种胜率分别为 1/2 和 1/2 + 1/'+2**(n+2)+'。此处要求在两个假设上平均达标。':'无圈恒正时，任意一份出现负号就能确认来源为混合。若无圈补公平符号，负号也可能来自抛硬币，之后只能比较正号出现的频率。'
+ $('jumpA').textContent='跳到 '+limits[0]+' 份'
+ $('jumpB').textContent='跳到 '+limits[1]+' 份'
+ paint(limits[0])
+}
+$('bits').onchange=select;$('task').onchange=select;$('count').onchange=e=>paint(e.target.value);$('slide').oninput=e=>paint(e.target.value)
+$('one').onclick=()=>paint(1);$('jumpA').onclick=()=>paint(limits[0]);$('jumpB').onclick=()=>paint(limits[1]);$('prev').onclick=()=>paint(m-1)
+window.addEventListener('resize',draw)
+select()
+</script></body></html>

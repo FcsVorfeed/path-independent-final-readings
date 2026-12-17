@@ -1,0 +1,98 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release) --trust=0 -DwarningAsError=true -j2
+CountRate.lean 6dd58ce0c25caa779d77e9b843dd839ec280ad40cc2cc6e5b2af9e285481a016
+public theorems 14
+inductive CountRate.Walk : {V : Type} → (V → Option V) → V → V → Prop
+number of parameters: 2
+constructors:
+CountRate.Walk.stay : ∀ {V : Type} {out : V → Option V} (x : V), CountRate.Walk out x x
+CountRate.Walk.fw : ∀ {V : Type} {out : V → Option V} {x y z : V},
+  out x = some y → CountRate.Walk out y z → CountRate.Walk out x z
+CountRate.Walk.bw : ∀ {V : Type} {out : V → Option V} {x y z : V},
+  out y = some x → CountRate.Walk out y z → CountRate.Walk out x z
+inductive CountRate.Goes : {V : Type} → (V → Option V) → V → V → Prop
+number of parameters: 2
+constructors:
+CountRate.Goes.stay : ∀ {V : Type} {out : V → Option V} (x : V), CountRate.Goes out x x
+CountRate.Goes.step : ∀ {V : Type} {out : V → Option V} {x y z : V},
+  out x = some y → CountRate.Goes out y z → CountRate.Goes out x z
+inductive CountRate.Formula : Type
+number of parameters: 0
+constructors:
+CountRate.Formula.bit : Nat → CountRate.Formula
+CountRate.Formula.neg : CountRate.Formula → CountRate.Formula
+CountRate.Formula.both : CountRate.Formula → CountRate.Formula → CountRate.Formula
+CountRate.Formula.either : CountRate.Formula → CountRate.Formula → CountRate.Formula
+inductive CountRate.Net : {V : Type} → (Nat → Bool) → (V → Option V) → CountRate.Formula → V → V → V → Prop
+number of parameters: 3
+constructors:
+CountRate.Net.leaf : ∀ {V : Type} {b : Nat → Bool} {out : V → Option V} {i : Nat} {s a c : V},
+  out s = some (if b i = true then a else c) → CountRate.Net b out (CountRate.Formula.bit i) s a c
+CountRate.Net.neg : ∀ {V : Type} {b : Nat → Bool} {out : V → Option V} {u : CountRate.Formula} {s a c : V},
+  CountRate.Net b out u s c a → CountRate.Net b out u.neg s a c
+CountRate.Net.both : ∀ {V : Type} {b : Nat → Bool} {out : V → Option V} {u v : CountRate.Formula} {s a c m : V},
+  CountRate.Net b out u s m c → CountRate.Net b out v m a c → CountRate.Net b out (u.both v) s a c
+CountRate.Net.either : ∀ {V : Type} {b : Nat → Bool} {out : V → Option V} {u v : CountRate.Formula} {s a c m : V},
+  CountRate.Net b out u s a m → CountRate.Net b out v m a c → CountRate.Net b out (u.either v) s a c
+def CountRate.eval : (Nat → Bool) → CountRate.Formula → Bool :=
+fun b x =>
+  CountRate.Formula.brecOn x fun x f =>
+    (match (motive := (x : CountRate.Formula) → CountRate.Formula.below x → Bool) x with
+      | CountRate.Formula.bit i => fun x => b i
+      | u.neg => fun x => !x.1
+      | u.both v => fun x => x.1.1 && x.2.1
+      | u.either v => fun x => x.1.1 || x.2.1)
+      f
+def CountRate.score : Nat → Nat → Nat → Nat :=
+fun H s a => 2 * (2 * H - (s + a)) + 3 * (s + a)
+def CountRate.rankAt : Bool → Bool → Bool → Nat :=
+fun on dup cross =>
+  (if dup = true then 1 else 0) +
+    ((((if dup = true then 0 else 1) + if cross = true then 1 else 0) + if on = true then 1 else 0) - 1)
+def CountRate.mass : Bool → Nat :=
+fun on =>
+  2 ^ (2 - CountRate.rankAt on false false) + 2 ^ (2 - CountRate.rankAt on false true) +
+      2 ^ (2 - CountRate.rankAt on true false) +
+    2 ^ (2 - CountRate.rankAt on true true)
+CountRate.cat {V : Type} {out : V → Option V} {x y z : V} (p : CountRate.Goes out x y) (q : CountRate.Goes out y z) :
+  CountRate.Goes out x z
+CountRate.edge_to_sink {V : Type} {out : V → Option V} {x y t : V} (h : out t = none) (e : out x = some y) :
+  CountRate.Goes out x t ↔ CountRate.Goes out y t
+CountRate.connected_sink {V : Type} {out : V → Option V} {x t : V} (h : out t = none) :
+  CountRate.Walk out x t ↔ CountRate.Goes out x t
+CountRate.route {V : Type} {out : V → Option V} {x t f : V} {b : Nat → Bool} {u : CountRate.Formula}
+  (p : CountRate.Net b out u x t f) : CountRate.Goes out x (if CountRate.eval b u = true then t else f)
+CountRate.link_iff {V : Type} {out : V → Option V} {x t f : V} {b : Nat → Bool} {u : CountRate.Formula}
+  (p : CountRate.Net b out u x t f) (nt : out t = none) (nf : out f = none) (ne : f ≠ t) :
+  CountRate.Walk out x t ↔ CountRate.eval b u = true
+CountRate.bad_sink :
+  CountRate.Net (fun x => false) CountRate.badOut (CountRate.Formula.bit 0) 0 1 2 ∧
+    CountRate.Walk CountRate.badOut 0 1 ∧ CountRate.eval (fun x => false) (CountRate.Formula.bit 0) = false
+CountRate.center (H s T : Nat) (hs : s ≤ H) (ht : T ≤ H) : CountRate.score H s (H - T) + T = 5 * H + s
+CountRate.center_gt (H s T : Nat) (hs : s ≤ H) (ht : T ≤ H) : CountRate.score H s (H - T) > 5 * H ↔ s > T
+CountRate.center_eq (H s T : Nat) (hs : s ≤ H) (ht : T ≤ H) : CountRate.score H s (H - T) = 5 * H ↔ s = T
+CountRate.bad_cut : CountRate.score 4 4 (4 - 5) = 5 * 4 ∧ 4 ≠ 5
+CountRate.bridge : CountRate.mass false = 10 ∧ CountRate.mass true = 6
+CountRate.bridge_center (H s a : Nat) (h : s + a ≤ 2 * H) :
+  CountRate.mass false * (2 * H - (s + a)) + CountRate.mass true * (s + a) + 4 * (s + a) = 20 * H
+CountRate.two_copies (u v : Int) :
+  8 * v * v - (2 * v - u) * (2 * v - u) - (4 * v * v + 2 * u * v + u * u) = 2 * u * (v - u)
+CountRate.binary_ports (u v : Nat) (h : u ≤ v) :
+  2 * u + (v - u) = v + u ∧ u + (v - u) = v ∧ 2 * u + 2 * (v - u) = 2 * v ∧ u + 2 * (v - u) = 2 * v - u
+'CountRate.cat' does not depend on any axioms
+'CountRate.edge_to_sink' depends on axioms: [propext]
+'CountRate.connected_sink' depends on axioms: [propext]
+'CountRate.route' depends on axioms: [propext]
+'CountRate.link_iff' depends on axioms: [propext]
+'CountRate.bad_sink' does not depend on any axioms
+'CountRate.center' depends on axioms: [propext, Quot.sound]
+'CountRate.center_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRate.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRate.bad_cut' does not depend on any axioms
+'CountRate.bridge' does not depend on any axioms
+'CountRate.bridge_center' depends on axioms: [propext, Quot.sound]
+'CountRate.two_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRate.binary_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+nanoda_bin 0.4.33 312fda40634388abc68aeb162567311406e870be67b0dfd72a96f6bac1dec880
+NDJSON SHA-256 c9a7b73c03bbdf1b845e055e6dcb33e93885b3aea6c3131ee7afd456e5b93569
+axioms, theorems incl. dependencies, lines (['Classical.choice', 'Quot.sound', 'propext'], 1174, 196861)
+Checked 2579 declarations with no errors

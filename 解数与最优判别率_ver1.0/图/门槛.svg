@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 163" width="648" height="163" role="img">
+<title>两片森林只共享 b，u 公平选择一个入口。必选的回边补上后，至多产生一个圈。</title>
+<style>
+text{font:14px "Microsoft YaHei","PingFang SC",sans-serif;fill:#142d44;text-anchor:middle}
+.n{fill:#fff;stroke:#254666;stroke-width:1.8}.t{stroke:#00786d;fill:#e7f7f2;stroke-width:1.8}.a{stroke:#a74622;fill:#fff4e7;stroke-width:1.8}
+.main{fill:none;stroke:#00796d;stroke-width:2.4}
+.note{fill:#38596b;font-size:13px}.good{font-weight:bold;fill:#006b62}.accent{font-weight:bold;fill:#9f3c1b}
+</style>
+<rect width="648" height="163" fill="#f4f8fa" rx="5"/>
+<rect class="t" x="191" y="13" width="173" height="43" rx="6"/>
+<rect class="t" x="191" y="81" width="173" height="43" rx="6"/>
+<path class="main" d="M126 34 H191 M126 102 H191 M364 34 L453 68 L364 102"/>
+<path d="M34 68 L126 34 M34 68 L126 102" stroke="#316284" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M34 68 V137 Q34 147 47 147 H440 Q453 147 453 133 V68" fill="none" stroke="#ac4a24" stroke-width="2.4"/>
+<circle class="a" cx="34" cy="68" r="13"/><text x="34" y="73">u</text><circle class="n" cx="126" cy="34" r="13"/><text x="126" y="39">a</text><circle class="n" cx="126" cy="102" r="13"/><text x="126" y="107">c</text><circle class="a" cx="453" cy="68" r="13"/><text x="453" y="73">b</text>
+<text x="277" y="39" class="good">公式森林　s / H</text><text x="277" y="107" class="good">比较器　(H − T) / H</text>
+<text x="69" y="36" class="note">½</text><text x="69" y="111" class="note">½</text>
+<path d="M484 14 V149" stroke="#b9ccce"/>
+<path d="M498 32 H536" stroke="#316284" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="589" y="37">二选一</text>
+<path d="M498 67 H536" class="main"/><text x="589" y="72">森林端口</text>
+<path d="M498 102 H536" stroke="#ac4a24" stroke-width="2.4"/><text x="589" y="107" class="accent">必选回边</text>
+<text x="565" y="140" class="note">H = 2 的 ℓ 次方</text>
+</svg>

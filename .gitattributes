@@ -6,6 +6,12 @@
 分支与终局_ver*/03-证明/记录/*.txt whitespace=cr-at-eol
 可达终局的回路公式_ver*/** -text
 可达终局的回路公式_ver*/记录/*.txt whitespace=cr-at-eol
+解数与最优判别率_ver*/** -text
+解数与最优判别率_ver*/记录/*.txt whitespace=cr-at-eol
+# 保留核验过的源码字节和原始文件摘要。
+解数与最优判别率_ver*/证明与复算/CountRate.lean whitespace=cr-at-eol
+解数与最优判别率_ver*/证明与复算/接线.py whitespace=cr-at-eol,-blank-at-eof
+解数与最优判别率_ver*/证明与复算/检查接线.py whitespace=cr-at-eol,-blank-at-eof
 区域外相同的两个停机终局_ver*/** -text
 区域外相同的两个停机终局_ver*/核验/** whitespace=cr-at-eol
 # 保留前稿依赖的原始摘要及末尾空行。
