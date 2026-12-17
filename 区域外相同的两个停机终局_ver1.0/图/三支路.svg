@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 141" width="638" height="141" role="img">
+<title>三条横支路。每条完整通过方案都取九条辅助边</title>
+<style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#1c3b53;text-anchor:middle}
+.n{fill:white;stroke:#284b64;stroke-width:1.7}.on{fill:#fff0dd;stroke:#ae4d1e;stroke-width:2}
+.h{stroke:#6c8497;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#00796d;stroke-width:3;fill:none}
+.s{font-size:13px;fill:#37566c}
+.t{font-weight:600;fill:#006359}
+.a{font-weight:600;fill:#a3441b}
+</style>
+<rect width="638" height="141" fill="#f5f9fa" rx="6"/>
+<path d="M30 28 H98 V126 M384 126 V28 H448" class="v"/><text x="41" y="19" class="s">入口</text><text x="438" y="19" class="s">出口</text><path d="M98 28 H384" stroke="#526d88" stroke-width="2" fill="none"/><circle cx="98" cy="28" class="n" r="4.5"/><circle cx="384" cy="28" class="n" r="4.5"/><circle cx="129.77777777777777" cy="28" r="3.4" class="n"/><circle cx="161.55555555555554" cy="28" r="3.4" class="n"/><circle cx="193.33333333333331" cy="28" r="3.4" class="n"/><circle cx="225.11111111111111" cy="28" r="3.4" class="n"/><circle cx="256.8888888888889" cy="28" r="3.4" class="n"/><circle cx="288.66666666666663" cy="28" r="3.4" class="n"/><circle cx="320.44444444444446" cy="28" r="3.4" class="n"/><circle cx="352.22222222222223" cy="28" r="3.4" class="n"/><text x="241" y="18" class="t">支路 0　·　9 条边</text><text x="527" y="32" class="s">9</text><text x="599" y="32" class="a">= 9</text><path d="M98 77 H384" stroke="#526d88" stroke-width="2" fill="none"/><circle cx="98" cy="77" class="n" r="4.5"/><circle cx="384" cy="77" class="n" r="4.5"/><circle cx="138.85714285714286" cy="77" r="3.4" class="n"/><circle cx="179.71428571428572" cy="77" r="3.4" class="n"/><circle cx="220.57142857142856" cy="77" r="3.4" class="n"/><circle cx="261.42857142857144" cy="77" r="3.4" class="n"/><circle cx="302.2857142857143" cy="77" r="3.4" class="n"/><circle cx="343.1428571428571" cy="77" r="3.4" class="n"/><text x="241" y="67" class="t">支路 1　·　7 条边</text><text x="527" y="81" class="s">1 + 7 + 1</text><text x="599" y="81" class="a">= 9</text><path d="M98 126 H384" stroke="#526d88" stroke-width="2" fill="none"/><circle cx="98" cy="126" class="n" r="4.5"/><circle cx="384" cy="126" class="n" r="4.5"/><circle cx="155.2" cy="126" r="3.4" class="n"/><circle cx="212.4" cy="126" r="3.4" class="n"/><circle cx="269.6" cy="126" r="3.4" class="n"/><circle cx="326.8" cy="126" r="3.4" class="n"/><text x="241" y="116" class="t">支路 2　·　5 条边</text><text x="527" y="130" class="s">2 + 5 + 2</text><text x="599" y="130" class="a">= 9</text>
+</svg>

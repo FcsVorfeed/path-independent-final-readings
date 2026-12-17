@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 142" width="638" height="142" role="img">
+<title>中间四根实线可见，虚线隐藏，交叉处没有节点</title>
+<style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#1c3b53;text-anchor:middle}
+.n{fill:white;stroke:#284b64;stroke-width:1.7}.on{fill:#fff0dd;stroke:#ae4d1e;stroke-width:2}
+.h{stroke:#6c8497;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#00796d;stroke-width:3;fill:none}
+.s{font-size:13px;fill:#37566c}
+.t{font-weight:600;fill:#006359}
+.a{font-weight:600;fill:#a3441b}
+</style>
+<rect width="638" height="142" fill="#f5f9fa" rx="6"/>
+<path d="M38 66 L149 29 M38 66 L149 103 M296 29 L398 66 M296 103 L398 66 H451" class="h"/>
+<path d="M149 29 H296 L149 103 H296 Z" class="v"/>
+<path d="M202 55.7 L243 76.3" stroke="#f5f9fa" stroke-width="8"/><path d="M199 54.17 L246 77.83" class="v"/>
+<circle class="on" cx="38" cy="66" r="14"/><text x="38" y="71" class="a">H</text>
+<circle class="n" cx="149" cy="29" r="14"/><text x="149" y="34" class="t">P</text>
+<circle class="n" cx="149" cy="103" r="14"/><text x="149" y="108" class="t">Q</text>
+<circle class="n" cx="296" cy="29" r="14"/><text x="296" y="34" class="t">U</text>
+<circle class="n" cx="296" cy="103" r="14"/><text x="296" y="108" class="t">V</text>
+<circle class="n" cx="398" cy="66" r="14"/><text x="398" y="71" class="t">D</text>
+<text class="s" x="38" y="132">第 4 层</text><text class="s" x="149" y="132">第 3 层</text><text class="s" x="296" y="132">第 2 层</text><text class="s" x="398" y="132">第 1 层</text>
+<text class="s" x="439" y="55">出口</text>
+<path d="M475 13 V129" stroke="#cbd9dc"/>
+<path class="v" d="M490 27 H523"/><text class="t" x="572" y="32">区域内</text>
+<path class="h" d="M490 56 H523"/><text x="572" y="61">区域外</text>
+<circle cx="506" cy="85" r="8" class="on"/><text x="572" y="90" class="a">两例均初亮</text>
+<text class="s" x="553" y="119">第二次也点亮 P</text>
+<text x="222" y="21" class="t">2</text>
+<text x="222" y="95" class="t">5</text>
+<text x="183" y="67" class="t">3</text>
+<text x="262" y="67" class="t">4</text>
+<text x="87" y="34" class="s">6</text>
+<text x="87" y="105" class="s">7</text>
+<text x="351" y="34" class="s">0</text>
+<text x="351" y="105" class="s">1</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 112" width="638" height="112" role="img">
+<title>四个菱形，上路和下路合在一起即可覆盖全部边</title>
+<style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#1c3b53;text-anchor:middle}
+.n{fill:white;stroke:#284b64;stroke-width:1.7}.on{fill:#fff0dd;stroke:#ae4d1e;stroke-width:2}
+.h{stroke:#6c8497;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#00796d;stroke-width:3;fill:none}
+.s{font-size:13px;fill:#37566c}
+.t{font-weight:600;fill:#006359}
+.a{font-weight:600;fill:#a3441b}
+</style>
+<rect width="638" height="112" fill="#f5f9fa" rx="6"/>
+<path d="M33 56 l54 -36 l54 36" class="v"/><path d="M33 56 l54 36 l54 -36" fill="none" stroke="#aa471f" stroke-width="2.8" stroke-dasharray="6 3"/><circle cx="87" cy="20" class="n" r="4.5"/><circle cx="87" cy="92" class="n" r="4.5"/><circle cx="33" cy="56" class="n" r="4.5"/><path d="M141 56 l54 -36 l54 36" class="v"/><path d="M141 56 l54 36 l54 -36" fill="none" stroke="#aa471f" stroke-width="2.8" stroke-dasharray="6 3"/><circle cx="195" cy="20" class="n" r="4.5"/><circle cx="195" cy="92" class="n" r="4.5"/><circle cx="141" cy="56" class="n" r="4.5"/><path d="M249 56 l54 -36 l54 36" class="v"/><path d="M249 56 l54 36 l54 -36" fill="none" stroke="#aa471f" stroke-width="2.8" stroke-dasharray="6 3"/><circle cx="303" cy="20" class="n" r="4.5"/><circle cx="303" cy="92" class="n" r="4.5"/><circle cx="249" cy="56" class="n" r="4.5"/><path d="M357 56 l54 -36 l54 36" class="v"/><path d="M357 56 l54 36 l54 -36" fill="none" stroke="#aa471f" stroke-width="2.8" stroke-dasharray="6 3"/><circle cx="411" cy="20" class="n" r="4.5"/><circle cx="411" cy="92" class="n" r="4.5"/><circle cx="357" cy="56" class="n" r="4.5"/><circle cx="465" cy="56" class="n" r="4.5"/><text x="33" y="41" class="t">H</text><text x="465" y="41" class="t">D</text><text x="553" y="36" class="t">4 个菱形</text><text x="553" y="60" class="s">16 条完整路线</text><text x="553" y="83" class="a">2 条即可覆盖</text>
+</svg>

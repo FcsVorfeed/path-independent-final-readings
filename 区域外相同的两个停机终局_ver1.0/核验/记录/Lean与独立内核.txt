@@ -1,0 +1,95 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release) --trust=0 -DwarningAsError=true -j2
+Endpoint c8c4e329dfeaaa19739473ad68d2b708c045558446c2312b65c9d7bdf1013282
+EdgeLift a4893d74f6b62b3af8dad2c7b624c84d18df8348af46175f86b036df636101e1
+Counting ffaf3db891454ca6e1223704bc486d823ce16befd6de22a45803fcdaad180e04
+Paths d6cc135a299f377e4d184d21eadd5f8399c1ad37b86550e3ca97ff9f77f7b68b
+Coherence 8803b2ba5037c53adedb17c5bf25de4366659376188bb21eaddb4902bdff9687
+ReachCoh 471a4c5f259a6b53d2c3d77ea4562dabfa884d35c534cd633040ed43a8abfc15
+LocalDiff 5861001594bf6bb49754106a824f5ac6b7f5455db21552baa39557c01956c62b
+public theorems 6
+def Paths.Terminal : {V E : Type} →
+  [DecidableEq E] →
+    [DecidableEq V] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq E] [DecidableEq V] g hc input s t =>
+  (∃ n, EdgeLift.Repairs g hc input n s t) ∧ ¬∃ u, EdgeLift.Repair g hc input t u
+inductive Paths.Route : {V E : Type} →
+  [DecidableEq E] → (g : EdgeLift.Graph V E) → EdgeLift.Connected g → V → EdgeLift.Wires E → Prop
+number of parameters: 5
+constructors:
+Paths.Route.finish : ∀ {V E : Type} [inst : DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g},
+  Paths.Route g hc g.port (EdgeLift.outputFlip Paths.zero)
+Paths.Route.step : ∀ {V E : Type} [inst : DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g} {v w : V}
+  {e : E} {p : EdgeLift.Wires E},
+  EdgeLift.Joins g e v w →
+    EdgeLift.distance g hc w < EdgeLift.distance g hc v →
+      Paths.Route g hc w p → Paths.Route g hc v (EdgeLift.edgeFlip e p)
+def Paths.Family : {V E : Type} →
+  [DecidableEq E] → (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → (V → EdgeLift.Wires E) → Prop :=
+fun {V E} [DecidableEq E] g hc lit p => ∀ (v : V), if lit v = true then Paths.Route g hc v (p v) else p v = Paths.zero
+def ReachCoh.HasDifference : {V E : Type} →
+  [DecidableEq V] →
+    [DecidableEq E] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq V] [DecidableEq E] g hc b s d =>
+  ∃ t u, Paths.Terminal g hc b s t ∧ Paths.Terminal g hc b s u ∧ Paths.add t u = d
+def ReachCoh.Collision : {V E : Type} →
+  [DecidableEq V] →
+    [DecidableEq E] →
+      (g : EdgeLift.Graph V E) → EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → (E → Bool) → Prop :=
+fun {V E} [DecidableEq V] [DecidableEq E] g hc b s visible =>
+  ∃ t u,
+    Paths.Terminal g hc b s t ∧
+      Paths.Terminal g hc b s u ∧ t ≠ u ∧ Coherence.outside visible t = Coherence.outside visible u
+def Coherence.outside : {E : Type} → (E → Bool) → EdgeLift.Wires E → EdgeLift.Wires E :=
+fun {E} seen a => { bit := fun e => if seen e = true then false else a.bit e, output := a.output }
+def Coherence.kernel : {V E : Type} → [DecidableEq V] → EdgeLift.Graph V E → (E → Bool) → EdgeLift.Wires E → Prop :=
+fun {V E} [DecidableEq V] g seen c =>
+  (Counting.syndrome g c = fun x => false) ∧ Coherence.outside seen c = Coherence.zero
+def LocalDiff.Few : {E : Type} → (EdgeLift.Wires E → Prop) → Prop :=
+fun {E} P => ∀ (a b c d : EdgeLift.Wires E), P a → P b → P c → P d → a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d
+def LocalDiff.Compress : {E : Type} → (EdgeLift.Wires E → Prop) → Prop :=
+fun {E} P =>
+  ∀ (a b c d : EdgeLift.Wires E),
+    P a → P b → P c → P d → ∃ u v, P u ∧ P v ∧ Paths.add u v = Paths.add (Paths.add a b) (Paths.add c d)
+inductive LocalDiff.Span : {E : Type} → (EdgeLift.Wires E → Prop) → EdgeLift.Wires E → Prop
+number of parameters: 2
+constructors:
+LocalDiff.Span.nil : ∀ {E : Type} {R : EdgeLift.Wires E → Prop}, LocalDiff.Span R Paths.zero
+LocalDiff.Span.step : ∀ {E : Type} {R : EdgeLift.Wires E → Prop} {a d : EdgeLift.Wires E},
+  R a → LocalDiff.Span R d → LocalDiff.Span R (Paths.add a d)
+def LocalDiff.Lamps : {V E : Type} →
+  [DecidableEq V] →
+    [DecidableEq E] →
+      (g : EdgeLift.Graph V E) →
+        EdgeLift.Connected g → (V → Bool) → EdgeLift.Wires E → ((EdgeLift.Wires E → Prop) → Prop) → Prop :=
+fun {V E} [DecidableEq V] [DecidableEq E] g hc b s Q =>
+  ∀ (v : V), (EdgeLift.view g b s).bad v = true → Q (Paths.Route g hc v)
+def LocalDiff.one : LocalDiff.Four → EdgeLift.Wires LocalDiff.Four :=
+fun i => { bit := fun j => decide (i = j), output := true }
+LocalDiff.few_compress {E : Type} {P : EdgeLift.Wires E → Prop} (h : LocalDiff.Few P) : LocalDiff.Compress P
+LocalDiff.zero_realized {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s : EdgeLift.Wires E} : ReachCoh.HasDifference g hc b s Paths.zero
+LocalDiff.xor_realized {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E} {hc : EdgeLift.Connected g}
+  {b : V → Bool} {s : EdgeLift.Wires E} (h : LocalDiff.Lamps g hc b s LocalDiff.Compress) {x y : EdgeLift.Wires E}
+  (hx : ReachCoh.HasDifference g hc b s x) (hy : ReachCoh.HasDifference g hc b s y) :
+  ReachCoh.HasDifference g hc b s (Paths.add x y)
+LocalDiff.span_realized {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s : EdgeLift.Wires E} (h : LocalDiff.Lamps g hc b s LocalDiff.Compress)
+  (d : EdgeLift.Wires E) : LocalDiff.Span (ReachCoh.HasDifference g hc b s) d ↔ ReachCoh.HasDifference g hc b s d
+LocalDiff.collision_span {V E : Type} [DecidableEq V] [DecidableEq E] {g : EdgeLift.Graph V E}
+  {hc : EdgeLift.Connected g} {b : V → Bool} {s : EdgeLift.Wires E} (h : LocalDiff.Lamps g hc b s LocalDiff.Few)
+  (S : E → Bool) :
+  ReachCoh.Collision g hc b s S ↔
+    ∃ d, d ≠ Paths.zero ∧ Coherence.kernel g S d ∧ LocalDiff.Span (ReachCoh.HasDifference g hc b s) d
+LocalDiff.four_fail : ¬LocalDiff.Compress fun w => ∃ i, w = LocalDiff.one i
+'LocalDiff.few_compress' depends on axioms: [propext, Quot.sound]
+'LocalDiff.zero_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiff.xor_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiff.span_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiff.collision_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDiff.four_fail' does not depend on any axioms
+nanoda_bin 0.4.33 39380cbe48d87cab91d5522d25955cf228483f5cd79007a002560814bd5b2dd2
+NDJSON SHA-256 3f1c681729f55ae410cb5a2de8d0210cc93e18555a4c188f518bf589c19ecb6c
+axioms, theorems incl. dependencies, lines (['Classical.choice', 'Quot.sound', 'propext'], 941, 132138)
+Checked 1974 declarations with no errors

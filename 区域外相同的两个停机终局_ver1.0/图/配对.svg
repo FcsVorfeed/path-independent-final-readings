@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 138" width="638" height="138" role="img">
+<title>换掉两盏灯的两个接头，区内配对的可行性改变</title>
+<style>
+text{font:14px 'Microsoft YaHei','PingFang SC',sans-serif;fill:#1c3b53;text-anchor:middle}
+.n{fill:white;stroke:#284b64;stroke-width:1.7}.on{fill:#fff0dd;stroke:#ae4d1e;stroke-width:2}
+.h{stroke:#6c8497;stroke-dasharray:5 4;stroke-width:2;fill:none}
+.v{stroke:#00796d;stroke-width:3;fill:none}
+.s{font-size:13px;fill:#37566c}
+.t{font-weight:600;fill:#006359}
+.a{font-weight:600;fill:#a3441b}
+</style>
+<rect width="638" height="138" fill="#f5f9fa" rx="6"/>
+<path d="M29 69 L168 19 L307 69 L168 69 Z" class="v"/><path d="M29 69 L90 119 H246 L307 69" fill="none" stroke-width="2.5" stroke="#647e93"/><circle cx="29" cy="69" class="n" r="4.5"/><circle cx="168" cy="19" class="n" r="4.5"/><circle cx="307" cy="69" class="n" r="4.5"/><circle cx="168" cy="69" class="n" r="4.5"/><circle cx="90" cy="119" class="n" r="4.5"/><circle cx="168" cy="119" class="n" r="4.5"/><circle cx="246" cy="119" class="n" r="4.5"/><text x="91" y="34" class="a">0</text><text x="242" y="34" class="a">1</text><text x="100" y="61" class="a">2</text><text x="238" y="61" class="a">3</text><text x="44" y="109" class="a">4</text><text x="130" y="111" class="a">5</text><text x="207" y="111" class="a">6</text><text x="294" y="109" class="a">7</text><path d="M345 13 V127" stroke="#cadbdd"/><text x="410" y="25" class="s">初灯</text><text x="503" y="25" class="t">原配对</text><text x="590" y="25" class="a">换接后</text><text x="410" y="50" class="s">灯 1</text><text x="503" y="50" class="t">0 和 7</text><text x="590" y="50" class="a">0 和 3</text><text x="410" y="73" class="s">灯 2</text><text x="503" y="73" class="t">3 和 4</text><text x="590" y="73" class="a">7 和 4</text><text x="410" y="96" class="s">灯 3</text><text x="503" y="96" class="s">1 和 5</text><text x="590" y="96" class="s">1 和 5</text><text x="410" y="119" class="s">灯 4</text><text x="503" y="119" class="s">2 和 6</text><text x="590" y="119" class="s">2 和 6</text>
+</svg>
